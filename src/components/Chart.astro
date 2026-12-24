@@ -7,7 +7,6 @@ import tasks from '../assets/work/ac-tasks.png';
 import leads from '../assets/work/ac-leads.png';
 import subjects from '../assets/work/floret-subjects.png';
 import progress from '../assets/work/floret-progress.png';
-import review from '../assets/work/floret-review.png';
 import batches from '../assets/work/transit-batches.png';
 import welcome from '../assets/work/transit-welcome.png';
 
@@ -34,7 +33,7 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
 
 <!-- Every position is worked out from the dates in src/data/site.ts when the site
      is built, and again in the browser, so the right edge is always today. -->
-<section class="chart" aria-labelledby="chart-title" data-start={chartStart}>
+<section class="chart" aria-labelledby="chart-title">
   <h2 class="vh" id="chart-title">Software I have built, newest first, on a scale from {monthYear(chartStart)} to today</h2>
 
   <p class="key">Orange is live today. Grey is finished.<br /> Press a bar to open it.</p>
@@ -43,7 +42,7 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
   <div class="peek" aria-hidden="true">
     <div data-for="agency-cloud"><Shot src={leads} alt="" sizes="56vw" widths={[640, 828]} /></div>
     <div data-for="floret">
-      {[subjects, progress, review].map((src) => <Shot src={src} alt="" sizes="11vw" widths={[160, 320]} cut="10.1%" />)}
+      {[subjects, progress].map((src) => <Shot src={src} alt="" sizes="16vw" widths={[240, 480]} cut="10.1%" />)}
     </div>
     <div data-for="trans-it">
       {[batches, welcome].map((src) => <Shot src={src} alt="" sizes="16vw" widths={[240, 480]} cut="8.2%" />)}
@@ -62,7 +61,7 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
       <div class="dial"><timo-dial minutes="25"><span class="still">25:00</span></timo-dial></div>
       <div class="words">
         <p class="span">Running since {timo.since.slice(0, 4)}</p>
-        <p class="lede">A focus timer you set by scrolling the digits. <span class="live-only">This one works.</span></p>
+        <p class="lede">A focus timer you set by scrolling the digits. <span class="live-only">You can try it here.</span></p>
         <p>My own project, built with Expo and React Native in 2026.</p>
         <p class="links"><a href={timo.web}>Open Timo on the web</a> <a href={timo.code}>Read the code</a></p>
       </div>
@@ -84,13 +83,13 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
     </div>
   </Row>
 
-  <Row id="agency-cloud" name={agencyCloud.name} since={agencyCloud.since} kind="beside-narrow" say="Agency Cloud|has been live for {since}.">
+  <Row id="agency-cloud" name={agencyCloud.name} since={agencyCloud.since} kind="beside-narrow" say="Agency Cloud|has been on the App Store for {since}." spoken={`On the App Store since ${monthYear(agencyCloud.since)}`}>
     <div class="panel panel-agency">
       <figure class="web">
         <Shot src={tasks} sizes="(min-width: 901px) min(56vw, 1012px), 100vw" alt="Agency Cloud project board for a campaign launch, with tasks in To do, In progress, Review and Done columns." />
       </figure>
       <div class="words">
-        <p class="span">Live for <span data-since={agencyCloud.since}>{howLong(agencyCloud.since)}</span></p>
+        <p class="span">On the App&nbsp;Store for <span data-since={agencyCloud.since}>{howLong(agencyCloud.since)}</span></p>
         <p class="lede">Invoices, clients, tasks and HR in one place, for small agencies.</p>
         <p>I led a team of 3 at Nilede Technologies. I worked on the web app, the API connections and the iOS app.</p>
         <p>On the App Store since {longDate(agencyCloud.since)}.</p>
@@ -107,7 +106,7 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
       <div class="words">
         <p class="span">Live for <span data-since={floret.since}>{howLong(floret.since)}</span></p>
         <p class="lede">Syllabus, attendance and submissions for students and teachers of a design college.</p>
-        <p>Android, React Native. Built at BuildNBoost.<br /> On Google Play since {longDate(floret.since)}.<br /> Last updated {longDate(floret.updated)}.</p>
+        <p>Android, React Native. Built at BuildNBoost, published by Nilede Technologies.<br /> On Google Play since {longDate(floret.since)}.<br /> Last updated {longDate(floret.updated)}.</p>
         <p class="links"><a href={floret.store}>See it on Google Play</a></p>
       </div>
     </div>
@@ -121,7 +120,7 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
       <div class="words">
         <p class="span">Live for <span data-since={transit.since}>{howLong(transit.since)}</span></p>
         <p class="lede">Batches, courses and attendance for a computer institute.</p>
-        <p>Android, React Native. Built at BuildNBoost.<br /> On Google Play since {longDate(transit.since)}.<br /> Last updated {longDate(transit.updated)}.</p>
+        <p>Android, React Native. Built at BuildNBoost, published by Nilede Technologies.<br /> On Google Play since {longDate(transit.since)}.<br /> Last updated {longDate(transit.updated)}.</p>
         <p class="links"><a href={transit.store}>See it on Google Play</a></p>
       </div>
     </div>
@@ -147,7 +146,7 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
   <ol class="jobline">
     {jobs.map((job) => (
       <li data-from={job.from} data-to={job.until} style={`--from:${percent(place(job.from))};--to:${job.until ? percent(place(job.until)) : '100%'}`}>
-        <a href={`#job-${job.id}`} data-say={`I ${job.until ? 'worked' : 'work'} at ${nb(job.company)}|${job.say}`}>{job.company}</a>
+        <a href={`#job-${job.id}`} data-say={`I ${job.until ? 'worked' : 'have worked'} at ${nb(job.company)}|${job.say}`}>{job.company}</a>
       </li>
     ))}
   </ol>

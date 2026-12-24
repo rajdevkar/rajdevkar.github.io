@@ -95,7 +95,7 @@ export const jobs: Job[] = [
     until: '2025-03-01',
     when: '2021 to 2025',
     say: 'from November 2021 to February 2025.',
-    text: 'I led a team of 3 and built Agency Cloud and a real estate CRM.',
+    text: 'I led a team of 3, built Agency Cloud with them, and worked on key features of a real estate CRM.',
   },
   {
     id: 'publicis',
@@ -103,7 +103,7 @@ export const jobs: Job[] = [
     role: 'Senior Frontend Developer',
     from: '2025-04-01',
     when: '2025 to now',
-    say: 'and have done since April 2025.',
+    say: 'since April 2025.',
     text: 'I build web and mobile apps with React, React Native and TypeScript, and mentor junior developers.',
   },
 ];

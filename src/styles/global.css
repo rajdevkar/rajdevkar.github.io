@@ -10,7 +10,7 @@
   --pale: #ebebeb;
   --m: 16px;                       /* page margin */
   /* One chart row, gap included: what is left of the window after everything else, shared out. */
-  --row: clamp(48px, (100svh - 455px) / 6.84, 84px);
+  --row: clamp(48px, min((100svh - 455px) / 6.84, 14.6vw), 84px);
   --gap: 3px;
   --name: calc(var(--row) * .42);
   --job: max(44px, var(--row) * .84);
@@ -27,7 +27,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; }
-html { -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; scroll-behavior: smooth; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; scroll-behavior: smooth; }
 body {
   background: #fff; color: var(--ink);
   font: 400 18px/1.45 Archivo, "Helvetica Neue", Arial, sans-serif;
@@ -55,7 +55,7 @@ body:has(timo-dial:defined) .live-only { display: inline; }
 h1, h2, h3 { font-weight: 700; }
 /* Text set narrow keeps a narrow face while Archivo is still loading, so the chart holds its shape. */
 .name, .mark, .tick, .try p, .years, .jobline a, .span, .ticker, .huge, .days, .mail, .colleges h2, .small h2, .jobs h3 {
-  font-family: Archivo, "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-family: Archivo, "Arial Narrow", "Roboto Condensed", sans-serif-condensed, "Helvetica Neue", Arial, sans-serif;
 }
 .lede { font-size: 22px; line-height: 1.3; font-weight: 500; }
 .words { display: grid; gap: 16px; align-content: start; }
@@ -105,9 +105,9 @@ h1, h2, h3 { font-weight: 700; }
   display: flex; align-items: center; padding: 0 .3em; white-space: nowrap;
 }
 .done.beside .name { right: auto; left: var(--to); }
-summary:hover .name { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .14em; }
 
-.row:has(.mark) .name { padding-right: 74px; }
+/* Room for the date, which moves left as time passes, but never so much that the name needs three lines. */
+.row:has(.mark) .name { padding-right: min((100vw - var(--m)) * var(--late) + var(--date, 74px), 100% - 7em); }
 
 /* The last update: a tick at its real date, with the date written next to it. */
 .mark {
@@ -130,9 +130,8 @@ summary:hover .name { text-decoration: underline; text-decoration-thickness: .07
 .try:has(+ .row[open]) { visibility: hidden; }
 .try timo-dial:not(:defined) { pointer-events: none; }
 .try:has(timo-dial:not(:defined)) p { display: none; }   /* no script, no working timer */
-.tick { display: flex; align-items: center; }
+.tick { display: none; align-items: center; }
 .tick b { font-size: var(--name); line-height: 1; font-weight: 700; font-stretch: 70%; letter-spacing: -.012em; padding-left: .3em; }
-.tick span { display: none; }
 .tick b:empty ~ span { display: none; }
 
 .years { position: relative; height: 26px; font-size: 14px; font-weight: 500; font-stretch: 72%; }
@@ -158,6 +157,7 @@ summary:hover .name { text-decoration: underline; text-decoration-thickness: .07
   .if-touch { display: inline; }
 }
 @media (hover: hover) {
+  summary:hover .name { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .14em; }
   .chart:has(summary:hover, .jobline a:hover) .live:not([open]) summary:not(:hover) { background: var(--live-quiet); }
 }
 
@@ -196,6 +196,7 @@ summary:hover .name { text-decoration: underline; text-decoration-thickness: .07
 
 /* Pictures ------------------------------------------------------------- */
 .web img { border-radius: 14px 14px 0 0; }
+.panel-agency img { border-radius: 14px 20px 0 0; }   /* the capture has a dark corner */
 figcaption { text-wrap: balance; font-size: 16px; line-height: 1.35; padding: 10px var(--m) 0 0; }
 .off-edge { overflow: hidden; }
 .off-edge img { margin-top: -2px; }  /* the captures have a stray line along the top */
@@ -225,8 +226,7 @@ figcaption { text-wrap: balance; font-size: 16px; line-height: 1.35; padding: 10
 .colleges { background: var(--live); padding: 56px var(--m) 0; display: grid; gap: 64px; }
 .colleges h2 { font-size: 30px; line-height: 1; font-stretch: 70%; }
 .days { font-size: 26.5vw; line-height: .86; font-weight: 750; font-stretch: 62%; letter-spacing: -.03em; margin: 8px 0 22px -.03em; }
-.colleges .phone { margin-top: 26px; width: 100%; }
-.colleges .sheet { margin-top: 16px; border-radius: 18px 18px 0 0; }
+.colleges .phone { margin-top: 26px; width: 100%; aspect-ratio: 828 / 800; }
 
 /* Two small ones ------------------------------------------------------- */
 .small { padding: 72px var(--m); display: grid; gap: 64px; }
@@ -259,7 +259,7 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
 /* Between phone and desk ------------------------------------------------ */
 @media (min-width: 600px) and (max-width: 900px) {
   .mark, .try p, .years { font-size: 16px; }
-  .row:has(.mark) .name { padding-right: 90px; }
+  .row { --date: 90px; }
   .try p { left: calc((var(--row) - var(--gap)) * 2.68 + 14px); }
   .agency .off-edge img { width: calc(100% + 16px); margin: -2px 0 0; border-radius: 14px 0 0 0; }
   .agency .strip .off-edge { padding-right: var(--m); }
@@ -269,7 +269,6 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   .jobs h3 { font-size: 10.5vw; }
   .floret { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
   .floret > :not(.phone) { grid-column: 1 / -1; }
-  .colleges .sheet { margin-top: 26px; }
   .transit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .transit h2, .transit .days { grid-column: 1 / -1; }
   .days { font-size: 19vw; margin-bottom: 32px; }
@@ -298,12 +297,13 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   /* Headline lines and chart rows share one height, so the last line of the
      headline sits level with the first bar. */
   .headline { padding-top: 0; padding-bottom: 0; }
-  .headline > * { position: relative; top: -.15em; font-size: calc(var(--row) * 1.02); line-height: var(--row); max-width: 14.4em; height: calc(var(--row) * 3); }
+  .headline > * { position: relative; top: -.15em; font-size: calc(var(--row) * 1.02); line-height: var(--row); max-width: 14.4em; min-height: calc(var(--row) * 3); }
   .chart { margin-top: calc(var(--row) * -1); }
   .key { position: absolute; width: max-content; left: var(--m); top: calc(var(--row) * 2); height: var(--row); padding: 0; display: grid; align-content: center; font-size: 18px; }
   .peek { display: block; position: absolute; left: var(--m); top: calc(var(--row) * 2); height: calc(var(--row) * 3 - var(--gap));
     width: calc((100% - var(--m)) * .31 - 6px); overflow: hidden; background: #fff; visibility: hidden; }
   .peek.on { visibility: visible; }
+  .chart:has(.peek.on) .key { visibility: hidden; }
   .peek > div { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; visibility: hidden; }
   .peek.on > .on { visibility: visible; }
   .peek img { width: 100%; max-width: none; margin-top: calc(var(--cut, 0%) * -1); }
@@ -312,7 +312,8 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
 
   .try timo-dial { left: auto; right: calc(100% - var(--from) + 14px); }
   .try p { left: auto; right: calc(100% - var(--from) + 32px + (var(--row) - var(--gap)) * 2.68); text-align: right; font-size: 18px; line-height: 1.35; font-weight: 400; font-stretch: 100%; }
-  .tick span { display: block; margin-left: 12px; font-size: clamp(16px, var(--row) * .185, 20px); line-height: 1.1; font-weight: 500; font-stretch: 82%; }
+  .tick { display: flex; }
+  .tick span { margin-left: 12px; font-size: clamp(16px, var(--row) * .185, 20px); line-height: 1.1; font-weight: 500; font-stretch: 82%; }
 
   .mark { font-size: clamp(16px, var(--row) * .185, 20px); padding-right: 9px; border-right-width: 5px; font-stretch: 82%; }
   .years { height: 40px; font-size: 18px; font-stretch: 100%; }
@@ -326,7 +327,6 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
 
   .panel { padding: 32px var(--m) 36px; }
   .panel figure { margin: 0; }
-  .panel-agency img { border-radius: 14px 20px 0 0; }
   .panel-agency, .panel-phone, .panel-timo { display: grid; column-gap: clamp(28px, 3.4vw, 64px); align-items: start; }
   .panel-agency { grid-template-columns: minmax(0, min(56%, 1012px)) 1fr; }
   .panel-phone { grid-template-columns: var(--col) 1fr; column-gap: 0; }
@@ -354,13 +354,10 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   .timo .dial { --timo-size: 17.4vw; --timo-hint-size: 20px; }
 
   .colleges { grid-template-columns: repeat(3, 1fr); gap: 0 28px; padding-top: 72px; }
-  /* Three steps: the first picture starts right under its number, the others under their words. */
-  .colleges article { display: grid; grid-template-rows: auto auto 1fr; align-content: start; }
+  /* Both apps read the same way down, and all the pictures end on one line. */
+  .colleges article { display: grid; grid-template-rows: auto auto 1fr auto; }
   .floret { grid-column: span 2; grid-template-columns: 1fr 1fr; column-gap: 28px; }
-  .colleges .floret { grid-template-rows: auto auto 1fr; }
-  .floret .words { grid-area: 1 / 2 / span 3; }
-  .floret .tall { grid-area: 3 / 1; aspect-ratio: 828 / 1568; }
-  .floret .sheet { grid-area: 3 / 2; }
+  .floret > :not(.phone) { grid-column: 1 / -1; }
   .colleges .phone { align-self: end; margin-top: 28px; }
   .colleges .words p { max-width: 26em; }
   .colleges h2 { font-size: clamp(28px, 3vw, 56px); }
@@ -386,6 +383,7 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
 
 @media (min-width: 901px) and (max-width: 1180px) {
   .top { min-height: 122px; }
+  .top { grid-template-columns: 32vw 1fr auto; }
   .who span { max-width: 13em; }
   .years .today { display: none; }
 }
@@ -398,7 +396,7 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
 /* The narrowest phones: the longest name needs a smaller size to stay on the page. */
 @media (max-width: 340px) {
   .name { font-size: calc(var(--name) * .86); }
-  .row:has(.mark) .name { padding-right: 66px; }
+  .row { --date: 66px; }
 }
 
 /* Page not found ------------------------------------------------------- */
@@ -408,3 +406,31 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   background: var(--live); font-size: clamp(24px, 3.4vw, 44px); font-weight: 700; font-stretch: 70%; text-decoration: none; }
 .back:hover { text-decoration: underline; text-decoration-thickness: .07em; }
 .who a { text-decoration: none; }
+
+/* In a narrow window the sentence for a bar can be a line longer than the headline. That would push
+   the chart away from the pointer, so there the headline stays as it is. */
+@media (max-width: 900px) {
+  .say { display: none; }
+  .headline.saying h1 { opacity: 1; }
+  .headline.saying ~ .chart .try p { visibility: visible; }
+}
+@media (max-width: 350px) {
+  .who strong { font-size: 18px; }
+  .top nav { right: 11px; }
+  .top nav a { padding: 0 5px; font-size: 16px; }
+}
+
+/* Windows contrast themes drop every background colour, and with it the chart. Keep the bars. */
+@media (forced-colors: active) {
+  .row summary, .jobline a { forced-color-adjust: none; }
+  .row .name { color: CanvasText; }
+  .row:not(.beside, .beside-narrow) .name { color: var(--ink); }
+  .jobline li a, .jobline li:first-child a, .jobline li:first-child a::before { background: CanvasText; color: Canvas; }
+  .jobline li a:focus-visible, .jobline li:first-child a:focus-visible { outline-color: Highlight; }
+}
+@media (forced-colors: active) and (max-width: 900px) {
+  .jobline li:first-child a { background: none; color: CanvasText; }
+}
+@media (forced-colors: active) and (min-width: 901px) {
+  .beside-narrow .name { color: var(--ink); }
+}

@@ -32,7 +32,27 @@ When an app on Google Play gets an update, `npm run check:links` prints the new 
 
 ## Hosting
 
-The site is static and hosted on Vercel, set up in `vercel.json`. `.github/workflows/check.yml` builds every pull request and looks for dead links once a week. It does not publish anything.
+The site is static. `vercel.json` holds the Vercel settings, so nothing has to be set by hand there.
+
+First launch, once, in the Vercel project `personal-website`:
+
+1. Settings, Git: disconnect `rajdevkar/portfolio` and connect `rajdevkar/rajdevkar.github.io`.
+2. Settings, Environments, Production, Branch Tracking: `master`.
+3. Leave Root Directory empty.
+4. Settings, Domains: make `rajdevkar.dev` redirect permanently to `www.rajdevkar.dev`.
+5. Push to `master`, then open www.rajdevkar.dev.
+
+After that, every push to `master` goes live and every pull request gets its own preview address.
+
+`.github/workflows/check.yml` builds every pull request and looks for dead links and old dates once a week. It does not publish anything. GitHub turns the weekly check off after 60 days without a push. Turn it on again under Actions, Check, or run `npm run check:links`.
+
+## Once a year
+
+The chart gets denser as time passes. Look at it at 360, 412, 1024 and 1440 pixels wide. "Solution Technocity" is the first name to run out of room, late in 2027.
+
+## Pictures
+
+The four `ac-*.png` files are normal density and look soft on sharp screens. To replace them, take the same views at double density (2024 pixels wide, 2280 for the invoice strip) and keep the file names. The site makes every smaller size itself.
 
 ## Fonts
 

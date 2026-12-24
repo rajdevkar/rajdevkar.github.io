@@ -1,6 +1,7 @@
 // npm run check:links
 // Opens every outside link on the site, and compares the "Updated on" dates on
-// Google Play with src/data/site.ts. Exits with an error only when a link is dead.
+// Google Play with src/data/site.ts. Exits with an error when a link is dead
+// or a date is out of date, so the weekly check on GitHub sends an email about it.
 import { person, work } from '../src/data/site.ts';
 
 const links = new Set([
@@ -31,7 +32,13 @@ await Promise.all([...links].map(async (url) => {
   const seen = r.body.match(/Updated on<\/div><div[^>]*>([^<]+)</)?.[1];
   if (app && seen) {
     const now = new Date(`${seen} UTC`).toISOString().slice(0, 10);
-    if (now !== app.updated) console.log(`      ${app.name}: Google Play says ${now}, src/data/site.ts says ${app.updated}. Change it there.`);
+    if (now !== app.updated) {
+      console.log(`      ${app.name}: Google Play says ${now}, src/data/site.ts says ${app.updated}. Change it there.`);
+      process.exitCode = 1;
+    }
+  } else if (app && r.status === 200) {
+    console.log(`      ${app.name}: could not read the date on Google Play. Check it by hand.`);
+    process.exitCode = 1;
   }
 }));
 if (dead) {
