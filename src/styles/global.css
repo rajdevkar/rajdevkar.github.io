@@ -124,7 +124,8 @@ summary:hover .name { text-decoration: underline; text-decoration-thickness: .07
 /* The working timer in the Timo row, and the count inside the counter's bar. */
 .try { position: relative; height: 0; z-index: 1; }
 .try timo-dial { position: absolute; left: 0; top: 0; --timo-size: calc((var(--row) - var(--gap)) / 1.44); }
-.try p { position: absolute; top: 0; height: calc(var(--row) - var(--gap)); display: grid; align-content: center;
+.key, .try p { text-wrap: wrap; }
+.try p { position: absolute; top: 0; width: max-content; height: calc(var(--row) - var(--gap)); display: grid; align-content: center;
   left: calc((var(--row) - var(--gap)) * 2.68 + 9px); font-size: 14px; line-height: 1.2; font-weight: 500; font-stretch: 82%; }
 .try:has(+ .row[open]) { visibility: hidden; }
 .try timo-dial:not(:defined) { pointer-events: none; }
@@ -165,9 +166,13 @@ summary:hover .name { text-decoration: underline; text-decoration-thickness: .07
   position: relative; margin: calc(var(--gap) * -1) 0 var(--gap) calc(var(--m) * -1);
   background: var(--live); padding: 24px var(--m) 28px;
 }
-.row::details-content { block-size: 0; overflow-y: clip; transition: block-size .32s cubic-bezier(.2, .7, .2, 1), content-visibility .32s allow-discrete; }
-.row[open]::details-content { block-size: auto; }
-.row.at-once::details-content { transition: none; }
+/* The panel slides open only where the browser can animate to its full height.
+   Safari cannot, and with a height of 0 set here it would never show the panel at all. */
+@supports (interpolate-size: allow-keywords) {
+  .row::details-content { block-size: 0; overflow-y: clip; transition: block-size .32s cubic-bezier(.2, .7, .2, 1), content-visibility .32s allow-discrete; }
+  .row[open]::details-content { block-size: auto; }
+  .row.at-once::details-content { transition: none; }
+}
 .span { font-size: 44px; line-height: .95; text-wrap: balance; font-weight: 700; font-stretch: 70%; letter-spacing: -.012em; }
 .panel .words { gap: 14px; }
 @media (max-width: 900px) {
@@ -295,7 +300,7 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   .headline { padding-top: 0; padding-bottom: 0; }
   .headline > * { position: relative; top: -.15em; font-size: calc(var(--row) * 1.02); line-height: var(--row); max-width: 14.4em; height: calc(var(--row) * 3); }
   .chart { margin-top: calc(var(--row) * -1); }
-  .key { position: absolute; left: var(--m); top: calc(var(--row) * 2); height: var(--row); padding: 0; display: grid; align-content: center; font-size: 18px; }
+  .key { position: absolute; width: max-content; left: var(--m); top: calc(var(--row) * 2); height: var(--row); padding: 0; display: grid; align-content: center; font-size: 18px; }
   .peek { display: block; position: absolute; left: var(--m); top: calc(var(--row) * 2); height: calc(var(--row) * 3 - var(--gap));
     width: calc((100% - var(--m)) * .31 - 6px); overflow: hidden; background: #fff; visibility: hidden; }
   .peek.on { visibility: visible; }
