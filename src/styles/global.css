@@ -107,7 +107,7 @@ h1, h2, h3 { font-weight: 700; }
 .done.beside .name { right: auto; left: var(--to); }
 
 /* Room for the date, which moves left as time passes, but never so much that the name needs three lines. */
-.row:has(.mark) .name { padding-right: min((100vw - var(--m)) * var(--late) + var(--date, 74px), 100% - 7em); }
+.row.dated .name { padding-right: min((100vw - var(--m)) * var(--late) + var(--date, 74px), 100% - 7em); }
 
 /* The last update: a tick at its real date, with the date written next to it. */
 .mark {
@@ -195,12 +195,10 @@ h1, h2, h3 { font-weight: 700; }
 .ticker-note { margin: 0 0 16px; }
 
 /* Pictures ------------------------------------------------------------- */
-.web img { border-radius: 14px 14px 0 0; }
 .panel-agency img { border-radius: 14px 20px 0 0; }   /* the capture has a dark corner */
 figcaption { text-wrap: balance; font-size: 16px; line-height: 1.35; padding: 10px var(--m) 0 0; }
 .off-edge { overflow: hidden; }
-.off-edge img { margin-top: -2px; }  /* the captures have a stray line along the top */
-.phone { max-width: 445px; aspect-ratio: 828 / 1127; overflow: hidden; background: var(--pale); }
+.phone { max-width: 445px; overflow: hidden; background: var(--pale); }
 .phone img { width: 100%; margin-top: calc(var(--cut) * -1); }
 
 .huge { font-size: 27vw; line-height: .99; font-weight: 750; font-stretch: 66%; letter-spacing: -.025em; margin: -.08em 0 8px -.01em; }
@@ -248,8 +246,8 @@ figcaption { text-wrap: balance; font-size: 16px; line-height: 1.35; padding: 10
 
 /* Contact -------------------------------------------------------------- */
 footer { padding: 72px 0 28px var(--m); }
-footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight: 600; letter-spacing: -.02em; padding-right: var(--m); }
-.mail { display: block; background: var(--live); margin: 22px 0; padding: .28em 0 .32em .16em; font-size: 11.6vw; line-height: 1; font-weight: 750; font-stretch: 64%; letter-spacing: -.02em; text-decoration: none; }
+footer h2 { font-size: 26px; line-height: 1.15; text-wrap: balance; font-weight: 600; letter-spacing: -.02em; padding-right: var(--m); }
+.mail { display: block; overflow-wrap: anywhere; background: var(--live); margin: 22px 0; padding: .28em 0 .32em .16em; font-size: 11.6vw; line-height: 1; font-weight: 750; font-stretch: 64%; letter-spacing: -.02em; text-decoration: none; }
 .mail:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .1em; }
 .mail:focus-visible { outline: 4px solid var(--ink); outline-offset: -10px; }
 .last { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
@@ -272,7 +270,8 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   .transit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .transit h2, .transit .days { grid-column: 1 / -1; }
   .days { font-size: 19vw; margin-bottom: 32px; }
-  .transit .phone { margin-top: 0; }
+  .transit .phone { margin-top: 0; align-self: stretch; }
+  .transit .words { padding-bottom: 40px; }
   .panel-phone { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto) 1fr; }
   .panel-phone .span { grid-column: 1 / -1; }
   .panel-phone .phone { grid-area: 2 / 1 / span 3; }
@@ -287,7 +286,6 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   .lede { font-size: 26px; line-height: 1.24; letter-spacing: -.01em; }
 
   .top { display: grid; grid-template-columns: 36vw 1fr auto; padding-top: 20px; min-height: 106px; align-items: start; }
-  .top { font-size: 19px; }
   .who strong { min-height: 0; font-size: 24px; line-height: 1.15; }
   .who span, .intro { font-size: 18px; line-height: 1.35; }
   .intro { max-width: 17em; }
@@ -307,6 +305,7 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   .peek > div { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; visibility: hidden; }
   .peek.on > .on { visibility: visible; }
   .peek img { width: 100%; max-width: none; margin-top: calc(var(--cut, 0%) * -1); }
+  .peek [data-for='floret'] img { clip-path: inset(0 0 50.7%); }   /* ends where the larger pictures do, above a typing mistake in the app */
   .peek [data-for='agency-cloud'] img { width: 172%; margin: -8% 0 0 -34%; }
   .beside-narrow .name { position: static; height: auto; padding-right: 0; }
 
@@ -319,8 +318,7 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   .years { height: 40px; font-size: 18px; font-stretch: 100%; }
   .years li { top: 7px; }
   .years .today { display: block; left: auto; right: var(--m); font-weight: 700; }
-  .jobline { height: calc(var(--job) + 24px); }
-  .jobline a { height: var(--job); font-size: min(var(--row) * .27, 1.58vw); font-stretch: 80%; padding: 0 .55em; }
+  .jobline a { font-size: min(var(--row) * .27, 1.58vw); font-stretch: 80%; padding: 0 .55em; }
   .jobline li:first-child a { height: var(--job); color: #fff; background: var(--ink); align-items: center; white-space: normal; padding: 0 .55em; }
   .jobline li:first-child a::before { content: none; }
   .jobline li:first-child a:focus-visible { outline-color: #fff; outline-offset: -6px; }
@@ -345,6 +343,7 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
   .agency { grid-template-columns: minmax(var(--col), 1fr) minmax(0, 996px); gap: 0; padding: 120px 0 120px var(--m); }
   .agency .words { position: sticky; top: 32px; align-self: start; padding-right: 40px; }
   .screens { gap: 56px; }
+  /* -2px hides a stray line along the top of the captures */
   .agency .off-edge img { width: calc(100% + 16px); max-width: none; margin: -2px 0 0; border-radius: 14px 0 0 0; }
   .agency .strip .off-edge { padding: 36px var(--m) 36px 32px; }
   .agency .strip .off-edge img { width: 100%; clip-path: inset(0 0 2px round 20px); }
@@ -434,3 +433,6 @@ footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight:
 @media (forced-colors: active) and (min-width: 901px) {
   .beside-narrow .name { color: var(--ink); }
 }
+
+/* Chrome lets a picture run out of its frame on paper. This keeps the frame whole. */
+@media print { .phone { contain: size; } }

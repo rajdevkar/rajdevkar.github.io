@@ -9,10 +9,9 @@ interface Props {
   sizes: string;
   widths?: number[];
   cut?: string; // how much of the top to leave out, as a share of the width
-  loading?: 'lazy' | 'eager';
 }
-const { src, alt, sizes, cut, loading = 'lazy' } = Astro.props;
+const { src, alt, sizes, cut } = Astro.props;
 const widths = (Astro.props.widths ?? [360, 480, 640, 828, 1012, 1560, 2024]).filter((w) => w < src.width).concat(src.width);
 ---
 
-<Image src={src} alt={alt} widths={widths} sizes={sizes} format="webp" quality={86} loading={loading} decoding="async" style={cut && `--cut:${cut}`} />
+<Image src={src} alt={alt} widths={widths} sizes={sizes} format="webp" quality={86} loading="lazy" decoding="async" style={cut && `--cut:${cut}`} />
