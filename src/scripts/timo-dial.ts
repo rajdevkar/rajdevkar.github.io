@@ -22,6 +22,12 @@ const template = `
     .pill.drag { cursor: grabbing; }
     .wheel { position: relative; width: calc(var(--s) * 1.28); height: calc(var(--s) * 1.12); overflow: hidden; outline: none; border-radius: 8px; }
     .wheel:focus-visible { box-shadow: inset 0 0 0 3px currentColor; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (forced-colors: active) {
+      .pill { border: 2px solid; }
+      .colon i { forced-color-adjust: none; background: CanvasText; }
+      .wheel:focus-visible { outline: 3px solid Highlight; }
+    }
     .wheel span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: var(--s); line-height: 1;
       font-variant-numeric: tabular-nums; }
     .colon { display: grid; gap: calc(var(--s) * .24); padding: 0 calc(var(--s) * .16); }
@@ -32,12 +38,13 @@ const template = `
     button:hover { color: var(--timo-ink, #fff); }
     button:focus-visible { outline: 3px solid var(--timo-ink, #fff); outline-offset: 2px; }
   </style>
-  <div class="pill" role="group" aria-label="Timer">
+  <div class="pill" role="group" aria-label="Timo timer">
     <div class="wheel" tabindex="0" role="spinbutton" aria-label="Minutes. Press Enter to start or pause" aria-valuemin="0" aria-valuemax="59"></div>
     <div class="colon" aria-hidden="true"><i></i><i></i></div>
     <div class="wheel" tabindex="0" role="spinbutton" aria-label="Seconds. Press Enter to start or pause" aria-valuemin="0" aria-valuemax="59"></div>
   </div>
-  <button type="button"></button>`;
+  <button type="button"></button>
+  <span class="vh" role="status"></span>`;
 
 const wrap = (n: number) => ((Math.round(n) % 60) + 60) % 60;
 
@@ -46,6 +53,7 @@ export class TimoDial extends HTMLElement {
   #done = false;
   #pill!: HTMLElement;
   #button!: HTMLButtonElement;
+  #status!: HTMLElement;
   #wheels: Wheel[] = [];
   #calm = matchMedia('(prefers-reduced-motion: reduce)');
   #ends = 0;
@@ -85,16 +93,22 @@ export class TimoDial extends HTMLElement {
 
   /** Start or pause. At zero, go back to 25 minutes. */
   toggle() {
-    if (this.running) return this.stop();
+    if (this.running) {
+      this.stop();
+      this.#status.textContent = 'Paused';
+      return;
+    }
     if (this.#done || !this.total) return this.set(25 * 60);
     this.running = true;
-    this.#ends = performance.now() + this.total * 1000;
+    this.#status.textContent = 'Started';
+    this.#ends = Date.now() + this.total * 1000;
     this.#timer = window.setInterval(() => {
-      const left = Math.max(0, Math.ceil((this.#ends - performance.now()) / 1000));
+      const left = Math.max(0, Math.ceil((this.#ends - Date.now()) / 1000));
       if (left !== this.total) this.#turnTo(left);
       if (!left) {
         this.#done = true;
         this.stop();
+        this.#status.textContent = 'Time is up';
       }
     }, 100);
     this.#label();
@@ -103,7 +117,9 @@ export class TimoDial extends HTMLElement {
   stop() {
     clearInterval(this.#timer);
     this.running = false;
-    if (this.#button) this.#label();
+    if (!this.#button) return;
+    this.#draw();
+    this.#label();
   }
 
   #onPageScroll = () => {
@@ -122,6 +138,7 @@ export class TimoDial extends HTMLElement {
     root.innerHTML = template;
     this.#pill = root.querySelector<HTMLElement>('.pill')!;
     this.#button = root.querySelector('button')!;
+    this.#status = root.querySelector<HTMLElement>('[role=status]')!;
     this.#wheels = [...root.querySelectorAll<HTMLElement>('.wheel')].map((el, i) => {
       const faces = [0, 1].map(() => el.appendChild(document.createElement('span')));
       const start = Number(this.getAttribute(i ? 'seconds' : 'minutes') ?? (i ? 0 : 25));
@@ -154,17 +171,17 @@ export class TimoDial extends HTMLElement {
       });
     }
 
-    let grip: { w?: Wheel; y: number; last: number; t: number; v: number; moved: boolean; start: number; tapOnly: boolean } | null = null;
+    let grip: { w?: Wheel; x: number; y: number; last: number; t: number; v: number; moved: boolean; start: number; tapOnly: boolean } | null = null;
     this.#pill.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       const w = this.#wheels.find((x) => e.composedPath().includes(x.el));
       const tapOnly = this.hasAttribute('compact') && e.pointerType === 'touch';
-      grip = { w, y: e.clientY, last: e.clientY, t: performance.now(), v: 0, moved: false, start: w?.pos ?? 0, tapOnly };
+      grip = { w, x: e.clientX, y: e.clientY, last: e.clientY, t: performance.now(), v: 0, moved: false, start: w?.pos ?? 0, tapOnly };
       if (!tapOnly) this.#pill.setPointerCapture(e.pointerId);
     });
     this.#pill.addEventListener('pointermove', (e) => {
       if (!grip) return;
-      if (Math.abs(e.clientY - grip.y) > 6) grip.moved = true;
+      if (Math.hypot(e.clientX - grip.x, e.clientY - grip.y) > 6) grip.moved = true;
       if (!grip.moved || !grip.w || grip.tapOnly || this.running) return;
       this.#pill.classList.add('drag');
       const h = grip.w.el.clientHeight, now = performance.now();
@@ -251,7 +268,8 @@ export class TimoDial extends HTMLElement {
         face.textContent = String(wrap(base + k)).padStart(2, '0');
         face.style.transform = `translateY(${(k - part) * 100}%)`;
       });
-      w.el.setAttribute('aria-valuenow', String(wrap(w.target)));
+      // While it runs, a screen reader would read every second out loud. It hears Started, Paused and Time is up instead.
+      if (!this.running) w.el.setAttribute('aria-valuenow', String(wrap(w.target)));
     }
   }
 
@@ -260,7 +278,6 @@ export class TimoDial extends HTMLElement {
       : this.#done ? 'Done. Tap to set again'
       : this.total ? 'Scroll to set, tap to start'
       : 'Tap to set 25 minutes';
-    this.toggleAttribute('running', this.running);
   }
 }
 customElements.define('timo-dial', TimoDial);

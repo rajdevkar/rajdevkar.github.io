@@ -16,6 +16,7 @@ const { id, name, since, until, updated, say, spoken, kind } = Astro.props;
 const style = [
   `--from:${percent(place(since))}`,
   until && `--to:${percent(place(until))}`,
+  updated && `--late:${(1 - place(updated) / 100).toFixed(4)}`,
 ].filter(Boolean).join(';');
 ---
 

@@ -16,12 +16,31 @@ function draw() {
     el.style.setProperty('--from', percent(place(el.dataset.from!, now)));
     if (el.dataset.to) el.style.setProperty('--to', percent(place(el.dataset.to, now)));
   }
-  for (const el of all('[data-at]')) el.style.setProperty('--at', percent(place(el.dataset.at!, now)));
-  for (const el of all('.years [data-from]')) el.hidden = !yearFits(place(el.dataset.from!, now));
+  for (const el of all('[data-at]')) {
+    const at = place(el.dataset.at!, now);
+    el.style.setProperty('--at', percent(at));
+    el.closest<HTMLElement>('.row')!.style.setProperty('--late', String(1 - at / 100));
+  }
+  years(now);
   for (const el of all('[data-since]', document)) el.textContent = howLong(el.dataset.since!, now);
   for (const el of all('[data-years]', document)) el.textContent = yearsInWords(el.dataset.years!, now);
 }
+
+// The years move closer together as time passes. Leave out one that would touch the year before it, or "Today".
+function years(now = new Date()) {
+  const today = chart.querySelector('.years .today')!.getBoundingClientRect();
+  let edge = -Infinity;
+  for (const el of all('.years [data-from]')) {
+    el.hidden = !yearFits(place(el.dataset.from!, now));
+    if (el.hidden) continue;
+    const box = el.getBoundingClientRect();
+    if (box.left < edge + 4 || (today.width && box.right > today.left - 4)) el.hidden = true;
+    else edge = box.right;
+  }
+}
 draw();
+addEventListener('resize', () => years());
+document.fonts.ready.then(() => years());
 // A tab left open for days still ends at today.
 document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
 
@@ -77,12 +96,15 @@ chart.querySelector<HTMLDetailsElement>('#timo')!.addEventListener('toggle', (e)
 const digits = chart.querySelector<HTMLElement>('.tick b')!;
 const two = (n: number) => String(n).padStart(2, '0');
 function tick() {
-  const s = Math.floor(performance.now() / 1000), h = Math.floor(s / 3600);
+  const s = Math.max(0, Math.floor((Date.now() - performance.timeOrigin) / 1000)), h = Math.floor(s / 3600);
   const text = (h ? `${h}:` : '') + `${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
   if (digits.textContent !== text) digits.textContent = text;
 }
-tick();
-setInterval(tick, 250);
+if (calm.matches) digits.parentElement!.hidden = true;
+else {
+  tick();
+  setInterval(tick, 250);
+}
 
 // 3. Opening a bar ---------------------------------------------------------
 
@@ -135,10 +157,11 @@ for (const row of rows) {
 addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   const row = rows.find((r) => r.open);
-  if (row) {
-    shut(row);
-    row.querySelector('summary')!.focus();
-  }
+  const box = row?.getBoundingClientRect();
+  // Not when the reader has scrolled past it: that would throw them back up the page.
+  if (!row || !box || box.bottom < 0 || box.top > innerHeight) return;
+  shut(row);
+  row.querySelector('summary')!.focus({ preventScroll: true });
 });
 
 function fromAddress() {

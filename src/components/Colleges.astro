@@ -2,8 +2,8 @@
 import Shot from './Shot.astro';
 import { work } from '../data/site.ts';
 import { longDate } from '../lib/dates.ts';
+import subjects from '../assets/work/floret-subjects.png';
 import progress from '../assets/work/floret-progress.png';
-import review from '../assets/work/floret-review.png';
 import batches from '../assets/work/transit-batches.png';
 const { floret, transit } = work;
 const sizes = '(min-width: 901px) 31vw, (min-width: 600px) 48vw, 100vw';
@@ -15,18 +15,18 @@ const sizes = '(min-width: 901px) 31vw, (min-width: 600px) 48vw, 100vw';
     <p class="days"><time-since from={floret.since} format="days">Since {floret.since.slice(0, 4)}</time-since></p>
     <div class="words">
       <p class="lede">Syllabus, attendance and submissions for students and teachers of a design college.</p>
-      <p>Android, React Native. Built at BuildNBoost.<br /> On Google Play since {longDate(floret.since)}.<br /> Last updated {longDate(floret.updated)}.</p>
+      <p>Android, React Native. Built at BuildNBoost, published by Nilede Technologies.<br /> On Google Play since {longDate(floret.since)}.<br /> Last updated {longDate(floret.updated)}.</p>
       <p class="links"><a href={floret.store}>See it on Google Play</a></p>
     </div>
-    <figure class="phone tall"><Shot src={progress} cut="10.1%" sizes={sizes} alt="Floret app, one topic of the syllabus. Finished parts are green, the current part is yellow." /></figure>
-    <figure class="phone sheet"><Shot src={review} cut="74.2%" sizes={sizes} alt="Floret app, a student rates a lesson with stars and can write a review." /></figure>
+    <figure class="phone"><Shot src={subjects} cut="10.1%" sizes={sizes} alt="Floret app, list of subjects in the first semester of the Diploma in Fashion Designing." /></figure>
+    <figure class="phone"><Shot src={progress} cut="10.1%" sizes={sizes} alt="Floret app, one topic of the syllabus, with submissions, notes and two finished parts in green." /></figure>
   </article>
   <article class="transit" id="trans-it-full">
     <h2>{transit.name}</h2>
     <p class="days"><time-since from={transit.since} format="days">Since {transit.since.slice(0, 4)}</time-since></p>
     <div class="words">
       <p class="lede">Batches, courses and attendance for a computer institute.</p>
-      <p>Android, React Native. Built at BuildNBoost.<br /> On Google Play since {longDate(transit.since)}.<br /> Last updated {longDate(transit.updated)}.</p>
+      <p>Android, React Native. Built at BuildNBoost, published by Nilede Technologies.<br /> On Google Play since {longDate(transit.since)}.<br /> Last updated {longDate(transit.updated)}.</p>
       <p class="links"><a href={transit.store}>See it on Google Play</a></p>
     </div>
     <figure class="phone"><Shot src={batches} cut="8.2%" sizes={sizes} alt="Trans-IT app, batches listed by time of day under a red bar with Batches and Courses tabs." /></figure>
