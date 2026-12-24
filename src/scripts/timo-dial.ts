@@ -1,0 +1,266 @@
+// <timo-dial minutes="25"></timo-dial>, a working copy of the control in Timo:
+// scroll or drag the digits to set, tap to start or pause.
+// Add `compact` for a small one inside something else: no text below it, and a finger
+// that starts on it still scrolls the page.
+// Style from outside with --timo-size, --timo-ink, --timo-pill, --timo-hint, --timo-hint-size.
+
+interface Wheel {
+  el: HTMLElement;
+  faces: HTMLElement[];
+  pos: number; // where the digits are now
+  target: number; // where they are going
+  v: number;
+}
+
+const template = `
+  <style>
+    :host { display: inline-grid; justify-items: center; gap: 18px; --s: var(--timo-size, 80px); color: var(--timo-ink, #fff);
+      font-family: 'Space Grotesk Variable', system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+    .pill { display: flex; align-items: center; background: var(--timo-pill, #121212); border-radius: calc(var(--s) * .45);
+      padding: calc(var(--s) * .16) calc(var(--s) * .42); cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+    :host([compact]) .pill { touch-action: pan-y; }
+    .pill.drag { cursor: grabbing; }
+    .wheel { position: relative; width: calc(var(--s) * 1.28); height: calc(var(--s) * 1.12); overflow: hidden; outline: none; border-radius: 8px; }
+    .wheel:focus-visible { box-shadow: inset 0 0 0 3px currentColor; }
+    .wheel span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: var(--s); line-height: 1;
+      font-variant-numeric: tabular-nums; }
+    .colon { display: grid; gap: calc(var(--s) * .24); padding: 0 calc(var(--s) * .16); }
+    .colon i { width: calc(var(--s) * .14); height: calc(var(--s) * .14); border-radius: 50%; background: currentColor; }
+    button { font: 600 var(--timo-hint-size, 16px)/1.3 'Space Grotesk Variable', system-ui, sans-serif; color: var(--timo-hint, #9a9a9a);
+      background: none; border: 0; min-height: 44px; padding: 0 16px; cursor: pointer; border-radius: 10px; }
+    :host([compact]) button { display: none; }
+    button:hover { color: var(--timo-ink, #fff); }
+    button:focus-visible { outline: 3px solid var(--timo-ink, #fff); outline-offset: 2px; }
+  </style>
+  <div class="pill" role="group" aria-label="Timer">
+    <div class="wheel" tabindex="0" role="spinbutton" aria-label="Minutes. Press Enter to start or pause" aria-valuemin="0" aria-valuemax="59"></div>
+    <div class="colon" aria-hidden="true"><i></i><i></i></div>
+    <div class="wheel" tabindex="0" role="spinbutton" aria-label="Seconds. Press Enter to start or pause" aria-valuemin="0" aria-valuemax="59"></div>
+  </div>
+  <button type="button"></button>`;
+
+const wrap = (n: number) => ((Math.round(n) % 60) + 60) % 60;
+
+export class TimoDial extends HTMLElement {
+  running = false;
+  #done = false;
+  #pill!: HTMLElement;
+  #button!: HTMLButtonElement;
+  #wheels: Wheel[] = [];
+  #calm = matchMedia('(prefers-reduced-motion: reduce)');
+  #ends = 0;
+  #timer = 0;
+  #frame = 0;
+  // The wheel turns the digits only after the pointer has moved over them on purpose, not from
+  // a small jitter. If the page scrolls and the dial ends up under a resting pointer, the page
+  // keeps scrolling.
+  #armed = false;
+  #travel = 0;
+  #last = { x: NaN, y: NaN };
+  #lastPageScroll = -1e4;
+
+  connectedCallback() {
+    if (!this.shadowRoot) this.#build();
+    addEventListener('scroll', this.#onPageScroll, { passive: true });
+    addEventListener('pointermove', this.#onPointer, { passive: true });
+  }
+  disconnectedCallback() {
+    removeEventListener('scroll', this.#onPageScroll);
+    removeEventListener('pointermove', this.#onPointer);
+    this.stop();
+    cancelAnimationFrame(this.#frame);
+    this.#frame = 0;
+  }
+
+  get total() {
+    return wrap(this.#wheels[0].target) * 60 + wrap(this.#wheels[1].target);
+  }
+
+  /** Turn the digits to a number of seconds. */
+  set(seconds: number) {
+    this.#done = false;
+    this.#turnTo(seconds);
+    this.#label();
+  }
+
+  /** Start or pause. At zero, go back to 25 minutes. */
+  toggle() {
+    if (this.running) return this.stop();
+    if (this.#done || !this.total) return this.set(25 * 60);
+    this.running = true;
+    this.#ends = performance.now() + this.total * 1000;
+    this.#timer = window.setInterval(() => {
+      const left = Math.max(0, Math.ceil((this.#ends - performance.now()) / 1000));
+      if (left !== this.total) this.#turnTo(left);
+      if (!left) {
+        this.#done = true;
+        this.stop();
+      }
+    }, 100);
+    this.#label();
+  }
+
+  stop() {
+    clearInterval(this.#timer);
+    this.running = false;
+    if (this.#button) this.#label();
+  }
+
+  #onPageScroll = () => {
+    this.#lastPageScroll = performance.now();
+    this.#armed = false;
+    this.#travel = 0;
+  };
+  #onPointer = (e: PointerEvent) => {
+    if (!Number.isNaN(this.#last.x)) this.#travel += Math.abs(e.screenX - this.#last.x) + Math.abs(e.screenY - this.#last.y);
+    this.#last = { x: e.screenX, y: e.screenY };
+    this.#armed = this.#travel >= 12 && e.composedPath().includes(this.#pill);
+  };
+
+  #build() {
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = template;
+    this.#pill = root.querySelector<HTMLElement>('.pill')!;
+    this.#button = root.querySelector('button')!;
+    this.#wheels = [...root.querySelectorAll<HTMLElement>('.wheel')].map((el, i) => {
+      const faces = [0, 1].map(() => el.appendChild(document.createElement('span')));
+      const start = Number(this.getAttribute(i ? 'seconds' : 'minutes') ?? (i ? 0 : 25));
+      return { el, faces, pos: start, target: start, v: 0 };
+    });
+    this.#listen();
+    this.#draw();
+    this.#label();
+  }
+
+  #listen() {
+    for (const w of this.#wheels) {
+      let left = 0;
+      w.el.addEventListener('wheel', (e) => {
+        if (this.running || !this.#armed || performance.now() - this.#lastPageScroll < 250) return;
+        e.preventDefault();
+        left += e.deltaMode ? e.deltaY * 24 : e.deltaY;
+        const step = Math.trunc(left / 24);
+        if (step) {
+          left -= step * 24;
+          this.#nudge(w, step);
+        }
+      }, { passive: false });
+      w.el.addEventListener('keydown', (e) => {
+        const step = { ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+        if (step) this.#nudge(w, step);
+        else if (e.key === 'Enter' || e.key === ' ') this.toggle();
+        else return;
+        e.preventDefault();
+      });
+    }
+
+    let grip: { w?: Wheel; y: number; last: number; t: number; v: number; moved: boolean; start: number; tapOnly: boolean } | null = null;
+    this.#pill.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      const w = this.#wheels.find((x) => e.composedPath().includes(x.el));
+      const tapOnly = this.hasAttribute('compact') && e.pointerType === 'touch';
+      grip = { w, y: e.clientY, last: e.clientY, t: performance.now(), v: 0, moved: false, start: w?.pos ?? 0, tapOnly };
+      if (!tapOnly) this.#pill.setPointerCapture(e.pointerId);
+    });
+    this.#pill.addEventListener('pointermove', (e) => {
+      if (!grip) return;
+      if (Math.abs(e.clientY - grip.y) > 6) grip.moved = true;
+      if (!grip.moved || !grip.w || grip.tapOnly || this.running) return;
+      this.#pill.classList.add('drag');
+      const h = grip.w.el.clientHeight, now = performance.now();
+      grip.v = 0.7 * grip.v + 0.3 * ((grip.last - e.clientY) / h / Math.max(1, now - grip.t));
+      grip.last = e.clientY;
+      grip.t = now;
+      grip.w.pos = grip.w.target = grip.start + (grip.y - e.clientY) / h;
+      this.#done = false;
+      this.#draw();
+    });
+    const drop = (e: PointerEvent) => {
+      const g = grip;
+      grip = null;
+      this.#pill.classList.remove('drag');
+      if (!g || e.type === 'pointercancel') {
+        if (g?.w && !g.tapOnly && !this.running) this.#nudge(g.w, 0);
+        return;
+      }
+      if (!g.moved) this.toggle();
+      else if (g.w && !g.tapOnly && !this.running) {
+        // Let go while moving and the digits roll on a little.
+        g.w.target = Math.round(g.w.pos + (this.#calm.matches ? 0 : g.v * 260));
+        this.#spin();
+        this.#label();
+      }
+    };
+    this.#pill.addEventListener('pointerup', drop);
+    this.#pill.addEventListener('pointercancel', drop);
+    this.#button.addEventListener('click', () => this.toggle());
+  }
+
+  #nudge(w: Wheel, step: number) {
+    if (this.running) return;
+    this.#done = false;
+    w.target = Math.round(w.target) + step;
+    this.#spin();
+    this.#label();
+  }
+
+  // Each pair of digits takes the shorter way round.
+  #turnTo(seconds: number) {
+    [Math.floor(seconds / 60) % 60, seconds % 60].forEach((n, i) => {
+      const w = this.#wheels[i];
+      let step = n - wrap(w.target);
+      if (step > 30) step -= 60;
+      if (step < -30) step += 60;
+      w.target = Math.round(w.target) + step;
+    });
+    this.#spin();
+  }
+
+  #spin() {
+    if (this.#calm.matches) {
+      for (const w of this.#wheels) {
+        w.pos = w.target;
+        w.v = 0;
+      }
+      return this.#draw();
+    }
+    if (this.#frame) return;
+    let then = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min(0.032, Math.max(0, now - then) / 1000);
+      then = now;
+      let busy = false;
+      for (const w of this.#wheels) {
+        w.v += ((w.target - w.pos) * 260 - w.v * 27) * dt;
+        w.pos += w.v * dt;
+        if (Math.abs(w.target - w.pos) < 0.002 && Math.abs(w.v) < 0.02) {
+          w.pos = w.target;
+          w.v = 0;
+        } else busy = true;
+      }
+      this.#draw();
+      this.#frame = busy ? requestAnimationFrame(step) : 0;
+    };
+    this.#frame = requestAnimationFrame(step);
+  }
+
+  #draw() {
+    for (const w of this.#wheels) {
+      const base = Math.floor(w.pos), part = w.pos - base;
+      w.faces.forEach((face, k) => {
+        face.textContent = String(wrap(base + k)).padStart(2, '0');
+        face.style.transform = `translateY(${(k - part) * 100}%)`;
+      });
+      w.el.setAttribute('aria-valuenow', String(wrap(w.target)));
+    }
+  }
+
+  #label() {
+    this.#button.textContent = this.running ? 'Tap to pause'
+      : this.#done ? 'Done. Tap to set again'
+      : this.total ? 'Scroll to set, tap to start'
+      : 'Tap to set 25 minutes';
+    this.toggleAttribute('running', this.running);
+  }
+}
+customElements.define('timo-dial', TimoDial);

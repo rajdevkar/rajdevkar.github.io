@@ -1,12 +1,7 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 
-// https://astro.build/config
 export default defineConfig({
-  site: 'https://rajdevkar.github.io',
-  integrations: [
-    tailwind({
-      applyBaseStyles: false,
-    }),
-  ],
+  site: 'https://www.rajdevkar.dev',
+  build: { inlineStylesheets: 'always' },
+  devToolbar: { enabled: false },
 });

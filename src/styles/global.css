@@ -1,159 +1,405 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Still running
+   White, ink, one vermilion for software that is live, one grey for finished work.
+   Anything still in use runs off the right edge of the window. Anything finished stops short. */
 
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
-/* ---- Base ---- */
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    @apply bg-white text-gray-900 font-sans;
-    background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
-    background-size: 20px 20px;
-    transition: background-color 0.3s, color 0.3s;
-  }
-
-  body.dark {
-    @apply bg-[#111111] text-gray-100;
-    background-image: radial-gradient(circle, #262626 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
-
-  .dark body {
-    @apply bg-[#111111] text-gray-100;
-    background-image: radial-gradient(circle, #262626 1px, transparent 1px);
-    background-size: 20px 20px;
+:root {
+  --ink: #111;
+  --live: #ff4b26;
+  --live-quiet: #ffb9a8;
+  --done: #b4b4b4;
+  --pale: #ebebeb;
+  --m: 16px;                       /* page margin */
+  /* One chart row, gap included: what is left of the window after everything else, shared out. */
+  --row: clamp(48px, (100svh - 455px) / 6.84, 84px);
+  --gap: 3px;
+  --name: calc(var(--row) * .42);
+  --job: max(44px, var(--row) * .84);
+}
+@media (min-width: 901px) {
+  :root {
+    --m: clamp(24px, 1.95vw, 40px);
+    --row: clamp(52px, min((100svh - 170px) / 8.78, 6.3vw), 116px);
+    --name: calc(var(--row) * .6);
+    --job: max(44px, var(--row) * .78);
+    --col: 28.9vw;                 /* where the second column starts, all the way down the page */
+    --third: calc((100vw - 2 * var(--m) - 56px) / 3);   /* and the last column, 28px gaps */
   }
 }
 
-/* ---- Gutter diagonal pattern ---- */
-.gutter-pattern {
-  background-image: repeating-linear-gradient(
-    315deg,
-    currentColor 0,
-    currentColor 1px,
-    transparent 0,
-    transparent 50%
-  );
-  background-size: 10px 10px;
-  background-attachment: fixed;
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; scroll-behavior: smooth; }
+body {
+  background: #fff; color: var(--ink);
+  font: 400 18px/1.45 Archivo, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+ol { list-style: none; padding: 0; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--m); top: -80px; z-index: 5; background: var(--ink); color: #fff; padding: 12px 18px; }
+.skip:focus { top: 12px; }
+.if-wide, .if-touch { display: none; }
+.keep { white-space: nowrap; }
+[hidden] { display: none !important; }
+/* Only true while the timer works. */
+.live-only { display: none; }
+body:has(timo-dial:defined) .live-only { display: inline; }
+
+h1, h2, h3 { font-weight: 700; }
+/* Text set narrow keeps a narrow face while Archivo is still loading, so the chart holds its shape. */
+.name, .mark, .tick, .try p, .years, .jobline a, .span, .ticker, .huge, .days, .mail, .colleges h2, .small h2, .jobs h3 {
+  font-family: Archivo, "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+}
+.lede { font-size: 22px; line-height: 1.3; font-weight: 500; }
+.words { display: grid; gap: 16px; align-content: start; }
+.words p { max-width: 34em; }
+.lede, .words .lede { max-width: 25em; text-wrap: balance; }
+.links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* Top line ------------------------------------------------------------- */
+.top { padding: 10px var(--m) 0; position: relative; }
+.who strong { display: flex; align-items: center; min-height: 44px; font-size: 22px; line-height: 1; font-weight: 750; letter-spacing: -.01em; }
+.who span { display: block; font-size: clamp(16px, 4.4vw, 17px); line-height: 1.3; margin-bottom: 4px; }
+.intro { font-size: 17px; line-height: 1.3; text-wrap: balance; }
+.top nav { position: absolute; right: calc(var(--m) - 8px); top: 10px; display: flex; }
+.top nav a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 17px; }
+
+/* Headline ------------------------------------------------------------- */
+.headline { display: grid; padding: 18px var(--m) 14px; }
+.headline > * {
+  grid-area: 1 / 1;
+  font-size: clamp(38px, 10.8vw, 60px); line-height: 1.02; font-weight: 640; letter-spacing: -.035em; font-stretch: 94%;
+}
+.headline > * > span { display: block; text-wrap: balance; }
+.say { visibility: hidden; }
+.headline.saying h1 { opacity: 0; }
+.headline.saying .say { visibility: visible; }
+.headline.saying ~ .chart .try p { visibility: hidden; }
+
+/* Chart ---------------------------------------------------------------- */
+.chart { position: relative; padding-left: var(--m); }
+.key { font-size: 16px; line-height: 1.35; padding: 0 var(--m) 12px 0; }
+
+.row { position: relative; }
+.row summary {
+  display: flex; align-items: center;
+  height: calc(var(--row) - var(--gap)); margin: 0 0 var(--gap) var(--from);
+  background: var(--live); cursor: pointer; list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.row summary::-webkit-details-marker { display: none; }
+.row summary:focus-visible { outline: 3px solid var(--ink); outline-offset: -7px; }
+.done summary { background: var(--done); margin-right: calc(100% - var(--to)); }
+
+.name { font-size: var(--name); line-height: 1; font-weight: 700; font-stretch: 70%; letter-spacing: -.012em; padding-left: .3em; }
+.beside .name, .beside-narrow .name {
+  position: absolute; right: calc(100% - var(--from)); height: calc(var(--row) - var(--gap));
+  display: flex; align-items: center; padding: 0 .3em; white-space: nowrap;
+}
+.done.beside .name { right: auto; left: var(--to); }
+summary:hover .name { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .14em; }
+
+.row:has(.mark) .name { padding-right: 74px; }
+
+/* The last update: a tick at its real date, with the date written next to it. */
+.mark {
+  position: absolute; right: calc(100% - var(--at)); height: calc(var(--row) - var(--gap));
+  display: grid; align-content: center; text-align: right;
+  font-size: 14px; line-height: 1.1; font-weight: 500; font-stretch: 75%;
+  padding-right: 6px; border-right: 4px solid var(--ink);
+}
+.mark span { display: block; }
+
+/* A look at the software, in the corner the chart leaves empty. Wide windows only. */
+.peek { display: none; }
+
+/* The working timer in the Timo row, and the count inside the counter's bar. */
+.try { position: relative; height: 0; z-index: 1; }
+.try timo-dial { position: absolute; left: 0; top: 0; --timo-size: calc((var(--row) - var(--gap)) / 1.44); }
+.try p { position: absolute; top: 0; height: calc(var(--row) - var(--gap)); display: grid; align-content: center;
+  left: calc((var(--row) - var(--gap)) * 2.68 + 9px); font-size: 14px; line-height: 1.2; font-weight: 500; font-stretch: 82%; }
+.try:has(+ .row[open]) { visibility: hidden; }
+.try timo-dial:not(:defined) { pointer-events: none; }
+.try:has(timo-dial:not(:defined)) p { display: none; }   /* no script, no working timer */
+.tick { display: flex; align-items: center; }
+.tick b { font-size: var(--name); line-height: 1; font-weight: 700; font-stretch: 70%; letter-spacing: -.012em; padding-left: .3em; }
+.tick span { display: none; }
+.tick b:empty ~ span { display: none; }
+
+.years { position: relative; height: 26px; font-size: 14px; font-weight: 500; font-stretch: 72%; }
+.years li { position: absolute; left: var(--from); top: 4px; line-height: 1.3; }
+.years .today { display: none; }
+
+.jobline { position: relative; height: calc(var(--job) + 24px); }
+.jobline li { position: absolute; left: var(--from); width: calc(var(--to) - var(--from)); padding-right: 2px; }
+.jobline li:last-child { padding-right: 0; }
+.jobline a {
+  display: flex; align-items: center; height: var(--job);
+  background: var(--ink); color: #fff; text-decoration: none;
+  font-size: 17px; line-height: 1.05; font-weight: 600; font-stretch: 78%; padding: 0 7px;
+}
+.jobline a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.jobline a:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.jobline li:first-child a { color: var(--ink); align-items: end; height: calc(var(--job) + 24px); padding: 0; white-space: nowrap; background: none; position: relative; }
+.jobline li:first-child a::before { content: ""; position: absolute; inset: 0 0 24px; background: var(--ink); }
+.jobline li:first-child a:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
+
+@media (hover: none) {
+  .if-hover { display: none; }
+  .if-touch { display: inline; }
+}
+@media (hover: hover) {
+  .chart:has(summary:hover, .jobline a:hover) .live:not([open]) summary:not(:hover) { background: var(--live-quiet); }
 }
 
-/* ---- Divider borders ---- */
-.section-divider {
-  @apply border-t border-gray-200 dark:border-[#262626];
+/* A bar, opened -------------------------------------------------------- */
+.panel {
+  position: relative; margin: calc(var(--gap) * -1) 0 var(--gap) calc(var(--m) * -1);
+  background: var(--live); padding: 24px var(--m) 28px;
+}
+.row::details-content { block-size: 0; overflow-y: clip; transition: block-size .32s cubic-bezier(.2, .7, .2, 1), content-visibility .32s allow-discrete; }
+.row[open]::details-content { block-size: auto; }
+.row.at-once::details-content { transition: none; }
+.span { font-size: 44px; line-height: .95; text-wrap: balance; font-weight: 700; font-stretch: 70%; letter-spacing: -.012em; }
+.panel .words { gap: 14px; }
+@media (max-width: 900px) {
+  /* The length of time comes first, beside Close, then the picture, then the words. */
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .panel .words { display: contents; }
+  .panel .span { order: -1; padding-right: 80px; margin-bottom: 6px; }
+  .panel figure { margin-bottom: 8px; }
+  .panel .phone { aspect-ratio: 828 / 840; width: 100%; }
+}
+.close { position: absolute; right: calc(var(--m) - 12px); top: 12px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit;
+  font: 600 18px/1 Archivo, Arial, sans-serif; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; cursor: pointer; z-index: 1; }
+.close:hover { text-decoration-thickness: 4px; }
+
+.panel-timo { background: #000; color: #fff; }
+.panel-timo .dial { --timo-size: calc((100vw - 2 * var(--m)) / 3.88); margin: 8px 0; }
+.panel-done { background: var(--done); margin-right: var(--m); display: grid; gap: 12px; padding-top: 60px; }
+.panel-done p { max-width: 34em; text-wrap: balance; }
+.ticker { font-size: 21vw; line-height: .94; font-weight: 700; font-stretch: 66%; letter-spacing: -.02em; }
+.ticker-note { margin: 0 0 16px; }
+
+/* Pictures ------------------------------------------------------------- */
+.web img { border-radius: 14px 14px 0 0; }
+figcaption { text-wrap: balance; font-size: 16px; line-height: 1.35; padding: 10px var(--m) 0 0; }
+.off-edge { overflow: hidden; }
+.off-edge img { margin-top: -2px; }  /* the captures have a stray line along the top */
+.phone { max-width: 445px; aspect-ratio: 828 / 1127; overflow: hidden; background: var(--pale); }
+.phone img { width: 100%; margin-top: calc(var(--cut) * -1); }
+
+.huge { font-size: 27vw; line-height: .99; font-weight: 750; font-stretch: 66%; letter-spacing: -.025em; margin: -.08em 0 8px -.01em; }
+
+/* Agency Cloud --------------------------------------------------------- */
+.agency { padding: 72px 0 72px var(--m); display: grid; gap: 36px; }
+.agency .words { padding-right: var(--m); }
+.screens { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; min-width: 0; }
+/* On a phone the pictures stay near full size and run off the edge, starting past the app's own menus. */
+.agency .off-edge img { max-width: none; width: 780px; margin: -35px 0 0 -142px; border-radius: 0; }
+.agency .strip .off-edge { background: var(--pale); padding: 20px 0 20px 20px; }
+.agency .strip .off-edge img { width: 720px; margin: 0; border-radius: 0; clip-path: inset(0 0 2px round 13px); }
+
+/* The still face, for when the script is off. Same size as the working one. */
+.still { display: grid; place-items: center; width: calc(var(--timo-size) * 3.86); height: calc(var(--timo-size) * 1.44); margin-bottom: 62px;
+  background: #121212; color: #fff; border-radius: calc(var(--timo-size) * .45); font: 700 var(--timo-size)/1 "Space Grotesk Variable", system-ui, sans-serif; }
+
+/* Timo ----------------------------------------------------------------- */
+.timo { background: #000; color: #fff; padding: 56px var(--m) 56px; display: grid; gap: 48px; }
+.timo .dial { --timo-size: calc((100vw - 2 * var(--m)) / 3.88); display: grid; gap: 10px; justify-items: start; }
+
+/* Colleges ------------------------------------------------------------- */
+.colleges { background: var(--live); padding: 56px var(--m) 0; display: grid; gap: 64px; }
+.colleges h2 { font-size: 30px; line-height: 1; font-stretch: 70%; }
+.days { font-size: 26.5vw; line-height: .86; font-weight: 750; font-stretch: 62%; letter-spacing: -.03em; margin: 8px 0 22px -.03em; }
+.colleges .phone { margin-top: 26px; width: 100%; }
+.colleges .sheet { margin-top: 16px; border-radius: 18px 18px 0 0; }
+
+/* Two small ones ------------------------------------------------------- */
+.small { padding: 72px var(--m); display: grid; gap: 64px; }
+.small article { display: grid; gap: 14px; align-content: start; }
+.small h2 { font-size: 40px; line-height: .95; font-stretch: 70%; letter-spacing: -.012em; }
+.install { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.copy { min-height: 44px; min-width: 48px; padding: 0; text-align: left; border: 0; background: none; color: inherit; cursor: pointer;
+  font: 600 1em/1 Archivo, Arial, sans-serif; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.copy:hover { text-decoration-thickness: 4px; }
+.install code { font: inherit; font-weight: 600; user-select: all; background: var(--pale); padding: .35em .5em; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 2; }
+
+/* Jobs ----------------------------------------------------------------- */
+.jobs { background: var(--ink); color: #fff; padding: 64px var(--m); }
+.jobs ol { display: grid; gap: 48px; }
+.jobs h3 { font-size: 15.4vw; line-height: .88; font-stretch: 64%; letter-spacing: -.02em; margin: 4px 0 12px; }
+.jobs li { scroll-margin-top: 48px; }
+.role { font-weight: 700; text-wrap: balance; }
+.degree { margin-top: 64px; }
+
+/* Contact -------------------------------------------------------------- */
+footer { padding: 72px 0 28px var(--m); }
+footer h2 { font-size: 26px; line-height: 1.15; font-stretch: 100%; font-weight: 600; letter-spacing: -.02em; padding-right: var(--m); }
+.mail { display: block; background: var(--live); margin: 22px 0; padding: .28em 0 .32em .16em; font-size: 11.6vw; line-height: 1; font-weight: 750; font-stretch: 64%; letter-spacing: -.02em; text-decoration: none; }
+.mail:hover { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .1em; }
+.mail:focus-visible { outline: 4px solid var(--ink); outline-offset: -10px; }
+.last { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; }
+.last span { flex: 1 0 100%; }
+.last a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Between phone and desk ------------------------------------------------ */
+@media (min-width: 600px) and (max-width: 900px) {
+  .mark, .try p, .years { font-size: 16px; }
+  .row:has(.mark) .name { padding-right: 90px; }
+  .try p { left: calc((var(--row) - var(--gap)) * 2.68 + 14px); }
+  .agency .off-edge img { width: calc(100% + 16px); margin: -2px 0 0; border-radius: 14px 0 0 0; }
+  .agency .strip .off-edge { padding-right: var(--m); }
+  .agency .strip .off-edge img { width: 100%; margin: 0; }
+  .headline > * { font-size: 9.2vw; line-height: 1; }
+  .huge { font-size: 20vw; }
+  .jobs h3 { font-size: 10.5vw; }
+  .floret { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .floret > :not(.phone) { grid-column: 1 / -1; }
+  .colleges .sheet { margin-top: 26px; }
+  .transit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .transit h2, .transit .days { grid-column: 1 / -1; }
+  .days { font-size: 19vw; margin-bottom: 32px; }
+  .transit .phone { margin-top: 0; }
+  .panel-phone { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto) 1fr; }
+  .panel-phone .span { grid-column: 1 / -1; }
+  .panel-phone .phone { grid-area: 2 / 1 / span 3; }
+  .panel-phone .words > :not(.span) { grid-column: 2; align-self: start; }
 }
 
-/* ---- Tech chip / tag ---- */
-@layer components {
-  .tech-chip {
-    @apply inline-flex items-center px-2 py-0.5 text-[11px] font-mono
-           border border-gray-300 dark:border-[#333] rounded
-           text-gray-600 dark:text-gray-400
-           bg-white dark:bg-transparent;
-  }
+/* Wide windows --------------------------------------------------------- */
+@media (min-width: 901px) {
+  .if-wide { display: revert; }
+  .if-narrow { display: none; }
+  body { font-size: 19px; }
+  .lede { font-size: 26px; line-height: 1.24; letter-spacing: -.01em; }
 
-  /* Hero contact grid row */
-  .contact-row {
-    @apply flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400;
-  }
+  .top { display: grid; grid-template-columns: 36vw 1fr auto; padding-top: 20px; min-height: 106px; align-items: start; }
+  .top { font-size: 19px; }
+  .who strong { min-height: 0; font-size: 24px; line-height: 1.15; }
+  .who span, .intro { font-size: 18px; line-height: 1.35; }
+  .intro { max-width: 17em; }
+  .top nav { position: static; margin: -9px -10px 0 0; }
+  .top nav a { padding: 0 10px; font-size: 18px; }
 
-  .contact-icon {
-    @apply text-gray-400 dark:text-gray-500 flex-shrink-0;
-  }
+  /* Headline lines and chart rows share one height, so the last line of the
+     headline sits level with the first bar. */
+  .headline { padding-top: 0; padding-bottom: 0; }
+  .headline > * { position: relative; top: -.15em; font-size: calc(var(--row) * 1.02); line-height: var(--row); max-width: 14.4em; height: calc(var(--row) * 3); }
+  .chart { margin-top: calc(var(--row) * -1); }
+  .key { position: absolute; left: var(--m); top: calc(var(--row) * 2); height: var(--row); padding: 0; display: grid; align-content: center; font-size: 18px; }
+  .peek { display: block; position: absolute; left: var(--m); top: calc(var(--row) * 2); height: calc(var(--row) * 3 - var(--gap));
+    width: calc((100% - var(--m)) * .31 - 6px); overflow: hidden; background: #fff; visibility: hidden; }
+  .peek.on { visibility: visible; }
+  .peek > div { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; visibility: hidden; }
+  .peek.on > .on { visibility: visible; }
+  .peek img { width: 100%; max-width: none; margin-top: calc(var(--cut, 0%) * -1); }
+  .peek [data-for='agency-cloud'] img { width: 172%; margin: -8% 0 0 -34%; }
+  .beside-narrow .name { position: static; height: auto; padding-right: 0; }
 
-  /* Section heading */
-  .section-heading {
-    @apply text-2xl font-bold text-gray-900 dark:text-white tracking-tight;
-  }
+  .try timo-dial { left: auto; right: calc(100% - var(--from) + 14px); }
+  .try p { left: auto; right: calc(100% - var(--from) + 32px + (var(--row) - var(--gap)) * 2.68); text-align: right; font-size: 18px; line-height: 1.35; font-weight: 400; font-stretch: 100%; }
+  .tick span { display: block; margin-left: 12px; font-size: clamp(16px, var(--row) * .185, 20px); line-height: 1.1; font-weight: 500; font-stretch: 82%; }
 
-  /* Social card */
-  .social-card {
-    @apply flex-1 flex items-center gap-2.5 px-4 py-3 rounded-lg
-           bg-gray-900 dark:bg-[#1a1a1a] text-white
-           border border-gray-800 dark:border-[#2a2a2a]
-           hover:bg-gray-800 dark:hover:bg-[#222]
-           transition-colors duration-200 cursor-pointer;
-  }
+  .mark { font-size: clamp(16px, var(--row) * .185, 20px); padding-right: 9px; border-right-width: 5px; font-stretch: 82%; }
+  .years { height: 40px; font-size: 18px; font-stretch: 100%; }
+  .years li { top: 7px; }
+  .years .today { display: block; left: auto; right: var(--m); font-weight: 700; }
+  .jobline { height: calc(var(--job) + 24px); }
+  .jobline a { height: var(--job); font-size: min(var(--row) * .27, 1.58vw); font-stretch: 80%; padding: 0 .55em; }
+  .jobline li:first-child a { height: var(--job); color: #fff; background: var(--ink); align-items: center; white-space: normal; padding: 0 .55em; }
+  .jobline li:first-child a::before { content: none; }
+  .jobline li:first-child a:focus-visible { outline-color: #fff; outline-offset: -6px; }
 
-  /* Experience collapsible item */
-  .exp-item {
-    @apply border-b border-gray-100 dark:border-[#1e1e1e] last:border-0;
-  }
+  .panel { padding: 32px var(--m) 36px; }
+  .panel figure { margin: 0; }
+  .panel-agency img { border-radius: 14px 20px 0 0; }
+  .panel-agency, .panel-phone, .panel-timo { display: grid; column-gap: clamp(28px, 3.4vw, 64px); align-items: start; }
+  .panel-agency { grid-template-columns: minmax(0, min(56%, 1012px)) 1fr; }
+  .panel-phone { grid-template-columns: var(--col) 1fr; column-gap: 0; }
+  .panel-phone .phone { margin-right: 32px; aspect-ratio: 828 / 1000; }
+  .panel-timo { grid-template-columns: auto 1fr; align-items: center; padding-block: 64px; column-gap: 6vw; }
+  .panel-timo .dial { --timo-size: 9.4vw; margin: 0; }
+  .panel-phone .span { font-size: 9vw; }
+  .span { font-size: 5.2vw; margin-bottom: 8px; padding-right: 1.4em; }
+  .panel-done { margin-right: 40%; padding: 32px 130px 36px var(--m); }
+  .panel-counter { padding-top: 56px; }
+  .ticker { font-size: 14.5vw; line-height: .86; }
+  .ticker-note { margin: 30px 0 32px; }
+  .two { grid-template-columns: var(--col) 1fr; }
 
-  .exp-company {
-    @apply flex items-center gap-2 py-3 text-sm font-semibold
-           text-gray-900 dark:text-white;
-  }
+  .huge { font-size: 9.6vw; margin-bottom: 16px; }
+  .agency { grid-template-columns: minmax(var(--col), 1fr) minmax(0, 996px); gap: 0; padding: 120px 0 120px var(--m); }
+  .agency .words { position: sticky; top: 32px; align-self: start; padding-right: 40px; }
+  .screens { gap: 56px; }
+  .agency .off-edge img { width: calc(100% + 16px); max-width: none; margin: -2px 0 0; border-radius: 14px 0 0 0; }
+  .agency .strip .off-edge { padding: 36px var(--m) 36px 32px; }
+  .agency .strip .off-edge img { width: 100%; clip-path: inset(0 0 2px round 20px); }
 
-  .exp-role-row {
-    @apply flex items-center justify-between px-6 py-3 cursor-pointer
-           hover:bg-gray-50 dark:hover:bg-[#1a1a1a] transition-colors;
-  }
+  .timo { grid-template-columns: var(--col) 1fr; gap: 0; padding-block: 110px; align-items: center; }
+  .timo .words { padding-right: 40px; }
+  .timo .dial { --timo-size: 17.4vw; --timo-hint-size: 20px; }
 
-  .exp-details {
-    @apply px-6 pb-4;
-  }
+  .colleges { grid-template-columns: repeat(3, 1fr); gap: 0 28px; padding-top: 72px; }
+  /* Three steps: the first picture starts right under its number, the others under their words. */
+  .colleges article { display: grid; grid-template-rows: auto auto 1fr; align-content: start; }
+  .floret { grid-column: span 2; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .colleges .floret { grid-template-rows: auto auto 1fr; }
+  .floret .words { grid-area: 1 / 2 / span 3; }
+  .floret .tall { grid-area: 3 / 1; aspect-ratio: 828 / 1568; }
+  .floret .sheet { grid-area: 3 / 2; }
+  .colleges .phone { align-self: end; margin-top: 28px; }
+  .colleges .words p { max-width: 26em; }
+  .colleges h2 { font-size: clamp(28px, 3vw, 56px); }
+  .days { font-size: 8.4vw; margin-bottom: 28px; }
+  .phone { max-width: none; }
+
+  .small { grid-template-columns: 1fr var(--third); gap: 28px; padding-block: 120px; }
+  .small h2 { font-size: 4vw; }
+
+  .jobs { padding-block: 96px; }
+  .jobs ol { gap: 56px; }
+  .jobs li, .degree { display: grid; grid-template-columns: var(--col) minmax(0, 1fr) var(--third); align-items: baseline; }
+  .jobs h3 { font-size: 4.9vw; margin: 0; padding-right: 28px; }
+  .when { font-size: 26px; font-weight: 500; }
+  .degree { margin-top: 88px; }
+
+  footer { padding-top: 120px; }
+  footer h2 { font-size: 44px; }
+  .mail { font-size: 12.1vw; margin: 32px 0; }
+  .last span { flex: 0 0 auto; margin-right: auto; }
+  .last { padding-right: var(--m); }
 }
 
-/* ---- Monospace text ---- */
-.font-mono {
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+@media (min-width: 901px) and (max-width: 1180px) {
+  .top { min-height: 122px; }
+  .who span { max-width: 13em; }
+  .years .today { display: none; }
 }
 
-/* ---- Scrollbar ---- */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(156, 163, 175, 0.4);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(156, 163, 175, 0.7);
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .row::details-content { transition: none; }
 }
 
-/* ---- Reveal animation ---- */
-@layer utilities {
-  .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: none;
-  }
+/* The narrowest phones: the longest name needs a smaller size to stay on the page. */
+@media (max-width: 340px) {
+  .name { font-size: calc(var(--name) * .86); }
+  .row:has(.mark) .name { padding-right: 66px; }
 }
 
-/* ---- Verified badge ---- */
-.verified-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  background-color: #1d9bf0;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-/* ---- Pixel logo ---- */
-.pixel-logo {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -1px;
-  color: inherit;
-}
+/* Page not found ------------------------------------------------------- */
+.lost { padding: 12vh var(--m); display: grid; gap: 28px; justify-items: start; }
+.lost h1 { font-size: clamp(44px, 9vw, 150px); line-height: .98; font-weight: 640; letter-spacing: -.035em; font-stretch: 94%; text-wrap: balance; }
+.back { display: inline-flex; align-items: center; min-height: 64px; margin-right: calc(var(--m) * -1); padding: 0 1em; justify-self: stretch;
+  background: var(--live); font-size: clamp(24px, 3.4vw, 44px); font-weight: 700; font-stretch: 70%; text-decoration: none; }
+.back:hover { text-decoration: underline; text-decoration-thickness: .07em; }
+.who a { text-decoration: none; }

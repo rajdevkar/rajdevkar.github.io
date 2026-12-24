@@ -1,0 +1,34 @@
+---
+import Shot from './Shot.astro';
+import { work } from '../data/site.ts';
+import { longDate } from '../lib/dates.ts';
+import leads from '../assets/work/ac-leads.png';
+import invoice from '../assets/work/ac-invoice-strip.png';
+import attendance from '../assets/work/ac-attendance.png';
+const { agencyCloud } = work;
+const sizes = '(min-width: 1500px) 1012px, (min-width: 901px) 71vw, (min-width: 600px) 100vw, 780px';
+---
+
+<section class="agency" id="agency-cloud-full" tabindex="-1">
+  <div class="words">
+    <h2 class="huge">{agencyCloud.name}</h2>
+    <p class="lede">Invoices, clients, tasks and HR in one place, for small agencies.</p>
+    <p>I led a team of 3 at Nilede Technologies until 2025. I worked on the web app, the API connections and the iOS app.</p>
+    <p>Web and iOS. On the App Store since {longDate(agencyCloud.since)}.</p>
+    <p class="links"><a href={agencyCloud.web}>Visit agencyon.cloud</a> <a href={agencyCloud.store}>See it on the App Store</a></p>
+  </div>
+  <div class="screens">
+    <figure class="web">
+      <div class="off-edge"><Shot src={leads} sizes={sizes} alt="Agency Cloud leads board. Open deals sit in New, Following up, Interested and Not interested columns, with a value on each." /></div>
+      <figcaption>Leads board, as it looks today. <span>The names and figures are demo data.</span></figcaption>
+    </figure>
+    <figure class="web strip">
+      <div class="off-edge"><Shot src={invoice} sizes={sizes} alt="Status of one invoice: created, sent and paid in full, with total, paid amount, balance and due date." /></div>
+      <figcaption>Invoice status</figcaption>
+    </figure>
+    <figure class="web">
+      <div class="off-edge"><Shot src={attendance} sizes={sizes} alt="Agency Cloud attendance for one day, with counts of present, late and absent people above a list of employees." /></div>
+      <figcaption>Attendance</figcaption>
+    </figure>
+  </div>
+</section>
