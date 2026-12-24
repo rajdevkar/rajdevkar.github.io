@@ -23,15 +23,15 @@ const template = `
     .wheel { position: relative; width: calc(var(--s) * 1.28); height: calc(var(--s) * 1.12); overflow: hidden; outline: none; border-radius: 8px; }
     .wheel:focus-visible { box-shadow: inset 0 0 0 3px currentColor; }
     .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .wheel span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: var(--s); line-height: 1;
+      font-variant-numeric: tabular-nums; }
+    .colon { display: grid; gap: calc(var(--s) * .24); padding: 0 calc(var(--s) * .16); }
+    .colon i { width: calc(var(--s) * .14); height: calc(var(--s) * .14); border-radius: 50%; background: currentColor; }
     @media (forced-colors: active) {
       .pill { border: 2px solid; }
       .colon i { forced-color-adjust: none; background: CanvasText; }
       .wheel:focus-visible { outline: 3px solid Highlight; }
     }
-    .wheel span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: var(--s); line-height: 1;
-      font-variant-numeric: tabular-nums; }
-    .colon { display: grid; gap: calc(var(--s) * .24); padding: 0 calc(var(--s) * .16); }
-    .colon i { width: calc(var(--s) * .14); height: calc(var(--s) * .14); border-radius: 50%; background: currentColor; }
     button { font: 600 var(--timo-hint-size, 16px)/1.3 'Space Grotesk Variable', system-ui, sans-serif; color: var(--timo-hint, #9a9a9a);
       background: none; border: 0; min-height: 44px; padding: 0 16px; cursor: pointer; border-radius: 10px; }
     :host([compact]) button { display: none; }
@@ -87,7 +87,9 @@ export class TimoDial extends HTMLElement {
   /** Turn the digits to a number of seconds. */
   set(seconds: number) {
     this.#done = false;
+    this.#status.textContent = '';
     this.#turnTo(seconds);
+    this.#draw();
     this.#label();
   }
 
@@ -118,6 +120,7 @@ export class TimoDial extends HTMLElement {
     clearInterval(this.#timer);
     this.running = false;
     if (!this.#button) return;
+    this.#status.textContent = '';
     this.#draw();
     this.#label();
   }

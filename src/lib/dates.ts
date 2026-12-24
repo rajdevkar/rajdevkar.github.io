@@ -16,7 +16,8 @@ export const percent = (n: number) => `${n.toFixed(2)}%`;
 
 function monthsSince(iso: string, now: Date) {
   const [y, m, d] = iso.split('-').map(Number);
-  const [ny, nm, nd] = new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(now).split('-').map(Number);
+  // India is 5½ hours ahead of UTC all year.
+  const [ny, nm, nd] = new Date(now.getTime() + 19_800_000).toISOString().slice(0, 10).split('-').map(Number);
   return Math.max(0, (ny - y) * 12 + (nm - m) - (nd < d ? 1 : 0));
 }
 

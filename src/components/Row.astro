@@ -20,7 +20,7 @@ const style = [
 ].filter(Boolean).join(';');
 ---
 
-<details class:list={['row', until ? 'done' : 'live', kind]} name="work" id={id} data-from={since} data-to={until} data-say={say} style={style}>
+<details class:list={['row', until ? 'done' : 'live', updated && 'dated', kind]} name="work" id={id} data-from={since} data-to={until} data-say={say} style={style}>
   <summary>
     <h3 class="name">{name}</h3>
     <span class="vh">{spoken ?? <Fragment>Live for <span data-since={since}>{howLong(since)}</span></Fragment>}</span>

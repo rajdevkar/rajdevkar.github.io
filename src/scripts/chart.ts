@@ -157,8 +157,8 @@ for (const row of rows) {
 addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   const row = rows.find((r) => r.open);
-  const box = row?.getBoundingClientRect();
-  // Not when the reader has scrolled past it: that would throw them back up the page.
+  const box = row?.querySelector('summary')!.getBoundingClientRect();
+  // Not when the reader has scrolled past the bar: that would throw them back up the page.
   if (!row || !box || box.bottom < 0 || box.top > innerHeight) return;
   shut(row);
   row.querySelector('summary')!.focus({ preventScroll: true });

@@ -83,15 +83,16 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
     </div>
   </Row>
 
-  <Row id="agency-cloud" name={agencyCloud.name} since={agencyCloud.since} kind="beside-narrow" say="Agency Cloud|has been on the App Store for {since}." spoken={`On the App Store since ${monthYear(agencyCloud.since)}`}>
+  <Row id="agency-cloud" name={agencyCloud.name} since={agencyCloud.since} kind="beside-narrow" say={`Agency Cloud|has been on the App Store since ${monthYear(agencyCloud.since)}.`} spoken={`On the App Store since ${monthYear(agencyCloud.since)}`}>
     <div class="panel panel-agency">
-      <figure class="web">
+      <figure>
         <Shot src={tasks} sizes="(min-width: 901px) min(56vw, 1012px), 100vw" alt="Agency Cloud project board for a campaign launch, with tasks in To do, In progress, Review and Done columns." />
+        <figcaption>Task board in late 2026, after I left Nilede. The names and dates are demo data.</figcaption>
       </figure>
       <div class="words">
         <p class="span">On the App&nbsp;Store for <span data-since={agencyCloud.since}>{howLong(agencyCloud.since)}</span></p>
         <p class="lede">Invoices, clients, tasks and HR in one place, for small agencies.</p>
-        <p>I led a team of 3 at Nilede Technologies. I worked on the web app, the API connections and the iOS app.</p>
+        <p>I led a team of 3 at Nilede Technologies until 2025. I worked on the web app, the API connections and the iOS app.</p>
         <p>On the App Store since {longDate(agencyCloud.since)}.</p>
         <p class="links"><a href={agencyCloud.web}>Visit agencyon.cloud</a> <a href={agencyCloud.store}>See it on the App Store</a></p>
       </div>
@@ -115,7 +116,7 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
   <Row id="trans-it" name={transit.name} since={transit.since} updated={transit.updated} say="Trans-IT Computer Institute|has been live for {since}.">
     <div class="panel panel-phone">
       <figure class="phone">
-        <Shot src={batches} cut="8.2%" sizes="(min-width: 901px) 27vw, 100vw" alt="Trans-IT app, list of morning and afternoon batches." />
+        <Shot src={batches} cut="8.2%" sizes="(min-width: 901px) 27vw, 100vw" alt="Trans-IT app, list of morning batches." />
       </figure>
       <div class="words">
         <p class="span">Live for <span data-since={transit.since}>{howLong(transit.since)}</span></p>
