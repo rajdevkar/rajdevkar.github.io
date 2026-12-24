@@ -1,19 +1,22 @@
 {
   "name": "rajdevkar-portfolio",
   "type": "module",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": "24.x" },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "astro": "^4.16.0",
-    "@astrojs/tailwind": "^5.1.4",
-    "tailwindcss": "^3.4.17"
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "typescript": "^5.6.3"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
   }
 }

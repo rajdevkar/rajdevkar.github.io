@@ -1,0 +1,17 @@
+---
+import { person } from '../data/site.ts';
+const { home = false } = Astro.props as { home?: boolean };
+---
+
+<header class="top">
+  <p class="who">
+    <strong>{home ? <a href="/">{person.name}</a> : person.name}</strong>
+    <span>{person.role} at {person.employer}</span>
+  </p>
+  <p class="intro">{person.intro}</p>
+  <nav aria-label="Contact">
+    <a href={`mailto:${person.email}`}><span class="if-wide">{person.email}</span><span class="if-narrow">Email</span></a>
+    <a href={person.github}>GitHub</a>
+    <a href={person.linkedin}>LinkedIn</a>
+  </nav>
+</header>
