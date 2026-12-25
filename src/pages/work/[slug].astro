@@ -38,7 +38,7 @@ const isNew = apps.includes(project); // not out yet
         </Window>
       ) : (
         <div class:list={['media', 'poster', project.slug]}>
-          {project.pictures.map((p, i) => <div class:list={['phone', 'ab'[i]]}><Shot first {...p} sizes="(min-width: 786px) 330px, 42vw" /></div>)}
+          {project.pictures.map((p, i) => <div class:list={['phone', 'ab'[i]]}><Shot first {...p} sizes={isNew ? '(min-width: 690px) 290px, (min-width: 600px) 42vw, 64vw' : '(min-width: 786px) 330px, 42vw'} /></div>)}
         </div>
       )}
       <dl class="facts">
@@ -65,8 +65,7 @@ const isNew = apps.includes(project); // not out yet
       <section class="wrap">
         <h2 id="screens">More screens</h2>
         <p class="text">The real app in December 2026, with example content.</p>
-        {/* On a phone the list scrolls sideways, so it takes the focus for the arrow keys. */}
-        <ul class="screens" role="list" aria-labelledby="screens" tabindex="0">
+        <ul class="screens" role="list" aria-labelledby="screens">
           {project.screens.map(({ caption, ...p }) => (
             <li>
               <figure>

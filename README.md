@@ -1,6 +1,6 @@
 # rajdevkar.dev
 
-My portfolio: four finished projects and two apps I am building, with a page each, and a timer that runs on the first page.
+My portfolio: four projects and two apps I am building, with a page each, and a timer that runs on the first page.
 
 Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The scripts run the timer, the clock, the counters, the phone menu and the copy button.
 
@@ -55,7 +55,13 @@ After that, every push to `master` goes live and every pull request gets its own
 
 `recall-*.png` and `spareling-*.png` are the real screens of the two apps, December 2026, photographed in the iPhone simulator (750 × 1334) with made-up example content. Keep real people, test accounts and other companies' toys out of them.
 
-When Recall or Spareling reaches a store, give it `since`, `updated` and `store` in `src/data/site.ts`, a row in `src/components/Running.astro`, and change its status in `src/data/projects.ts` and the sentence in `src/components/Apps.astro`.
+When Recall or Spareling reaches a store:
+
+1. In `src/data/site.ts`, give it `since`, `updated` and `store`.
+2. In `src/data/projects.ts`, change its status, its "coming to" line, `role` and `link`. Then move it from `apps` into the `projects` list itself. If you only take it out of `apps`, its page disappears.
+3. Give it a card in `src/components/Work.astro`. The grid in `global.css` is made for four cards.
+4. Add it to `src/components/Running.astro`, and to the list and the sentence "Three of the apps" in `src/components/What.astro`.
+5. Correct the words in `src/components/Apps.astro`, the description in `src/pages/index.astro` and the first line of this file.
 
 ## Fonts
 
