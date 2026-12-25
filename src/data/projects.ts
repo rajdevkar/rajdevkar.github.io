@@ -208,13 +208,13 @@ const all = {
       ['Made with', 'React Native and Supabase'],
       ['Price', 'Free, without ads'],
     ],
-    role: 'I’m building the app, its website and the admin panel for its toy catalog.',
+    role: 'I’m building the app, its website and the admin panel for its toy catalogue.',
     story: 'Collectors end up with two of one toy and none of another. Spareling keeps track of both, and shows which friends have a spare of the toy you are missing.',
     parts: [
       { name: 'Checklists', text: 'Pick a set and tap the toys you have. The missing ones stay as grey shadows.' },
       { name: 'Swaps', text: 'The app suggests which toys to trade. Both collections change only when you have both confirmed the hand-over.' },
       { name: 'Chat', text: 'Talk it over and propose the swap in the same place. The messages are end-to-end encrypted.' },
-      { name: 'Proof that it is yours', text: 'Photograph a toy next to a code from the app, and friends see a verified mark on it.' },
+      { name: 'Proof that it is yours', text: 'Write the code from the app on paper and take a photo of it with the toy. Once it is checked, friends see a verified mark.' },
     ],
     screens: [
       { src: sparelingChat, cut: bar, caption: 'Agreeing on a swap', alt: 'A chat in Spareling. A friend offers a spare Grumble, you offer your Winder, and a swap card shows both toys with Decline, Counter and Accept buttons.' },
