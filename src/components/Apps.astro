@@ -1,0 +1,36 @@
+---
+// The two apps that are not out yet. Their pictures and words are in projects.ts.
+import Shot from './Shot.astro';
+import Out from './Out.astro';
+import { apps } from '../data/projects.ts';
+const sizes = '(min-width: 960px) 262px, (min-width: 600px) 26vw, 47vw';
+---
+
+<section id="apps" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Apps I’m building now</h2>
+      <p>Neither is out yet. These are their real screens, with example content.</p>
+    </div>
+
+    <div class="works apps">
+      {apps.map((app) => (
+        <article class="card">
+          <div class:list={['media', app.slug]}>
+            {[...app.pictures, app.screens![0]].map(({ src, alt, cut }) => <div class="phone"><Shot {src} {alt} {cut} {sizes} /></div>)}
+          </div>
+          <div class="body">
+            <div>
+              <p class="kind">{app.kind}</p>
+              <h3><a href={`/work/${app.slug}/`}>{app.name}</a></h3>
+            </div>
+            <div>
+              <p class="text">{app.line}</p>
+              <p class="foot"><span class="go" aria-hidden="true">About the app</span> <Out href={app.link.href}>{app.link.label}</Out></p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

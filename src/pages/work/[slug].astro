@@ -6,7 +6,7 @@ import Out from '../../components/Out.astro';
 import Window from '../../components/Window.astro';
 import TimoSurfaces from '../../components/TimoSurfaces.astro';
 import { person } from '../../data/site.ts';
-import { projects } from '../../data/projects.ts';
+import { apps, projects } from '../../data/projects.ts';
 
 export const getStaticPaths = (() =>
   projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: projects[(i + 1) % projects.length] } }))
@@ -14,12 +14,13 @@ export const getStaticPaths = (() =>
 
 const { project, next } = Astro.props;
 const isTimo = project.slug === 'timo';
+const isNew = apps.includes(project); // not out yet
 ---
 
-<Base page="work" title={`${project.title}, ${person.name}`} description={project.line}>
+<Base page={isNew ? 'apps' : 'work'} title={`${project.title}, ${person.name}`} description={project.line}>
   <article class="case">
     <header class="wrap">
-      <p><a class="back" href="/#work">All work</a></p>
+      <p>{isNew ? <a class="back" href="/#apps">Apps I’m building</a> : <a class="back" href="/#work">All work</a>}</p>
       <h1>{project.name}</h1>
       <p class="lede">{project.line}</p>
       <p class="buttons"><Out class="button main" href={project.link.href}>{project.link.label}</Out> {project.more && <Out class="button" href={project.more.href}>{project.more.label}</Out>}</p>
@@ -46,7 +47,7 @@ const isTimo = project.slug === 'timo';
     </div>
 
     <section class="wrap split">
-      <h2>What I did</h2>
+      <h2>{isNew ? 'My part' : 'What I did'}</h2>
       <div>
         <p class="large">{project.role}</p>
         <p class="text">{project.story}</p>
@@ -59,6 +60,24 @@ const isTimo = project.slug === 'timo';
         {project.parts.map((part) => <div><dt>{part.name}</dt><dd>{part.text}</dd></div>)}
       </dl>
     </section>
+
+    {project.screens && (
+      <section class="wrap">
+        <h2 id="screens">More screens</h2>
+        <p class="text">The real app in December 2026, with example content.</p>
+        {/* On a phone the list scrolls sideways, so it takes the focus for the arrow keys. */}
+        <ul class="screens" role="list" aria-labelledby="screens" tabindex="0">
+          {project.screens.map(({ caption, ...p }) => (
+            <li>
+              <figure>
+                <div class="phone"><Shot {...p} sizes="(min-width: 1224px) 272px, (min-width: 960px) 23vw, (min-width: 600px) 44vw, 64vw" /></div>
+                <figcaption>{caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     {isTimo && (
       <section class="wrap">

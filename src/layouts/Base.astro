@@ -10,7 +10,7 @@ interface Props {
   title: string;
   description: string;
   index?: boolean;
-  page?: 'home' | 'work' | 'other';
+  page?: 'home' | 'work' | 'apps' | 'other';
 }
 const { title, description, index = true, page = 'other' } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;

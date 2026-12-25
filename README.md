@@ -1,6 +1,6 @@
 # rajdevkar.dev
 
-My portfolio: four projects with a page each, and a timer that runs on the first page.
+My portfolio: four finished projects and two apps I am building, with a page each, and a timer that runs on the first page.
 
 Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The scripts run the timer, the clock, the counters, the phone menu and the copy button.
 
@@ -21,7 +21,7 @@ npm run check:links  # find dead links and out-of-date Google Play dates
 | To change | Edit |
 | --- | --- |
 | A date, link, job or contact detail | `src/data/site.ts` |
-| Words and pictures for a project | `src/data/projects.ts`, used by the cards and by `/work/<project>` |
+| Words and pictures for a project or an app | `src/data/projects.ts`, used by the cards and by `/work/<project>` |
 | Words on the first page | the section's file in `src/components/` |
 | Colours, sizes, layout | `src/styles/global.css` |
 | The timer | `src/scripts/timo-dial.ts`, and `timo-surfaces.ts` for the widget and the Live Activity further down the page |
@@ -52,6 +52,10 @@ After that, every push to `master` goes live and every pull request gets its own
 `ac-ios-*.png` are the App Store screenshots from October 2024. The dashboard is cropped so that no customer's name shows. Keep it that way.
 
 `ac-leads.png`, `ac-tasks.png` and `ac-attendance.png` show the product in late 2026 with demo data. They are normal density and look a little soft on sharp screens. To replace them, take the same views 1560 pixels wide or more, with square corners, and keep the file names. Then change "late 2026" in `src/data/projects.ts`.
+
+`recall-*.png` and `spareling-*.png` are the real screens of the two apps, December 2026, photographed in the iPhone simulator (750 × 1334) with made-up example content. Keep real people, test accounts and other companies' toys out of them.
+
+When Recall or Spareling reaches a store, give it `since`, `updated` and `store` in `src/data/site.ts`, a row in `src/components/Running.astro`, and change its status in `src/data/projects.ts` and the sentence in `src/components/Apps.astro`.
 
 ## Fonts
 
