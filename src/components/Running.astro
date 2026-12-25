@@ -1,0 +1,42 @@
+---
+// How long each thing has been running. Every position is worked out from the dates in
+// site.ts when the site is built, and again in the browser, so the right edge is always today.
+import { chartStart, work } from '../data/site.ts';
+import { howLong, monthYear, percent, place } from '../lib/dates.ts';
+const { timo, counter, agencyCloud, floret, transit, ppOil } = work;
+const rows: { name: string; since: string; until?: string }[] = [
+  { name: timo.name, since: timo.since },
+  { name: counter.name, since: counter.since },
+  { name: agencyCloud.name, since: agencyCloud.since },
+  { name: 'Floret', since: floret.since },
+  { name: 'Trans-IT', since: transit.since },
+  { name: 'P.P. Oil', since: ppOil.since, until: ppOil.until },
+];
+const words = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+const live = rows.filter((r) => !r.until).length;
+const firstYear = Number(chartStart.slice(0, 4));
+const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (_, i) => `${firstYear + i}`);
+---
+
+<section id="running" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>{words[live]} of {words[rows.length].toLowerCase()} are still running</h2>
+      <p>Every project on this page, from its first release or first line of code to today.</p>
+    </div>
+    <div class="chart">
+      <ul>
+        {rows.map((r) => (
+          <li class={r.until ? 'done' : undefined} data-from={r.since} data-to={r.until} style={`--from:${percent(place(r.since))};--to:${r.until ? percent(place(r.until)) : '100%'}`}>
+            <span class="name">{r.name}</span>
+            <span class="track"><i></i></span>
+            <span class="long">{r.until ? `${r.until.slice(0, 4)}, finished` : <Fragment><span class="vh">since {monthYear(r.since)}, </span><span data-since={r.since}>{howLong(r.since)}</span></Fragment>}</span>
+          </li>
+        ))}
+      </ul>
+      <ol class="years" aria-hidden="true">
+        {years.map((y) => <li data-from={`${y}-01-01`} style={`--from:${percent(place(`${y}-01-01`))}`} hidden={place(`${y}-01-01`) > 100}><span>{y}</span></li>)}
+      </ol>
+    </div>
+  </div>
+</section>

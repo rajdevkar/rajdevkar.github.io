@@ -1,0 +1,93 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import Out from '../../components/Out.astro';
+import Window from '../../components/Window.astro';
+import TimoSurfaces from '../../components/TimoSurfaces.astro';
+import { person } from '../../data/site.ts';
+import { projects } from '../../data/projects.ts';
+
+export const getStaticPaths = (() =>
+  projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: projects[(i + 1) % projects.length] } }))
+) satisfies GetStaticPaths;
+
+const { project, next } = Astro.props;
+const isTimo = project.slug === 'timo';
+---
+
+<Base page="work" title={`${project.title}, ${person.name}`} description={project.line}>
+  <article class="case">
+    <header class="wrap">
+      <p><a class="back" href="/#work">All work</a></p>
+      <h1>{project.name}</h1>
+      <p class="lede">{project.line}</p>
+      <p class="buttons"><Out class="button main" href={project.link.href}>{project.link.label}</Out> {project.more && <Out class="button" href={project.more.href}>{project.more.label}</Out>}</p>
+    </header>
+
+    <div class="wrap">
+      {isTimo ? (
+        <Window name="Timo">
+          <span slot="state" class="state"><i class="dot"></i><span data-timo="state">ready</span></span>
+          <div class="timo-page"><timo-dial id="timer" minutes="25"><span class="still">25:00</span></timo-dial></div>
+        </Window>
+      ) : (
+        <div class:list={['media', 'poster', project.slug]}>
+          {project.pictures.map((p, i) => <div class:list={['phone', 'ab'[i]]}><Shot first src={p.src} cut={p.cut} alt={p.alt} sizes="(min-width: 960px) 340px, 44vw" /></div>)}
+        </div>
+      )}
+      <dl class="facts">
+        {project.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
+
+    <section class="wrap split">
+      <h2>What it is</h2>
+      <div>
+        <p class="large">{project.role}</p>
+        <p class="text">{project.story}</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>What is in it</h2>
+      <div class="card trio">
+        {project.parts.map((part) => <div class="cell"><h3>{part.name}</h3><p>{part.text}</p></div>)}
+      </div>
+      {isTimo && (
+        <div class="card cell wide">
+          <div class="words">
+            <h3>Also outside the app</h3>
+            <p>The home-screen widget has a play and pause button. On iPhone the countdown also runs as a Live Activity.</p>
+            <p class="live-only">Press the button. It runs the timer at the top of this page.</p>
+          </div>
+          <TimoSurfaces />
+        </div>
+      )}
+    </section>
+
+    {project.later && (
+      <section class="wrap">
+        <h2>{project.later.title}</h2>
+        <p class="text">{project.later.text}</p>
+        <div class="boards">
+          {project.later.pictures.map((p, i) => (
+            <figure>
+              <div class="window"><Shot src={p.src} alt={p.alt} sizes={i ? '(min-width: 960px) 570px, 100vw' : '(min-width: 960px) 1012px, 100vw'} /></div>
+              <figcaption>{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="wrap" aria-label="Next project">
+      <a class="card next" href={`/work/${next.slug}`}><span>Next project</span> <strong>{next.name}</strong></a>
+    </nav>
+  </article>
+</Base>
+{isTimo && (
+  <script>
+    import '../../scripts/timo-surfaces.ts';
+  </script>
+)}

@@ -1,0 +1,10 @@
+---
+// The frame around a running app: its name, and where it lives.
+interface Props { name: string; state?: string; class?: string }
+const { name, state, class: more } = Astro.props;
+---
+
+<div class:list={['window', more]}>
+  <p class="bar"><span>{name}</span>{state && <span class="state"><i class="dot"></i>{state}</span>}<slot name="state" /></p>
+  <slot />
+</div>

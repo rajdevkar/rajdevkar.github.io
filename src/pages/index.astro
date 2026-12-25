@@ -1,28 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import TopLine from '../components/TopLine.astro';
-import Chart from '../components/Chart.astro';
-import AgencyCloud from '../components/AgencyCloud.astro';
-import Timo from '../components/Timo.astro';
-import Colleges from '../components/Colleges.astro';
-import SmallWork from '../components/SmallWork.astro';
+import Hero from '../components/Hero.astro';
+import Work from '../components/Work.astro';
+import What from '../components/What.astro';
+import Running from '../components/Running.astro';
 import Jobs from '../components/Jobs.astro';
-import Contact from '../components/Contact.astro';
+import About from '../components/About.astro';
 ---
 
 <Base
-  title="Raj Devkar, frontend and React Native developer"
-  description="Raj Devkar builds web and mobile apps with React and React Native. One chart shows six pieces of software since 2018. Five are still live."
+  page="home"
+  title="Raj Devkar, web and React Native developer"
+  description="Raj Devkar builds web and mobile apps with React and React Native. See Agency Cloud, two college apps on Google Play, and Timo, a focus timer you can try on the page."
 >
-  <a class="skip" href="#agency-cloud-full">Skip the chart</a>
-  <TopLine />
-  <main>
-    <Chart />
-    <AgencyCloud />
-    <Timo />
-    <Colleges />
-    <SmallWork />
-    <Jobs />
-  </main>
-  <Contact />
+  <Hero />
+  <Work />
+  <What />
+  <Running />
+  <Jobs />
+  <About />
 </Base>
+<script>
+  import '../scripts/timo-surfaces.ts';
+  import '../scripts/time-since.ts';
+  import '../scripts/copy.ts';
+</script>
