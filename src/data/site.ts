@@ -1,5 +1,5 @@
-// Every date, link and job on the site lives here. The chart, the counters and the
-// sharing data are worked out from it. The words about each project are in projects.ts.
+// Every date, link and job on the site lives here. The chart, the lengths of time
+// and the sharing data are worked out from it. The words about each project are in projects.ts.
 // About.astro and What.astro also name a few years and employers in their sentences.
 // Dates are YYYY-MM-DD, in Indian time.
 

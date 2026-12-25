@@ -13,7 +13,7 @@ const page = (slug: string) => `/work/${slug}/`;
   <div class="wrap">
     <div class="head">
       <h2>Work you can open today</h2>
-      <p>An agency product, two apps for students and teachers, and a timer of my own.</p>
+      <p>A product for small agencies, two apps for students and teachers, and a timer of my own.</p>
     </div>
 
     <div class="works">
@@ -66,7 +66,7 @@ const page = (slug: string) => `/work/${slug}/`;
         <div class="body">
           <p class="kind">{timo.kind}</p>
           <h3><a href={page(timo.slug)}>{timo.name}</a></h3>
-          <p class="text">{timo.line} It runs on iOS, Android and the web.</p>
+          <p class="text">{timo.line} You can use it on the web.</p>
           <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={timo.link.href}>{timo.link.label}</Out></p>
         </div>
       </article>
