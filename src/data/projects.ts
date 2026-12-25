@@ -12,6 +12,18 @@ import subjects from '../assets/work/floret-subjects.png';
 import progress from '../assets/work/floret-progress.png';
 import batches from '../assets/work/transit-batches.png';
 import welcome from '../assets/work/transit-welcome.png';
+import recallFeed from '../assets/work/recall-feed.png';
+import recallCreate from '../assets/work/recall-create.png';
+import recallPuzzle from '../assets/work/recall-puzzle.png';
+import recallToday from '../assets/work/recall-today.png';
+import recallLibrary from '../assets/work/recall-library.png';
+import recallQuiz from '../assets/work/recall-quiz.png';
+import sparelingSet from '../assets/work/spareling-set.png';
+import sparelingSwap from '../assets/work/spareling-swap.png';
+import sparelingChat from '../assets/work/spareling-chat.png';
+import sparelingFriend from '../assets/work/spareling-friend.png';
+import sparelingCollections from '../assets/work/spareling-collections.png';
+import sparelingMissing from '../assets/work/spareling-missing.png';
 
 export interface Picture {
   src: ImageMetadata;
@@ -20,7 +32,7 @@ export interface Picture {
 }
 
 export interface Project {
-  slug: 'agency-cloud' | 'timo' | 'floret' | 'trans-it';
+  slug: 'agency-cloud' | 'timo' | 'floret' | 'trans-it' | 'recall' | 'spareling';
   name: string;
   kind: string;
   line: string;
@@ -32,10 +44,12 @@ export interface Project {
   role: string;
   story: string;
   parts: { name: string; text: string }[];
+  screens?: (Picture & { caption: string })[]; // more phone screens for the project page. The first one is also the third phone on the card.
   later?: { title: string; text: string; pictures: (Picture & { caption: string })[] };
 }
 
-const { agencyCloud, timo, floret, transit } = work;
+const { agencyCloud, timo, floret, transit, recall, spareling } = work;
+const bar = '4.3%'; // the status bar of the simulator the app pictures come from
 
 const all = {
   agencyCloud: {
@@ -146,8 +160,73 @@ const all = {
       { name: 'Light or dark', text: 'The page is white with black digits, or the other way round.' },
     ],
   },
+  recall: {
+    slug: 'recall',
+    name: recall.name,
+    kind: 'A study app for spare minutes',
+    line: 'Turn your notes or a photo of a page into study cards, then answer them one swipe at a time.',
+    title: 'Recall, a study app you swipe through',
+    pictures: [
+      { src: recallFeed, cut: bar, alt: 'A biology card in Recall reads “The mitochondrion is the powerhouse of the cell”. The filled-in word is green, and a note says Correct, 10 XP.' },
+      { src: recallCreate, cut: bar, alt: 'Three draft study items in Recall, a card, a quiz and a fact on cells and photosynthesis, ticked and ready above a blue button that says Create 3 items.' },
+    ],
+    link: { label: 'recall.rajdevkar.dev', href: recall.web },
+    facts: [
+      ['Status', 'Not out yet'],
+      ['Coming first to', 'Android'],
+      ['Made with', 'React Native and Supabase'],
+      ['Languages', 'English, Hindi and Marathi'],
+    ],
+    role: 'I’m building the app, its website and the database behind it.',
+    story: 'Recall is for the few minutes you would spend scrolling anyway. One card fills the screen, you answer it, and you swipe on. A card you miss comes back after 10 minutes. Each time you get it right it stays away longer, up to 21 days.',
+    parts: [
+      { name: 'Cards from your notes', text: 'Take a photo of a page or paste your notes. AI drafts flashcards, facts and quizzes from them, and you check the drafts before you keep them.' },
+      { name: 'Puzzles', text: 'They have a feed of their own, with seven kinds, from small crosswords to word ladders.' },
+      { name: 'Without internet', text: 'The last cards you loaded still open. Your answers are sent when you are back online.' },
+    ],
+    screens: [
+      { src: recallPuzzle, cut: bar, caption: 'A small crossword', alt: 'A biology crossword in Recall with PLANT solved in green, two letters of WATER filled in, and the list of clues below.' },
+      { src: recallToday, cut: bar, caption: 'The goal for today', alt: 'Recall’s sheet for today shows 3 of 5 cards done, a 4-day streak, 8 saved cards and a blue button to review 6 cards.' },
+      { src: recallLibrary, cut: bar, caption: 'Your own cards', alt: 'A grid of study cards in a Recall profile, with facts, quizzes and questions on biology, physics, space and geography.' },
+      { src: recallQuiz, cut: bar, caption: 'A quiz, in the dark theme', alt: 'A chemistry quiz in Recall’s dark theme asks which gas zinc makes with dilute sulphuric acid. Hydrogen is marked correct in green.' },
+    ],
+  },
+  spareling: {
+    slug: 'spareling',
+    name: spareling.name,
+    kind: 'An app for toy collectors',
+    line: 'Tick off the toys you have, see which ones are missing, and swap your spares with friends.',
+    title: 'Spareling, an app for toy collectors',
+    pictures: [
+      { src: sparelingSet, cut: bar, alt: 'The checklist for a set of six toys in Spareling. Three are collected and in colour, three are missing and shown as grey shadows, and a note says one friend has a spare Grumble.' },
+      { src: sparelingSwap, cut: bar, alt: 'The Propose a swap screen in Spareling. A Grumble is ticked under You get and a spare Winder under You give, above a Send Proposal button.' },
+    ],
+    link: { label: 'spareling.vercel.app', href: spareling.web },
+    facts: [
+      ['Status', 'Not out yet'],
+      ['Coming to', 'Google Play'],
+      ['Made with', 'React Native and Supabase'],
+      ['Price', 'Free, without ads'],
+    ],
+    role: 'I’m building the app, its website and the admin panel for its toy catalog.',
+    story: 'Collectors end up with two of one toy and none of another. Spareling keeps track of both, and shows which friends have a spare of the toy you are missing.',
+    parts: [
+      { name: 'Checklists', text: 'Pick a set and tap the toys you have. The missing ones stay as grey shadows.' },
+      { name: 'Swaps', text: 'The app suggests which toys to trade. Both collections change only when you have both confirmed the hand-over.' },
+      { name: 'Chat', text: 'Talk it over and propose the swap in the same place. The messages are end-to-end encrypted.' },
+      { name: 'Proof that it is yours', text: 'Photograph a toy next to a code from the app, and friends see a verified mark on it.' },
+    ],
+    screens: [
+      { src: sparelingChat, cut: bar, caption: 'Agreeing on a swap', alt: 'A chat in Spareling. A friend offers a spare Grumble, you offer your Winder, and a swap card shows both toys with Decline, Counter and Accept buttons.' },
+      { src: sparelingFriend, cut: bar, caption: 'A friend’s collection', alt: 'A friend’s collection in Spareling. A green note says which toy they could part with and which one they are missing, above a grid of their toys.' },
+      { src: sparelingCollections, cut: bar, caption: 'All your sets', alt: 'The Collections screen in Spareling, with a search field and a card for one set: three toys side by side, a progress bar and 3 of 6 collected.' },
+      { src: sparelingMissing, cut: bar, caption: 'A toy you are missing', alt: 'The sheet for a missing toy in Spareling, a grey shadow called Grumble, with a note that a friend has a spare and a button that says I have this.' },
+    ],
+  },
 } satisfies Record<string, Project>;
 
 export const { agencyCloud: agencyCloudProject, floret: floretProject, transit: transitProject, timo: timoProject } = all;
+// The apps that are not out yet.
+export const apps: Project[] = [all.recall, all.spareling];
 // In the order the pages lead to each other.
-export const projects: Project[] = [all.agencyCloud, all.floret, all.transit, all.timo];
+export const projects: Project[] = [all.agencyCloud, all.floret, all.transit, all.timo, ...apps];

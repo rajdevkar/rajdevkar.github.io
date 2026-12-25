@@ -48,6 +48,14 @@ export const work = {
     updated: '2026-09-07',
     store: 'https://play.google.com/store/apps/details?id=com.swapnealtechnologies.trans_it',
   },
+  recall: {
+    name: 'Recall', // not in a store yet, so it has no `since` and no bar in the chart
+    web: 'https://recall.rajdevkar.dev',
+  },
+  spareling: {
+    name: 'Spareling', // not in a store yet
+    web: 'https://spareling.vercel.app',
+  },
   ppOil: {
     name: 'P.P. Oil',
     // The months I worked on it. Whether the app is still used is not known, so the site does not say.
