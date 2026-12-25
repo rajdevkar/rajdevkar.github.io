@@ -3,7 +3,9 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
@@ -11,7 +13,7 @@
     "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/mona-sans": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "astro": "^7.5.3"
   },

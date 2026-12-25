@@ -1,8 +1,8 @@
 # rajdevkar.dev
 
-My portfolio. One chart shows the software I have built and how long each piece has been running.
+My portfolio: four projects with a page each, and a timer that runs on the first page.
 
-Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The only script on the page draws the chart, runs the timers and copies the install line.
+Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The scripts run the timer, the clocks, the phone menu and the copy button.
 
 ## Run it
 
@@ -21,12 +21,13 @@ npm run check:links  # find dead links and out-of-date Google Play dates
 | To change | Edit |
 | --- | --- |
 | A date, link, job or contact detail | `src/data/site.ts` |
-| Words about a project | its file in `src/components/`, and its panel in `src/components/Chart.astro` |
+| Words and pictures for a project | `src/data/projects.ts`, used by the cards and by `/work/<project>` |
+| Words on the first page | the section's file in `src/components/` |
 | Colours, sizes, layout | `src/styles/global.css` |
-| The timer | `src/scripts/timo-dial.ts` |
+| The timer | `src/scripts/timo-dial.ts`, and `timo-surfaces.ts` for the widget beside it |
 | The picture shown when the site is shared | `scripts/share-card.html`, then save it as `public/og.png` |
 
-The chart, the headline and the counters are worked out from the dates in `src/data/site.ts`, once at build time and again in the visitor's browser. They stay right without a new build.
+The chart, the lengths of time and the counters are worked out from the dates in `src/data/site.ts`, once at build time and again in the visitor's browser. They stay right without a new build.
 
 When an app on Google Play gets an update, `npm run check:links` prints the new date. Put it in `src/data/site.ts`.
 
@@ -46,14 +47,12 @@ After that, every push to `master` goes live and every pull request gets its own
 
 `.github/workflows/check.yml` builds every pull request and looks for dead links and old dates once a week. It does not publish anything. GitHub turns the weekly check off after 60 days without a push. Turn it on again under Actions, Check, or run `npm run check:links`.
 
-## Once a year
-
-The chart gets denser as time passes. Look at it at 360, 412, 1024 and 1440 pixels wide. "Solution Technocity" is the first name to run out of room, late in 2027. Point at each bar too: the sentence in the headline must not reach the timer.
-
 ## Pictures
 
-The four `ac-*.png` files are normal density and look soft on sharp screens. To replace them, take the same views at double density (2024 pixels wide, 2280 for the invoice strip) and keep the file names. The site makes every smaller size itself. Then change "late 2026" in the captions, in `AgencyCloud.astro` and `Chart.astro`.
+`ac-ios-*.png` are the App Store screenshots from October 2024. The dashboard is cropped so that no customer's name shows. Keep it that way.
+
+`ac-leads.png`, `ac-tasks.png` and `ac-attendance.png` show the product in late 2026 with demo data. They are normal density and look a little soft on sharp screens. To replace them, take the same views 2024 pixels wide and keep the file names. Then change "late 2026" in `src/data/projects.ts`.
 
 ## Fonts
 
-[Archivo](https://fonts.google.com/specimen/Archivo) and [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), both under the SIL Open Font License, served from this site.
+[Mona Sans](https://github.com/github/mona-sans) and [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), both under the SIL Open Font License, served from this site.

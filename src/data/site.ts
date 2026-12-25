@@ -1,12 +1,11 @@
-// Every fact on the site lives here. The chart, the headline, the counters and
-// the sharing data are all worked out from these dates.
+// Every date, link and job on the site lives here. The chart, the counters and the
+// sharing data are worked out from it. The words about each project are in projects.ts.
 // Dates are YYYY-MM-DD, in Indian time.
 
 export const person = {
   name: 'Raj Devkar',
   role: 'Senior Frontend Developer',
   employer: 'Publicis Groupe',
-  intro: 'I build web and mobile apps with React and React Native.',
   place: 'Dombivli, near Mumbai',
   email: 'rajdevkar.6@gmail.com',
   github: 'https://github.com/rajdevkar',
@@ -14,7 +13,7 @@ export const person = {
 };
 
 // The left edge of the chart.
-export const chartStart = '2018-03-01';
+export const chartStart = '2018-01-01';
 
 export const work = {
   timo: {
@@ -27,6 +26,7 @@ export const work = {
     name: 'react-native-duration-counter',
     since: '2024-11-05', // first version on npm
     code: 'https://github.com/rajdevkar/react-native-duration-counter',
+    npm: 'https://www.npmjs.com/package/react-native-duration-counter',
     install: 'npm install react-native-duration-counter',
   },
   agencyCloud: {
@@ -61,11 +61,10 @@ export interface Job {
   from: string;
   until?: string; // the first day after the job ended; leave out for the current one
   when: string;
-  say: string; // finishes the sentence the headline says while the bar is pointed at
   text: string;
 }
 
-// Oldest first, as on the chart. The list further down the page is the other way round.
+// Oldest first.
 export const jobs: Job[] = [
   {
     id: 'solution-technocity',
@@ -74,7 +73,6 @@ export const jobs: Job[] = [
     from: '2018-03-01',
     until: '2018-12-01',
     when: '2018',
-    say: 'from March to November 2018.',
     text: 'I wrote native Android apps in Java.',
   },
   {
@@ -84,7 +82,6 @@ export const jobs: Job[] = [
     from: '2019-01-01',
     until: '2021-11-01',
     when: '2019 to 2021',
-    say: 'from January 2019 to November 2021.',
     text: 'I built and shipped mobile apps for clients, including Trans-IT and Floret.',
   },
   {
@@ -94,7 +91,6 @@ export const jobs: Job[] = [
     from: '2021-11-01',
     until: '2025-03-01',
     when: '2021 to 2025',
-    say: 'from November 2021 to February 2025.',
     text: 'I led a team of 3, built Agency Cloud with them, and worked on key features of a real estate CRM.',
   },
   {
@@ -103,7 +99,6 @@ export const jobs: Job[] = [
     role: 'Senior Frontend Developer',
     from: '2025-04-01',
     when: '2025 to now',
-    say: 'since April 2025.',
     text: 'I build web and mobile apps with React, React Native and TypeScript, and mentor junior developers.',
   },
 ];

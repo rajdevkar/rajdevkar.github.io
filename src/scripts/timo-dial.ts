@@ -1,8 +1,15 @@
 // <timo-dial minutes="25"></timo-dial>, a working copy of the control in Timo:
 // scroll or drag the digits to set, tap to start or pause.
-// Add `compact` for a small one inside something else: no text below it, and a finger
-// that starts on it still scrolls the page.
+// Add `polite` where people scroll past it: a finger on the digits still scrolls the page, and
+// the mouse wheel turns them only after a press on them. Add `autostart` to have it run on arrival.
+// Whenever the time or the state changes it sends a `timo` event, see TimoState below.
 // Style from outside with --timo-size, --timo-ink, --timo-pill, --timo-hint, --timo-hint-size.
+
+export interface TimoState {
+  time: string; // "24:59"
+  running: boolean;
+  done: boolean;
+}
 
 interface Wheel {
   el: HTMLElement;
@@ -18,7 +25,7 @@ const template = `
       font-family: 'Space Grotesk Variable', system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
     .pill { display: flex; align-items: center; background: var(--timo-pill, #121212); border-radius: calc(var(--s) * .45);
       padding: calc(var(--s) * .16) calc(var(--s) * .42); cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
-    :host([compact]) .pill { touch-action: pan-y; }
+    :host([polite]) .pill { touch-action: pan-y; }
     .pill.drag { cursor: grabbing; }
     .wheel { position: relative; width: calc(var(--s) * 1.28); height: calc(var(--s) * 1.12); overflow: hidden; outline: none; border-radius: 8px; }
     .wheel:focus-visible { box-shadow: inset 0 0 0 3px currentColor; }
@@ -26,6 +33,9 @@ const template = `
     .wheel span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: var(--s); line-height: 1;
       font-variant-numeric: tabular-nums; }
     .colon { display: grid; gap: calc(var(--s) * .24); padding: 0 calc(var(--s) * .16); }
+    .running .colon { animation: tick 1.04s ease-in-out infinite alternate; }
+    @keyframes tick { to { opacity: .3; } }
+    @media (prefers-reduced-motion: reduce) { .running .colon { animation: none; } }
     .colon i { width: calc(var(--s) * .14); height: calc(var(--s) * .14); border-radius: 50%; background: currentColor; }
     @media (forced-colors: active) {
       .pill { border: 2px solid; }
@@ -34,7 +44,6 @@ const template = `
     }
     button { font: 600 var(--timo-hint-size, 16px)/1.3 'Space Grotesk Variable', system-ui, sans-serif; color: var(--timo-hint, #9a9a9a);
       background: none; border: 0; min-height: 44px; padding: 0 16px; cursor: pointer; border-radius: 10px; }
-    :host([compact]) button { display: none; }
     button:hover { color: var(--timo-ink, #fff); }
     button:focus-visible { outline: 3px solid var(--timo-ink, #fff); outline-offset: 2px; }
   </style>
@@ -56,14 +65,17 @@ export class TimoDial extends HTMLElement {
   #status!: HTMLElement;
   #wheels: Wheel[] = [];
   #calm = matchMedia('(prefers-reduced-motion: reduce)');
+  #touch = matchMedia('(pointer: coarse)');
   #ends = 0;
   #timer = 0;
+  #wait = 0;
   #frame = 0;
   // The wheel turns the digits only after the pointer has moved over them on purpose, not from
   // a small jitter. If the page scrolls and the dial ends up under a resting pointer, the page
   // keeps scrolling.
   #armed = false;
   #travel = 0;
+  #pressed = false;
   #last = { x: NaN, y: NaN };
   #lastPageScroll = -1e4;
 
@@ -71,10 +83,12 @@ export class TimoDial extends HTMLElement {
     if (!this.shadowRoot) this.#build();
     addEventListener('scroll', this.#onPageScroll, { passive: true });
     addEventListener('pointermove', this.#onPointer, { passive: true });
+    if (this.hasAttribute('autostart') && !this.#calm.matches) this.#wait = window.setTimeout(() => this.#start(), 1600);
   }
   disconnectedCallback() {
     removeEventListener('scroll', this.#onPageScroll);
     removeEventListener('pointermove', this.#onPointer);
+    clearTimeout(this.#wait);
     this.stop();
     cancelAnimationFrame(this.#frame);
     this.#frame = 0;
@@ -86,6 +100,7 @@ export class TimoDial extends HTMLElement {
 
   /** Turn the digits to a number of seconds. */
   set(seconds: number) {
+    clearTimeout(this.#wait);
     this.#done = false;
     this.#status.textContent = '';
     this.#turnTo(seconds);
@@ -95,18 +110,27 @@ export class TimoDial extends HTMLElement {
 
   /** Start or pause. At zero, go back to 25 minutes. */
   toggle() {
+    clearTimeout(this.#wait);
     if (this.running) {
       this.stop();
       this.#status.textContent = 'Paused';
       return;
     }
     if (this.#done || !this.total) return this.set(25 * 60);
-    this.running = true;
+    this.#start();
     this.#status.textContent = 'Started';
+  }
+
+  #start() {
+    this.running = true;
+    this.#pill.classList.add('running');
     this.#ends = Date.now() + this.total * 1000;
     this.#timer = window.setInterval(() => {
       const left = Math.max(0, Math.ceil((this.#ends - Date.now()) / 1000));
-      if (left !== this.total) this.#turnTo(left);
+      if (left !== this.total) {
+        this.#turnTo(left);
+        this.#tell();
+      }
       if (!left) {
         this.#done = true;
         this.stop();
@@ -120,6 +144,7 @@ export class TimoDial extends HTMLElement {
     clearInterval(this.#timer);
     this.running = false;
     if (!this.#button) return;
+    this.#pill.classList.remove('running');
     this.#status.textContent = '';
     this.#draw();
     this.#label();
@@ -133,7 +158,9 @@ export class TimoDial extends HTMLElement {
   #onPointer = (e: PointerEvent) => {
     if (!Number.isNaN(this.#last.x)) this.#travel += Math.abs(e.screenX - this.#last.x) + Math.abs(e.screenY - this.#last.y);
     this.#last = { x: e.screenX, y: e.screenY };
-    this.#armed = this.#travel >= 12 && e.composedPath().includes(this.#pill);
+    const over = e.composedPath().includes(this.#pill);
+    if (!over) this.#pressed = false;
+    this.#armed = this.#travel >= 12 && over && (this.#pressed || !this.hasAttribute('polite'));
   };
 
   #build() {
@@ -178,7 +205,9 @@ export class TimoDial extends HTMLElement {
     this.#pill.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       const w = this.#wheels.find((x) => e.composedPath().includes(x.el));
-      const tapOnly = this.hasAttribute('compact') && e.pointerType === 'touch';
+      const tapOnly = this.hasAttribute('polite') && e.pointerType === 'touch';
+      this.#pressed = true;
+      clearTimeout(this.#wait);
       grip = { w, x: e.clientX, y: e.clientY, last: e.clientY, t: performance.now(), v: 0, moved: false, start: w?.pos ?? 0, tapOnly };
       if (!tapOnly) this.#pill.setPointerCapture(e.pointerId);
     });
@@ -218,6 +247,7 @@ export class TimoDial extends HTMLElement {
 
   #nudge(w: Wheel, step: number) {
     if (this.running) return;
+    clearTimeout(this.#wait);
     this.#done = false;
     w.target = Math.round(w.target) + step;
     this.#spin();
@@ -279,8 +309,21 @@ export class TimoDial extends HTMLElement {
   #label() {
     this.#button.textContent = this.running ? 'Tap to pause'
       : this.#done ? 'Done. Tap to set again'
-      : this.total ? 'Scroll to set, tap to start'
-      : 'Tap to set 25 minutes';
+      : !this.total ? 'Tap to set 25 minutes'
+      : !this.hasAttribute('polite') ? 'Scroll to set, tap to start'
+      : this.#touch.matches ? 'Tap to start'
+      : 'Drag to set, tap to start';
+    this.#tell();
+  }
+
+  #said = '';
+  #tell() {
+    const two = (n: number) => String(n).padStart(2, '0');
+    const detail: TimoState = { time: `${two(Math.floor(this.total / 60))}:${two(this.total % 60)}`, running: this.running, done: this.#done };
+    const all = JSON.stringify(detail);
+    if (all === this.#said) return;
+    this.#said = all;
+    this.dispatchEvent(new CustomEvent('timo', { detail, bubbles: true }));
   }
 }
 customElements.define('timo-dial', TimoDial);

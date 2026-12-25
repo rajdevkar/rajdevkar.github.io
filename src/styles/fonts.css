@@ -1,9 +1,9 @@
-/* Archivo, with its width and weight axes. Space Grotesk is Timo's own typeface and is used only for the timer. */
+/* Mona Sans, with its width and weight axes. Space Grotesk is Timo's own typeface and is used only for the timer. */
 @font-face {
-  font-family: Archivo;
-  src: url('@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: 'Mona Sans';
+  src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
   font-display: swap;
 }
 @font-face {

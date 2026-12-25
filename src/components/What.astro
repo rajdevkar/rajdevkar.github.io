@@ -1,0 +1,68 @@
+---
+import Out from './Out.astro';
+import TimoSurfaces from './TimoSurfaces.astro';
+import { work } from '../data/site.ts';
+import { monthYear } from '../lib/dates.ts';
+const { agencyCloud, floret, transit, counter } = work;
+const stores = [
+  { name: agencyCloud.name, at: 'App Store', since: agencyCloud.since, href: agencyCloud.store },
+  { name: 'Floret', at: 'Google Play', since: floret.since, href: floret.store },
+  { name: 'Trans-IT', at: 'Google Play', since: transit.since, href: transit.store },
+];
+---
+
+<section id="what" class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>What I do</h2>
+      <p>Web and phone apps, and the small parts inside them.</p>
+    </div>
+
+    <div class="cells">
+      <div class="card cell wide">
+        <div class="words">
+          <h3>One app on every screen</h3>
+          <p>Timo is one React Native codebase. The web page, the home-screen widget and the Live Activity on iPhone all show the same timer.</p>
+          <p class="live-only">Press the button. It runs the timer at the top of this page.</p>
+        </div>
+        <TimoSurfaces />
+      </div>
+
+      <div class="card cell narrow">
+        <div class="words">
+          <h3>Parts other people can use</h3>
+          <p>I published a React Native component that counts time up or down.</p>
+        </div>
+        <div class="count">
+          <p class="boxes" aria-hidden="true"><span data-count="h">00</span><span data-count="m">00</span><span data-count="s">00</span></p>
+          <p class="note live-only">since you opened this page</p>
+        </div>
+        <p class="install"><code>{counter.install}</code></p>
+        <p class="foot"><Out href={counter.code}>Code on GitHub</Out> <Out href={counter.npm}>npm</Out></p>
+      </div>
+
+      <div class="card trio">
+        <div class="cell">
+          <h3>Into the stores</h3>
+          <p>Three of the apps I worked on are in the App Store or on Google Play.</p>
+          <ul class="rows">
+            {stores.map((s) => <li><span><i class="dot"></i>{s.name}</span> <a href={s.href}>{s.at}, {monthYear(s.since, 'short')}</a></li>)}
+          </ul>
+        </div>
+        <div class="cell">
+          <h3>With a team</h3>
+          <p>I can lead a small team and still write code in it.</p>
+          <ul class="rows">
+            <li><span>Nilede Technologies</span> <span>led a team of 3</span></li>
+            <li><span>Publicis Groupe</span> <span>mentor junior developers</span></li>
+          </ul>
+        </div>
+        <div class="cell">
+          <h3>For people at work</h3>
+          <p>In 2018 I built a native Android app for the sales staff of P.P. Oil, connected to the company’s ERP system.</p>
+          <p class="figure"><b>100+</b> <span>employees using it at the same time</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,9 +1,35 @@
 ---
-import { person } from '../data/site.ts';
+import Out from './Out.astro';
+import { person, work } from '../data/site.ts';
+import { projects } from '../data/projects.ts';
 ---
 
-<footer id="contact">
-  <h2>Email is the quickest way to reach me.</h2>
-  <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
-  <p class="last"><span>{person.place}</span> <a href={person.github}>GitHub</a> <a href={person.linkedin}>LinkedIn</a></p>
+<section id="contact" class="band">
+  <div class="wrap contact">
+    <div>
+      <h2>Tell me what you’re building</h2>
+      <p class="lede">Email is the quickest way to reach me.</p>
+      <p class="buttons"><a class="button main" href={`mailto:${person.email}`}>{person.email}</a> <a class="button" href={person.linkedin}>LinkedIn</a></p>
+    </div>
+    <dl class="rows">
+      <div><dt>Now</dt><dd>{person.role} at {person.employer}</dd></div>
+      <div><dt>Where</dt><dd>{person.place}</dd></div>
+      <div class="live-only"><dt>Time here</dt><dd><span data-clock>India, UTC+5:30</span></dd></div>
+    </dl>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Projects">
+      <h2>Work</h2>
+      {projects.map((p) => <a href={`/work/${p.slug}`}>{p.name}</a>)}
+    </nav>
+    <nav aria-label="Elsewhere">
+      <h2>Elsewhere</h2>
+      <Out href={person.github}>GitHub</Out>
+      <Out href={person.linkedin}>LinkedIn</Out>
+      <Out href={work.counter.npm}>npm</Out>
+    </nav>
+    <p>{person.name}, {person.place}</p>
+  </div>
 </footer>

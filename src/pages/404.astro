@@ -1,13 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import TopLine from '../components/TopLine.astro';
 ---
 
 <Base title="Page not found, Raj Devkar" description="This page does not exist." index={false}>
-  <TopLine home />
-  <main class="lost">
-    <h1>This page stopped running.</h1>
-    <p class="lede">It may have been on an older version of this site. My main work is on the first page.</p>
-    <a class="back" href="/">See what is still running</a>
-  </main>
+  <section class="lost wrap">
+    <h1>This page is not running</h1>
+    <p class="lede">It may have been on an older version of this site.</p>
+    <p class="buttons"><a class="button main" href="/">Go to the first page</a></p>
+  </section>
 </Base>

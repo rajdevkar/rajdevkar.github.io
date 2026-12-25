@@ -1,26 +1,19 @@
 ---
-import { degree, jobs } from '../data/site.ts';
-const newestFirst = [...jobs].reverse();
+import { jobs } from '../data/site.ts';
 ---
 
-<section class="jobs" id="jobs">
-  <h2 class="vh">Jobs</h2>
-  <ol>
-    {newestFirst.map((job) => (
-      <li id={`job-${job.id}`} tabindex="-1">
-        <p class="when">{job.when}</p>
-        <h3>{job.company}</h3>
-        <div>
+<section id="jobs" class="band">
+  <div class="wrap">
+    <div class="head"><h2>Where I have worked</h2></div>
+    <ol class="steps">
+      {jobs.map((job) => (
+        <li class={job.until ? undefined : 'now'}>
+          <p class="when">{job.when}</p>
+          <h3>{job.company}</h3>
           <p class="role">{job.role}</p>
           <p>{job.text}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
-  <h2 class="vh">Degree</h2>
-  <div class="degree">
-    <p class="when">{degree.when}</p>
-    <h3>{degree.school}</h3>
-    <div><p class="role">{degree.title}</p></div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>

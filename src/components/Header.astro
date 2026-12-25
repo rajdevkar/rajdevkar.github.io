@@ -1,0 +1,37 @@
+---
+import { person } from '../data/site.ts';
+const { page = 'home' } = Astro.props as { page?: 'home' | 'work' | 'other' };
+const at = page === 'home' ? '' : '/';
+const links = [['Work', 'work'], ['What I do', 'what'], ['Jobs', 'jobs'], ['About', 'about']];
+---
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href={page === 'home' ? '#top' : '/'}>{person.name}</a>
+    <nav class="links" aria-label="Main">
+      {links.map(([label, id]) => <a href={`${at}#${id}`} aria-current={page === 'work' && id === 'work' ? 'true' : undefined}>{label}</a>)}
+    </nav>
+    <a class="button small" href={`mailto:${person.email}`}>Email me</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        {links.map(([label, id]) => <a href={`${at}#${id}`}>{label}</a>)}
+        <a href={person.github}>GitHub</a>
+        <a href={person.linkedin}>LinkedIn</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  // The phone menu closes when a link in it is followed, or on Escape.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  menu?.querySelector('nav')?.addEventListener('click', () => (menu.open = false));
+  menu?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (menu?.open && !e.composedPath().includes(menu)) menu.open = false;
+  });
+</script>
