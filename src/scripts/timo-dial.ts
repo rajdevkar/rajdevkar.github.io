@@ -108,6 +108,7 @@ export class TimoDial extends HTMLElement {
   #touched() {
     clearTimeout(this.#wait);
     this.#auto = false;
+    this.#status.textContent = '';
   }
 
   get total() {
@@ -124,9 +125,13 @@ export class TimoDial extends HTMLElement {
     this.#label();
   }
 
-  /** Turn the minutes on or back. Nothing happens while it runs. */
+  /** Turn the minutes on or back, and say the new time. Nothing happens while it runs, or past either end. */
   add(minutes: number) {
+    const to = wrap(this.#wheels[0].target) + minutes;
+    if (this.running || to < 0 || to > 59) return;
     this.#nudge(this.#wheels[0], minutes);
+    const seconds = this.total % 60;
+    this.#status.textContent = `${to} minutes${seconds ? ` ${seconds} seconds` : ''}`;
   }
 
   /** Start or pause. At zero, go back to 25 minutes. */
@@ -221,7 +226,9 @@ export class TimoDial extends HTMLElement {
         const step = { ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
         if (step && this.running) return; // the keys scroll the page as usual
         if (step) this.#nudge(w, step);
-        else if (e.key === 'Enter' || e.key === ' ') this.toggle();
+        else if (e.key === 'Enter' || e.key === ' ') {
+          if (!e.repeat) this.toggle();
+        }
         else return;
         e.preventDefault();
       });

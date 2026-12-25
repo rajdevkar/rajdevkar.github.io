@@ -63,10 +63,10 @@ const isTimo = project.slug === 'timo';
     {isTimo && (
       <section class="wrap">
         <div class="card cell wide">
-          <div class="words">
+          <div>
             <h2>Also outside the app</h2>
             <p>The home-screen widget has a play and pause button. On iPhone the countdown also runs as a Live Activity.</p>
-            <p class="live-only">Press the button. It runs the timer at the top of this page.</p>
+            <p class="live-only">Press the button. It starts and pauses the timer at the top of this page.</p>
           </div>
           <TimoSurfaces />
         </div>
@@ -82,7 +82,7 @@ const isTimo = project.slug === 'timo';
         <div class="boards">
           {project.later.pictures.map(({ caption, ...p }) => (
             <figure>
-              <div class="window"><Shot {...p} sizes="(min-width: 1224px) 715px, (min-width: 960px) 62vw, 94vw" /></div>
+              <div class="window"><Shot {...p} sizes="(min-width: 1224px) 715px, (min-width: 960px) 62vw, (min-width: 600px) 94vw, 150vw" /></div>
               <figcaption>{caption}</figcaption>
             </figure>
           ))}

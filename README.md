@@ -24,10 +24,10 @@ npm run check:links  # find dead links and out-of-date Google Play dates
 | Words and pictures for a project | `src/data/projects.ts`, used by the cards and by `/work/<project>` |
 | Words on the first page | the section's file in `src/components/` |
 | Colours, sizes, layout | `src/styles/global.css` |
-| The timer | `src/scripts/timo-dial.ts`, and `timo-surfaces.ts` for the widget beside it |
+| The timer | `src/scripts/timo-dial.ts`, and `timo-surfaces.ts` for the widget and the Live Activity further down the page |
 | The picture shown when the site is shared | `scripts/share-card.html`, then save it as `public/og.png` |
 
-The chart, the lengths of time and the counters are worked out from the dates in `src/data/site.ts`, once at build time and again in the visitor's browser. They stay right without a new build.
+The chart, the lengths of time and the number of days are worked out from the dates in `src/data/site.ts`, once at build time and again in the visitor's browser. They stay right without a new build.
 
 When an app on Google Play gets an update, `npm run check:links` prints the new date. Put it in `src/data/site.ts`.
 
