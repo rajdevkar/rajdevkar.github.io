@@ -34,19 +34,12 @@ export function years(iso: string, end = new Date()) {
   return `${n}\u00a0year${n === 1 ? '' : 's'}`;
 }
 
-/** Whole days, and the clock time on top of them. */
-export function daysSince(iso: string, now = Date.now()) {
-  const ms = Math.max(0, now - day(iso).getTime());
-  const s = Math.floor((ms % DAY) / 1000);
-  const two = (n: number) => String(n).padStart(2, '0');
-  return {
-    days: Math.floor(ms / DAY).toLocaleString('en-IN'),
-    clock: `${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`,
-  };
-}
+/** "for 2,195 days" */
+export const forDays = (iso: string, now = Date.now()) => `for ${Math.max(0, Math.floor((now - day(iso).getTime()) / DAY)).toLocaleString('en-IN')} days`;
 
-/** "21 December 2020", kept on one line. */
+/** "21 December 2020" */
 export const longDate = (iso: string) =>
-  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: zone }).format(day(iso)).replaceAll(' ', '\u00a0');
+  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: zone }).format(day(iso));
+/** "December 2020", kept on one line. */
 export const monthYear = (iso: string, month: 'long' | 'short' = 'long') =>
   new Intl.DateTimeFormat('en-US', { month, year: 'numeric', timeZone: zone }).format(day(iso)).replaceAll(' ', '\u00a0');

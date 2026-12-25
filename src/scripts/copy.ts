@@ -11,7 +11,7 @@ if (install && code) {
       await navigator.clipboard.writeText(code.textContent ?? '');
     } catch {
       getSelection()?.selectAllChildren(code);
-      said = 'Selected, copy it now';
+      said = 'Selected';
     }
     button.textContent = said;
     clearTimeout(back);

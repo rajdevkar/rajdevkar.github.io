@@ -1,6 +1,7 @@
 ---
 // How long each thing has been running. Every position is worked out from the dates in
 // site.ts when the site is built, and again in the browser, so the right edge is always today.
+// A row with an `until` is work that I left. It is not counted as running.
 import { chartStart, work } from '../data/site.ts';
 import { howLong, monthYear, percent, place } from '../lib/dates.ts';
 const { timo, counter, agencyCloud, floret, transit, ppOil } = work;
@@ -10,7 +11,7 @@ const rows: { name: string; since: string; until?: string }[] = [
   { name: agencyCloud.name, since: agencyCloud.since },
   { name: 'Floret', since: floret.since },
   { name: 'Trans-IT', since: transit.since },
-  { name: 'P.P. Oil', since: ppOil.since, until: ppOil.until },
+  { name: ppOil.name, since: ppOil.since, until: ppOil.until },
 ];
 const words = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
 const live = rows.filter((r) => !r.until).length;
@@ -21,8 +22,8 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
 <section id="running" class="band">
   <div class="wrap">
     <div class="head">
-      <h2>{words[live]} of {words[rows.length].toLowerCase()} are still running</h2>
-      <p>Every project on this page, from its first release or first line of code to today.</p>
+      <h2>{words[live]} are still running today</h2>
+      <p>Each bar starts at the store release, the npm release or the first commit. {ppOil.name} shows the months I worked on it.</p>
     </div>
     <div class="chart">
       <ul>
@@ -30,7 +31,7 @@ const years = Array.from({ length: new Date().getFullYear() - firstYear + 5 }, (
           <li class={r.until ? 'done' : undefined} data-from={r.since} data-to={r.until} style={`--from:${percent(place(r.since))};--to:${r.until ? percent(place(r.until)) : '100%'}`}>
             <span class="name">{r.name}</span>
             <span class="track"><i></i></span>
-            <span class="long">{r.until ? `${r.until.slice(0, 4)}, finished` : <Fragment><span class="vh">since {monthYear(r.since)}, </span><span data-since={r.since}>{howLong(r.since)}</span></Fragment>}</span>
+            <span class="long">{r.until ? r.until.slice(0, 4) : <Fragment><span class="vh">since {monthYear(r.since)}, </span><span data-since={r.since}>{howLong(r.since)}</span></Fragment>}</span>
           </li>
         ))}
       </ul>

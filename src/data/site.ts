@@ -1,5 +1,6 @@
 // Every date, link and job on the site lives here. The chart, the counters and the
 // sharing data are worked out from it. The words about each project are in projects.ts.
+// About.astro and What.astro also name a few years and employers in their sentences.
 // Dates are YYYY-MM-DD, in Indian time.
 
 export const person = {
@@ -48,57 +49,46 @@ export const work = {
     store: 'https://play.google.com/store/apps/details?id=com.swapnealtechnologies.trans_it',
   },
   ppOil: {
-    name: 'P.P. Oil sales app',
+    name: 'P.P. Oil',
+    // The months I worked on it. Whether the app is still used is not known, so the site does not say.
     since: '2018-03-01',
     until: '2018-12-01',
   },
 } as const;
 
 export interface Job {
-  id: string;
   company: string;
   role: string;
-  from: string;
-  until?: string; // the first day after the job ended; leave out for the current one
   when: string;
   text: string;
+  now?: true; // the current job
 }
 
 // Oldest first.
 export const jobs: Job[] = [
   {
-    id: 'solution-technocity',
     company: 'Solution Technocity',
     role: 'Android Developer',
-    from: '2018-03-01',
-    until: '2018-12-01',
     when: '2018',
     text: 'I wrote native Android apps in Java.',
   },
   {
-    id: 'buildnboost',
     company: 'BuildNBoost',
     role: 'Frontend and React Native Developer',
-    from: '2019-01-01',
-    until: '2021-11-01',
     when: '2019 to 2021',
     text: 'I built and shipped mobile apps for clients, including Trans-IT and Floret.',
   },
   {
-    id: 'nilede',
     company: 'Nilede Technologies',
     role: 'Team Lead and Senior Full Stack Developer',
-    from: '2021-11-01',
-    until: '2025-03-01',
     when: '2021 to 2025',
     text: 'I led a team of 3, built Agency Cloud with them, and worked on key features of a real estate CRM.',
   },
   {
-    id: 'publicis',
     company: 'Publicis Groupe',
     role: 'Senior Frontend Developer',
-    from: '2025-04-01',
     when: '2025 to now',
+    now: true,
     text: 'I build web and mobile apps with React, React Native and TypeScript, and mentor junior developers.',
   },
 ];

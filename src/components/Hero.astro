@@ -4,8 +4,7 @@ import Shot from './Shot.astro';
 import { person, work } from '../data/site.ts';
 import { monthYear } from '../lib/dates.ts';
 import { agencyCloudProject as cloud, floretProject as floret, transitProject as transit } from '../data/projects.ts';
-const sizes = '(min-width: 960px) 330px, 200px';
-const widths = [240, 360, 480, 660];
+const sizes = '(min-width: 960px) 330px, (min-width: 600px) 250px, 200px';
 ---
 
 <section class="hero" id="top">
@@ -13,16 +12,16 @@ const widths = [240, 360, 480, 660];
     <h1>I build web and mobile apps that keep running</h1>
     <p class="lede">I’m {person.name}, a senior frontend developer at {person.employer}. I work in React and React Native.</p>
     <p class="buttons"><a class="button main" href={`mailto:${person.email}`}>Email me</a> <a class="button" href="#work">See the work</a></p>
-    <p class="alive"><i class="dot"></i><span>Trans-IT app, live <time-since from={work.transit.since} before="for ">since {monthYear(work.transit.since)}</time-since></span></p>
+    <p class="alive"><i class="dot"></i><span>Trans-IT app, live <span data-days={work.transit.since}>since {monthYear(work.transit.since)}</span></span></p>
   </div>
 
   <!-- The timer in the middle is Timo itself, running. The phones beside it are shown
-       again, with words, in the project cards below. -->
+       again, with words, in the project cards below. The two outer ones are only on wide screens. -->
   <div class="stage">
-    <div class="side far left" aria-hidden="true"><Window name="Trans-IT" state="Google Play"><div class="screen"><Shot first src={transit.pictures[0].src} cut="8.2%" alt="" sizes={sizes} widths={widths} /></div></Window></div>
-    <div class="side far right" aria-hidden="true"><Window name="Floret" state="Google Play"><div class="screen"><Shot first src={floret.pictures[1].src} cut="10.1%" alt="" sizes={sizes} widths={widths} /></div></Window></div>
-    <div class="side near left" aria-hidden="true"><Window name="Floret" state="Google Play"><div class="screen"><Shot first src={floret.pictures[0].src} cut="10.1%" alt="" sizes={sizes} widths={widths} /></div></Window></div>
-    <div class="side near right" aria-hidden="true"><Window name="Agency Cloud" state="App Store"><div class="screen"><Shot first src={cloud.pictures[0].src} alt="" sizes={sizes} widths={widths} /></div></Window></div>
+    <div class="side far left" aria-hidden="true"><Window name="Trans-IT" state="Google Play"><div class="screen"><Shot {...transit.pictures[0]} alt="" sizes={sizes} /></div></Window></div>
+    <div class="side far right" aria-hidden="true"><Window name="Floret" state="Google Play"><div class="screen"><Shot {...floret.pictures[1]} alt="" sizes={sizes} /></div></Window></div>
+    <div class="side near left" aria-hidden="true"><Window name="Floret" state="Google Play"><div class="screen"><Shot first {...floret.pictures[0]} alt="" sizes={sizes} /></div></Window></div>
+    <div class="side near right" aria-hidden="true"><Window name="Agency Cloud" state="App Store"><div class="screen"><Shot first {...cloud.pictures[0]} alt="" sizes={sizes} /></div></Window></div>
     <Window name="Timo" class="center">
       <span slot="state" class="state"><i class="dot"></i><span data-timo="state">ready</span></span>
       <div class="timo-page">
