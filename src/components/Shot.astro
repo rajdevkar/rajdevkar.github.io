@@ -7,12 +7,11 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   sizes: string;
-  widths?: number[];
   cut?: string; // how much of the top to leave out, as a share of the width
   first?: boolean; // visible as soon as the page opens
 }
 const { src, alt, sizes, cut, first } = Astro.props;
-const widths = (Astro.props.widths ?? [240, 360, 480, 640, 828, 1012]).filter((w) => w < src.width).concat(Math.min(src.width, 1290));
+const widths = [240, 360, 480, 640, 828, 1012, 1560].filter((w) => w < src.width).concat(Math.min(src.width, 2320));
 ---
 
-<Image src={src} alt={alt} widths={[...new Set(widths)]} sizes={sizes} format="webp" quality={84} loading={first ? 'eager' : 'lazy'} decoding="async" style={cut && `--cut:${cut}`} />
+<Image src={src} alt={alt} widths={widths} sizes={sizes} format="webp" quality={84} loading={first ? 'eager' : 'lazy'} decoding="async" style={cut && `--cut:${cut}`} />

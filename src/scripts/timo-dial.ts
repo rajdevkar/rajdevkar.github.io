@@ -69,6 +69,8 @@ export class TimoDial extends HTMLElement {
   #ends = 0;
   #timer = 0;
   #wait = 0;
+  #auto = true; // may still start on its own
+  #asked = false; // someone started it, rather than `autostart`
   #frame = 0;
   // The wheel turns the digits only after the pointer has moved over them on purpose, not from
   // a small jitter. If the page scrolls and the dial ends up under a resting pointer, the page
@@ -83,15 +85,29 @@ export class TimoDial extends HTMLElement {
     if (!this.shadowRoot) this.#build();
     addEventListener('scroll', this.#onPageScroll, { passive: true });
     addEventListener('pointermove', this.#onPointer, { passive: true });
-    if (this.hasAttribute('autostart') && !this.#calm.matches) this.#wait = window.setTimeout(() => this.#start(), 1600);
+    document.addEventListener('visibilitychange', this.#onSeen);
+    this.#onSeen();
   }
   disconnectedCallback() {
     removeEventListener('scroll', this.#onPageScroll);
     removeEventListener('pointermove', this.#onPointer);
+    document.removeEventListener('visibilitychange', this.#onSeen);
     clearTimeout(this.#wait);
     this.stop();
     cancelAnimationFrame(this.#frame);
     this.#frame = 0;
+  }
+
+  // The automatic start waits until the page is really looked at. A tab opened in the background stays at 25:00.
+  #onSeen = () => {
+    if (!this.#auto || document.hidden || !this.hasAttribute('autostart') || this.#calm.matches) return;
+    this.#auto = false;
+    this.#wait = window.setTimeout(() => (document.hidden ? (this.#auto = true) : this.#start()), 1600);
+  };
+  // Any use of the timer ends that.
+  #touched() {
+    clearTimeout(this.#wait);
+    this.#auto = false;
   }
 
   get total() {
@@ -100,7 +116,7 @@ export class TimoDial extends HTMLElement {
 
   /** Turn the digits to a number of seconds. */
   set(seconds: number) {
-    clearTimeout(this.#wait);
+    this.#touched();
     this.#done = false;
     this.#status.textContent = '';
     this.#turnTo(seconds);
@@ -108,15 +124,21 @@ export class TimoDial extends HTMLElement {
     this.#label();
   }
 
+  /** Turn the minutes on or back. Nothing happens while it runs. */
+  add(minutes: number) {
+    this.#nudge(this.#wheels[0], minutes);
+  }
+
   /** Start or pause. At zero, go back to 25 minutes. */
   toggle() {
-    clearTimeout(this.#wait);
+    this.#touched();
     if (this.running) {
       this.stop();
       this.#status.textContent = 'Paused';
       return;
     }
     if (this.#done || !this.total) return this.set(25 * 60);
+    this.#asked = true;
     this.#start();
     this.#status.textContent = 'Started';
   }
@@ -134,7 +156,7 @@ export class TimoDial extends HTMLElement {
       if (!left) {
         this.#done = true;
         this.stop();
-        this.#status.textContent = 'Time is up';
+        if (this.#asked) this.#status.textContent = 'Time is up';
       }
     }, 100);
     this.#label();
@@ -171,6 +193,7 @@ export class TimoDial extends HTMLElement {
     this.#status = root.querySelector<HTMLElement>('[role=status]')!;
     this.#wheels = [...root.querySelectorAll<HTMLElement>('.wheel')].map((el, i) => {
       const faces = [0, 1].map(() => el.appendChild(document.createElement('span')));
+      faces.forEach((face) => face.setAttribute('aria-hidden', 'true'));
       const start = Number(this.getAttribute(i ? 'seconds' : 'minutes') ?? (i ? 0 : 25));
       return { el, faces, pos: start, target: start, v: 0 };
     });
@@ -183,6 +206,8 @@ export class TimoDial extends HTMLElement {
     for (const w of this.#wheels) {
       let left = 0;
       w.el.addEventListener('wheel', (e) => {
+        // Leave pinch zoom and sideways swipes to the browser.
+        if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
         if (this.running || !this.#armed || performance.now() - this.#lastPageScroll < 250) return;
         e.preventDefault();
         left += e.deltaMode ? e.deltaY * 24 : e.deltaY;
@@ -194,6 +219,7 @@ export class TimoDial extends HTMLElement {
       }, { passive: false });
       w.el.addEventListener('keydown', (e) => {
         const step = { ArrowUp: 1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
+        if (step && this.running) return; // the keys scroll the page as usual
         if (step) this.#nudge(w, step);
         else if (e.key === 'Enter' || e.key === ' ') this.toggle();
         else return;
@@ -207,7 +233,7 @@ export class TimoDial extends HTMLElement {
       const w = this.#wheels.find((x) => e.composedPath().includes(x.el));
       const tapOnly = this.hasAttribute('polite') && e.pointerType === 'touch';
       this.#pressed = true;
-      clearTimeout(this.#wait);
+      this.#touched();
       grip = { w, x: e.clientX, y: e.clientY, last: e.clientY, t: performance.now(), v: 0, moved: false, start: w?.pos ?? 0, tapOnly };
       if (!tapOnly) this.#pill.setPointerCapture(e.pointerId);
     });
@@ -234,8 +260,9 @@ export class TimoDial extends HTMLElement {
       }
       if (!g.moved) this.toggle();
       else if (g.w && !g.tapOnly && !this.running) {
-        // Let go while moving and the digits roll on a little.
-        g.w.target = Math.round(g.w.pos + (this.#calm.matches ? 0 : g.v * 260));
+        // Let go while moving and the digits roll on a little. After a rest they stay where they are.
+        const still = this.#calm.matches || performance.now() - g.t > 80;
+        g.w.target = Math.round(g.w.pos + (still ? 0 : g.v * 260));
         this.#spin();
         this.#label();
       }
@@ -247,7 +274,7 @@ export class TimoDial extends HTMLElement {
 
   #nudge(w: Wheel, step: number) {
     if (this.running) return;
-    clearTimeout(this.#wait);
+    this.#touched();
     this.#done = false;
     w.target = Math.round(w.target) + step;
     this.#spin();
@@ -301,12 +328,16 @@ export class TimoDial extends HTMLElement {
         face.textContent = String(wrap(base + k)).padStart(2, '0');
         face.style.transform = `translateY(${(k - part) * 100}%)`;
       });
-      // While it runs, a screen reader would read every second out loud. It hears Started, Paused and Time is up instead.
-      if (!this.running) w.el.setAttribute('aria-valuenow', String(wrap(w.target)));
+      // While it runs, a screen reader on the seconds would read every one of them out loud. It keeps the
+      // value from the moment it arrived there, and hears Started, Paused and Time is up.
+      const now = String(wrap(w.target));
+      const loud = this.running && w === this.#wheels[1] && w.el.matches(':focus');
+      if (!loud && w.el.getAttribute('aria-valuenow') !== now) w.el.setAttribute('aria-valuenow', now);
     }
   }
 
   #label() {
+    for (const w of this.#wheels) w.el.setAttribute('aria-readonly', String(this.running));
     this.#button.textContent = this.running ? 'Tap to pause'
       : this.#done ? 'Done. Tap to set again'
       : !this.total ? 'Tap to set 25 minutes'

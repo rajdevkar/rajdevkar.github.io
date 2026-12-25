@@ -4,22 +4,23 @@ import Out from './Out.astro';
 import { work } from '../data/site.ts';
 import { years } from '../lib/dates.ts';
 import { agencyCloudProject as cloud, floretProject as floret, timoProject as timo, transitProject as transit } from '../data/projects.ts';
-const half = '(min-width: 960px) 240px, (min-width: 600px) 22vw, 42vw';
-const page = (slug: string) => `/work/${slug}`;
+const wide = '(min-width: 960px) 262px, (min-width: 600px) 230px, 43vw';
+const half = '(min-width: 600px) 230px, 43vw';
+const page = (slug: string) => `/work/${slug}/`;
 ---
 
 <section id="work" class="band">
   <div class="wrap">
     <div class="head">
       <h2>Work you can open today</h2>
-      <p>An agency product, two college apps and a timer of my own.</p>
+      <p>An agency product, two apps for students and teachers, and a timer of my own.</p>
     </div>
 
     <div class="works">
       <article class="card big">
         <div class="media cloud">
-          <div class="phone a"><Shot src={cloud.pictures[0].src} alt={cloud.pictures[0].alt} sizes="(min-width: 960px) 290px, 50vw" /></div>
-          <div class="phone b"><Shot src={cloud.pictures[1].src} cut="46%" alt={cloud.pictures[1].alt} sizes="(min-width: 960px) 290px, 50vw" /></div>
+          <div class="phone a"><Shot {...cloud.pictures[0]} sizes={wide} /></div>
+          <div class="phone b"><Shot {...cloud.pictures[1]} sizes={wide} /></div>
         </div>
         <div class="body">
           <p class="kind">{cloud.kind}</p>
@@ -29,44 +30,44 @@ const page = (slug: string) => `/work/${slug}`;
             <div><dt>people in my team</dt><dd>3</dd></div>
             <div><dt>on the App Store</dt><dd data-years={work.agencyCloud.since}>{years(work.agencyCloud.since)}</dd></div>
           </dl>
-          <p class="foot"><span class="go">About the project</span> <Out href={cloud.link.href}>{cloud.link.label}</Out></p>
+          <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={cloud.link.href}>{cloud.link.label}</Out></p>
         </div>
       </article>
 
       <article class="card tall">
         <div class="media floret">
-          <div class="phone a"><Shot src={floret.pictures[0].src} cut="10.1%" alt={floret.pictures[0].alt} sizes={half} /></div>
-          <div class="phone b"><Shot src={floret.pictures[1].src} cut="10.1%" alt={floret.pictures[1].alt} sizes={half} /></div>
+          <div class="phone a"><Shot {...floret.pictures[0]} sizes={half} /></div>
+          <div class="phone b"><Shot {...floret.pictures[1]} sizes={half} /></div>
         </div>
         <div class="body">
           <p class="kind">{floret.kind}</p>
           <h3><a href={page(floret.slug)}>{floret.name}</a></h3>
           <p class="text">{floret.line}</p>
-          <p class="foot"><span class="go">About the project</span> <Out href={floret.link.href}>{floret.link.label}</Out></p>
+          <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={floret.link.href}>{floret.link.label}</Out></p>
         </div>
       </article>
 
       <article class="card row">
         <div class="media transit">
-          <div class="phone a"><Shot src={transit.pictures[0].src} cut="8.2%" alt={transit.pictures[0].alt} sizes="(min-width: 600px) 200px, 110px" /></div>
+          <div class="phone a"><Shot {...transit.pictures[0]} sizes="(min-width: 600px) 212px, 142px" /></div>
         </div>
         <div class="body">
           <p class="kind">{transit.kind}</p>
           <h3><a href={page(transit.slug)}>{transit.name}</a></h3>
           <p class="text">{transit.line}</p>
-          <p class="foot"><span class="go">About the project</span> <Out href={transit.link.href}>{transit.link.label}</Out></p>
+          <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={transit.link.href}>{transit.link.label}</Out></p>
         </div>
       </article>
 
       <article class="card row">
-        <div class="media timo" role="img" aria-label="Timo on a white page, with the digits 25 above 00">
-          <p class="stack" aria-hidden="true"><span>25</span><span>00</span></p>
+        <div class="media timo" role="img" aria-label="Timo, set to 25:00">
+          <p class="still" aria-hidden="true">25:00</p>
         </div>
         <div class="body">
           <p class="kind">{timo.kind}</p>
           <h3><a href={page(timo.slug)}>{timo.name}</a></h3>
           <p class="text">{timo.line} It runs on iOS, Android and the web.</p>
-          <p class="foot"><span class="go">About the project</span> <Out href={timo.link.href}>{timo.link.label}</Out></p>
+          <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={timo.link.href}>{timo.link.label}</Out></p>
         </div>
       </article>
     </div>

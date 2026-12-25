@@ -7,7 +7,7 @@ import { jobs } from '../data/site.ts';
     <div class="head"><h2>Where I have worked</h2></div>
     <ol class="steps">
       {jobs.map((job) => (
-        <li class={job.until ? undefined : 'now'}>
+        <li class={job.now && 'now'}>
           <p class="when">{job.when}</p>
           <h3>{job.company}</h3>
           <p class="role">{job.role}</p>

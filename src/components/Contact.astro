@@ -4,10 +4,10 @@ import { person, work } from '../data/site.ts';
 import { projects } from '../data/projects.ts';
 ---
 
-<section id="contact" class="band">
+<section id="contact" class="band" aria-labelledby="write">
   <div class="wrap contact">
     <div>
-      <h2>Tell me what you’re building</h2>
+      <h2 id="write">Write to me about your app</h2>
       <p class="lede">Email is the quickest way to reach me.</p>
       <p class="buttons"><a class="button main" href={`mailto:${person.email}`}>{person.email}</a> <a class="button" href={person.linkedin}>LinkedIn</a></p>
     </div>
@@ -22,7 +22,7 @@ import { projects } from '../data/projects.ts';
   <div class="wrap">
     <nav aria-label="Projects">
       <h2>Work</h2>
-      {projects.map((p) => <a href={`/work/${p.slug}`}>{p.name}</a>)}
+      {projects.map((p) => <a href={`/work/${p.slug}/`}>{p.name}</a>)}
     </nav>
     <nav aria-label="Elsewhere">
       <h2>Elsewhere</h2>

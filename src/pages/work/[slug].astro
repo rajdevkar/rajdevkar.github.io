@@ -29,11 +29,15 @@ const isTimo = project.slug === 'timo';
       {isTimo ? (
         <Window name="Timo">
           <span slot="state" class="state"><i class="dot"></i><span data-timo="state">ready</span></span>
-          <div class="timo-page"><timo-dial id="timer" minutes="25"><span class="still">25:00</span></timo-dial></div>
+          <div class="timo-page">
+            <timo-dial id="timer" minutes="25"><span class="still">25:00</span></timo-dial>
+            <!-- For anyone who cannot scroll or drag the digits. -->
+            <p class="steppers live-only"><button type="button" data-timo-add="-5">5 min less</button> <button type="button" data-timo-add="5">5 min more</button></p>
+          </div>
         </Window>
       ) : (
         <div class:list={['media', 'poster', project.slug]}>
-          {project.pictures.map((p, i) => <div class:list={['phone', 'ab'[i]]}><Shot first src={p.src} cut={p.cut} alt={p.alt} sizes="(min-width: 960px) 340px, 44vw" /></div>)}
+          {project.pictures.map((p, i) => <div class:list={['phone', 'ab'[i]]}><Shot first {...p} sizes="(min-width: 786px) 330px, 42vw" /></div>)}
         </div>
       )}
       <dl class="facts">
@@ -42,39 +46,44 @@ const isTimo = project.slug === 'timo';
     </div>
 
     <section class="wrap split">
-      <h2>What it is</h2>
+      <h2>What I did</h2>
       <div>
         <p class="large">{project.role}</p>
         <p class="text">{project.story}</p>
       </div>
     </section>
 
-    <section class="wrap">
+    <section class="wrap split">
       <h2>What is in it</h2>
-      <div class="card trio">
-        {project.parts.map((part) => <div class="cell"><h3>{part.name}</h3><p>{part.text}</p></div>)}
-      </div>
-      {isTimo && (
+      <dl class="rows parts">
+        {project.parts.map((part) => <div><dt>{part.name}</dt><dd>{part.text}</dd></div>)}
+      </dl>
+    </section>
+
+    {isTimo && (
+      <section class="wrap">
         <div class="card cell wide">
           <div class="words">
-            <h3>Also outside the app</h3>
+            <h2>Also outside the app</h2>
             <p>The home-screen widget has a play and pause button. On iPhone the countdown also runs as a Live Activity.</p>
             <p class="live-only">Press the button. It runs the timer at the top of this page.</p>
           </div>
           <TimoSurfaces />
         </div>
-      )}
-    </section>
+      </section>
+    )}
 
     {project.later && (
-      <section class="wrap">
-        <h2>{project.later.title}</h2>
-        <p class="text">{project.later.text}</p>
+      <section class="wrap split later">
+        <div>
+          <h2>{project.later.title}</h2>
+          <p class="text">{project.later.text}</p>
+        </div>
         <div class="boards">
-          {project.later.pictures.map((p, i) => (
+          {project.later.pictures.map(({ caption, ...p }) => (
             <figure>
-              <div class="window"><Shot src={p.src} alt={p.alt} sizes={i ? '(min-width: 960px) 570px, 100vw' : '(min-width: 960px) 1012px, 100vw'} /></div>
-              <figcaption>{p.caption}</figcaption>
+              <div class="window"><Shot {...p} sizes="(min-width: 1224px) 715px, (min-width: 960px) 62vw, 94vw" /></div>
+              <figcaption>{caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -82,7 +91,7 @@ const isTimo = project.slug === 'timo';
     )}
 
     <nav class="wrap" aria-label="Next project">
-      <a class="card next" href={`/work/${next.slug}`}><span>Next project</span> <strong>{next.name}</strong></a>
+      <a class="card next" href={`/work/${next.slug}/`}><span>Next project</span> <strong>{next.name}</strong></a>
     </nav>
   </article>
 </Base>

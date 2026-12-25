@@ -15,7 +15,7 @@ const links = [['Work', 'work'], ['What I do', 'what'], ['Jobs', 'jobs'], ['Abou
     <details class="menu">
       <summary>Menu</summary>
       <nav aria-label="Main">
-        {links.map(([label, id]) => <a href={`${at}#${id}`}>{label}</a>)}
+        {links.map(([label, id]) => <a href={`${at}#${id}`} aria-current={page === 'work' && id === 'work' ? 'true' : undefined}>{label}</a>)}
         <a href={person.github}>GitHub</a>
         <a href={person.linkedin}>LinkedIn</a>
       </nav>
@@ -23,13 +23,16 @@ const links = [['Work', 'work'], ['What I do', 'what'], ['Jobs', 'jobs'], ['Abou
   </div>
 </header>
 <script>
-  // The phone menu closes when a link in it is followed, or on Escape.
+  // The phone menu closes when a link in it is followed, on Escape, and when the focus or a press goes elsewhere.
   const menu = document.querySelector<HTMLDetailsElement>('.menu');
   menu?.querySelector('nav')?.addEventListener('click', () => (menu.open = false));
   menu?.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !menu.open) return;
     menu.open = false;
     menu.querySelector('summary')?.focus();
+  });
+  menu?.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget as Node)) menu.open = false;
   });
   document.addEventListener('pointerdown', (e) => {
     if (menu?.open && !e.composedPath().includes(menu)) menu.open = false;

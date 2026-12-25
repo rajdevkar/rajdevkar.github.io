@@ -2,7 +2,7 @@
 
 My portfolio: four projects with a page each, and a timer that runs on the first page.
 
-Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The scripts run the timer, the clocks, the phone menu and the copy button.
+Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The scripts run the timer, the clock, the counters, the phone menu and the copy button.
 
 ## Run it
 
@@ -51,7 +51,7 @@ After that, every push to `master` goes live and every pull request gets its own
 
 `ac-ios-*.png` are the App Store screenshots from October 2024. The dashboard is cropped so that no customer's name shows. Keep it that way.
 
-`ac-leads.png`, `ac-tasks.png` and `ac-attendance.png` show the product in late 2026 with demo data. They are normal density and look a little soft on sharp screens. To replace them, take the same views 2024 pixels wide and keep the file names. Then change "late 2026" in `src/data/projects.ts`.
+`ac-leads.png`, `ac-tasks.png` and `ac-attendance.png` show the product in late 2026 with demo data. They are normal density and look a little soft on sharp screens. To replace them, take the same views 1560 pixels wide or more, with square corners, and keep the file names. Then change "late 2026" in `src/data/projects.ts`.
 
 ## Fonts
 

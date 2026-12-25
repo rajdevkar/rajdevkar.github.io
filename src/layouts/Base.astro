@@ -63,7 +63,7 @@ const about = [{
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="I build web and mobile apps that keep running. Below, the Timo timer between phones showing Floret and Agency Cloud." />
         <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json" is:inline set:html={JSON.stringify(about)} />
+        {page === 'home' && <script type="application/ld+json" is:inline set:html={JSON.stringify(about)} />}
       </Fragment>
     ) : (
       <meta name="robots" content="noindex" />
