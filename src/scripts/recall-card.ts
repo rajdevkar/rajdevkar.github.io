@@ -58,7 +58,7 @@ if (card) {
     name.textContent = c.answer;
     words.forEach((b) => b.setAttribute('aria-disabled', 'true'));
     $('.reward b').textContent = missed ? 'Solved after a wrong pick' : 'Correct';
-    $('.reward span').textContent = missed ? '+2 XP · Back in 10 min' : '+10 XP · Back tomorrow';
+    $('.reward span').textContent = missed ? '+2 XP · Back in 10 min' : '+10 XP';
     reward.classList.toggle('missed', missed);
     $('[data-icon]').setAttribute('d', missed ? 'M4 4v5h5M4.6 9A8 8 0 1 1 4 13' : 'M4 12.5l5 5L20 6.5');
     $('.hint').hidden = true;
@@ -69,7 +69,8 @@ if (card) {
   words.forEach((button) => button.addEventListener('click', () => pick(button)));
   next.addEventListener('click', () => {
     show((at + 1) % cards.length);
-    said.textContent = '';
+    const c = cards[at];
+    said.textContent = `${c.tag}. ${c.before} blank${c.after === '.' ? '.' : ` ${c.after}`}`;
     words[0].focus({ preventScroll: true }); // the Next button is gone now
   });
 }
