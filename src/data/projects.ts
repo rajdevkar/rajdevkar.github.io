@@ -1,8 +1,8 @@
-// The words and pictures for the project cards and the project pages.
+// The words and pictures for the first page and the project pages.
 // Dates and links come from site.ts.
 import type { ImageMetadata } from 'astro';
 import { work } from './site.ts';
-import { longDate, monthYear } from '../lib/dates.ts';
+import { longDate } from '../lib/dates.ts';
 import dashboard from '../assets/work/ac-ios-dashboard.png';
 import signin from '../assets/work/ac-ios-signin.png';
 import leads from '../assets/work/ac-leads.png';
@@ -32,7 +32,7 @@ export interface Picture {
 }
 
 export interface Project {
-  slug: 'agency-cloud' | 'timo' | 'floret' | 'trans-it' | 'recall' | 'spareling';
+  slug: 'agency-cloud' | 'floret' | 'trans-it' | 'recall' | 'spareling';
   name: string;
   kind: string;
   line: string;
@@ -44,11 +44,13 @@ export interface Project {
   role: string;
   story: string;
   parts: { name: string; text: string }[];
-  screens?: (Picture & { caption: string })[]; // more phone screens for the project page. The first one is also the third phone on the card.
+  when?: string; // for an app that is not out yet: where things stand
+  points?: (Picture & { name: string; text: string })[]; // its three screens on the first page
+  screens?: (Picture & { caption: string })[]; // more phone screens for the project page
   later?: { title: string; text: string; pictures: (Picture & { caption: string })[] };
 }
 
-const { agencyCloud, timo, floret, transit, recall, spareling } = work;
+const { agencyCloud, floret, transit, recall, spareling } = work;
 const bar = '4.3%'; // the status bar of the simulator the app pictures come from
 
 const all = {
@@ -137,29 +139,6 @@ const all = {
       { name: 'Attendance and enquiries', text: 'Staff mark attendance and note new enquiries on the phone.' },
     ],
   },
-  timo: {
-    slug: 'timo',
-    name: timo.name,
-    kind: 'My own focus timer',
-    line: 'A focus timer you set by scrolling the digits.',
-    title: 'Timo, a focus timer for web and phone',
-    pictures: [],
-    link: { label: 'Open Timo', href: timo.web },
-    more: { label: 'Code on GitHub', href: timo.code },
-    facts: [
-      ['Built by', 'Me, as a side project'],
-      ['Made with', 'Expo and React Native'],
-      ['Runs on', 'iOS, Android and web'],
-      ['Started', monthYear(timo.since)],
-    ],
-    role: 'It is my own project. One codebase now runs on the web, iPhone and Android.',
-    story: 'Scroll the digits to set the time, tap to start. In the app you can also hold to reset. The rest is one settings sheet. The phone versions are not in the app stores, but you can use Timo on the web, or try the timer above.',
-    parts: [
-      { name: 'It stays awake', text: 'The screen stays on while the timer runs, and your last setting is kept.' },
-      { name: 'It tells you', text: 'A sound when time is up, and a notification too on the phone. There are four end sounds, or none.' },
-      { name: 'Light or dark', text: 'The page is white with black digits, or the other way round.' },
-    ],
-  },
   recall: {
     slug: 'recall',
     name: recall.name,
@@ -171,6 +150,13 @@ const all = {
       { src: recallCreate, cut: bar, alt: 'Three draft study items in Recall, a card, a quiz and a fact on cells and photosynthesis, ticked and ready above a blue button that says Create 3 items.' },
     ],
     link: { label: 'recall.rajdevkar.dev', href: recall.web },
+    more: { label: 'Join the waitlist', href: `${recall.web}/#waitlist` },
+    when: 'It is not out yet. Android comes first, and the waitlist is open.',
+    points: [
+      { src: recallCreate, cut: bar, name: 'Cards from your notes', text: 'Take a photo of a page or paste your notes. AI drafts the cards, and you check them before you keep them.', alt: 'Three draft study items in Recall, a card, a quiz and a fact, ticked and ready above a blue button that says Create 3 items.' },
+      { src: recallToday, cut: bar, name: 'A few cards a day', text: 'A card you miss comes back after 10 minutes. Each time you get it right it stays away longer, up to 21 days.', alt: 'Recall’s sheet for today shows 3 of 5 cards done, a 4-day streak and a blue button to review 6 cards.' },
+      { src: recallPuzzle, cut: bar, name: 'Puzzles', text: 'They have a feed of their own, with seven kinds, from small crosswords to word ladders.', alt: 'A biology crossword in Recall with PLANT solved in green, two letters of WATER filled in, and the list of clues below.' },
+    ],
     facts: [
       ['Status', 'Not out yet'],
       ['Coming first to', 'Android'],
@@ -202,6 +188,12 @@ const all = {
       { src: sparelingSwap, cut: bar, alt: 'The Propose a swap screen in Spareling. A Grumble is ticked under You get and a spare Winder under You give, above a Send Proposal button.' },
     ],
     link: { label: 'spareling.vercel.app', href: spareling.web },
+    when: 'It is not out yet. It is coming to Google Play, free and without ads.',
+    points: [
+      { src: sparelingFriend, cut: bar, name: 'Find who has a spare', text: 'Add your friends and see which toy they could part with, and which one they are missing.', alt: 'A friend’s collection in Spareling. A green note says which toy they could part with and which one they are missing, above a grid of their toys.' },
+      { src: sparelingSwap, cut: bar, name: 'Propose a swap', text: 'The app suggests which toys to trade. Both collections change only when you have both confirmed the hand-over.', alt: 'The Propose a swap screen in Spareling. A Grumble is ticked under You get and a spare Winder under You give, above a Send Proposal button.' },
+      { src: sparelingChat, cut: bar, name: 'Talk it over', text: 'Chat and propose the swap in the same place. The messages are end-to-end encrypted.', alt: 'A chat in Spareling. A friend offers a spare Grumble, you offer your Winder, and a swap card shows both toys with Decline, Counter and Accept buttons.' },
+    ],
     facts: [
       ['Status', 'Not out yet'],
       ['Coming to', 'Google Play'],
@@ -225,8 +217,8 @@ const all = {
   },
 } satisfies Record<string, Project>;
 
-export const { agencyCloud: agencyCloudProject, floret: floretProject, transit: transitProject, timo: timoProject } = all;
-// The apps that are not out yet.
+export const { agencyCloud: agencyCloudProject, floret: floretProject, transit: transitProject, recall: recallProject, spareling: sparelingProject } = all;
+// The apps I am building now. They are not out yet.
 export const apps: Project[] = [all.recall, all.spareling];
 // In the order the pages lead to each other.
-export const projects: Project[] = [all.agencyCloud, all.floret, all.transit, all.timo, ...apps];
+export const projects: Project[] = [...apps, all.agencyCloud, all.floret, all.transit];

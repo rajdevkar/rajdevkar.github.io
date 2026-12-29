@@ -1,45 +1,8 @@
-// Used twice: when the site is built, so the page is right without script,
-// and in the browser, so it stays right without a new build.
-import { chartStart } from '../data/site.ts';
-
-const DAY = 86_400_000;
 const zone = 'Asia/Kolkata';
-
-export const day = (iso: string) => new Date(`${iso}T00:00:00+05:30`);
-
-/** Where a date sits on the chart, as a percentage of the time from its left edge to now. */
-export function place(iso: string, now = new Date()) {
-  const start = day(chartStart).getTime();
-  return ((day(iso).getTime() - start) / (now.getTime() - start)) * 100;
-}
-export const percent = (n: number) => `${n.toFixed(2)}%`;
-
-function monthsBetween(iso: string, end: Date) {
-  const [y, m, d] = iso.split('-').map(Number);
-  // India is 5½ hours ahead of UTC all year.
-  const [ny, nm, nd] = new Date(end.getTime() + 19_800_000).toISOString().slice(0, 10).split('-').map(Number);
-  return Math.max(0, (ny - y) * 12 + (nm - m) - (nd < d ? 1 : 0));
-}
-
-/** "5 years 6 months" */
-export function howLong(iso: string, end = new Date()) {
-  const months = monthsBetween(iso, end);
-  const some = (n: number, word: string) => (n ? `${n}\u00a0${word}${n > 1 ? 's' : ''}` : '');
-  return [some(Math.floor(months / 12), 'year'), some(months % 12, 'month')].filter(Boolean).join(' ') || 'under a month';
-}
-
-/** "2 years" */
-export function years(iso: string, end = new Date()) {
-  const n = Math.floor(monthsBetween(iso, end) / 12);
-  return `${n}\u00a0year${n === 1 ? '' : 's'}`;
-}
-
-/** "for 2,195 days" */
-export const forDays = (iso: string, now = Date.now()) => `for ${Math.max(0, Math.floor((now - day(iso).getTime()) / DAY)).toLocaleString('en-IN')} days`;
+const write = (iso: string, locale: string, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(locale, { ...options, timeZone: zone }).format(new Date(`${iso}T00:00:00+05:30`));
 
 /** "21 December 2020" */
-export const longDate = (iso: string) =>
-  new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: zone }).format(day(iso));
+export const longDate = (iso: string) => write(iso, 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 /** "December 2020", kept on one line. */
-export const monthYear = (iso: string, month: 'long' | 'short' = 'long') =>
-  new Intl.DateTimeFormat('en-US', { month, year: 'numeric', timeZone: zone }).format(day(iso)).replaceAll(' ', '\u00a0');
+export const monthYear = (iso: string) => write(iso, 'en-US', { month: 'long', year: 'numeric' }).replaceAll(' ', '\u00a0');

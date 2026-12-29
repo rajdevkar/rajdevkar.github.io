@@ -1,28 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import AppSection from '../components/AppSection.astro';
 import Work from '../components/Work.astro';
-import Apps from '../components/Apps.astro';
-import What from '../components/What.astro';
-import Running from '../components/Running.astro';
 import Jobs from '../components/Jobs.astro';
 import About from '../components/About.astro';
+import { apps } from '../data/projects.ts';
 ---
 
 <Base
   page="home"
   title="Raj Devkar, web and React Native developer"
-  description="Raj Devkar builds web and mobile apps with React and React Native. See Agency Cloud, two apps for students and teachers, the two apps Raj is building now, and a focus timer you can try on the page."
+  description="Raj Devkar is building Recall, which turns your notes into study cards, and Spareling, an app for toy collectors. Try a piece of both on the page."
 >
   <Hero />
+  {apps.map((app) => <AppSection {app} />)}
   <Work />
-  <Apps />
-  <What />
-  <Running />
   <Jobs />
   <About />
 </Base>
-<script>
-  import '../scripts/timo-surfaces.ts';
-  import '../scripts/copy.ts';
-</script>

@@ -3,8 +3,6 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Shot from '../../components/Shot.astro';
 import Out from '../../components/Out.astro';
-import Window from '../../components/Window.astro';
-import TimoSurfaces from '../../components/TimoSurfaces.astro';
 import { person } from '../../data/site.ts';
 import { apps, projects } from '../../data/projects.ts';
 
@@ -13,34 +11,22 @@ export const getStaticPaths = (() =>
 ) satisfies GetStaticPaths;
 
 const { project, next } = Astro.props;
-const isTimo = project.slug === 'timo';
 const isNew = apps.includes(project); // not out yet
 ---
 
-<Base page={isNew ? 'apps' : 'work'} title={`${project.title}, ${person.name}`} description={project.line}>
+<Base page={project.slug === 'recall' || project.slug === 'spareling' ? project.slug : 'work'} title={`${project.title}, ${person.name}`} description={project.line}>
   <article class="case">
     <header class="wrap">
-      <p>{isNew ? <a class="back" href="/#apps">Apps I’m building</a> : <a class="back" href="/#work">All work</a>}</p>
+      <p>{isNew ? <a class="back" href="/">Apps I’m building</a> : <a class="back" href="/#work">Other apps I have built</a>}</p>
       <h1>{project.name}</h1>
       <p class="lede">{project.line}</p>
       <p class="buttons"><Out class="button main" href={project.link.href}>{project.link.label}</Out> {project.more && <Out class="button" href={project.more.href}>{project.more.label}</Out>}</p>
     </header>
 
     <div class="wrap">
-      {isTimo ? (
-        <Window name="Timo">
-          <span slot="state" class="state"><i class="dot"></i><span data-timo="state">ready</span></span>
-          <div class="timo-page">
-            <timo-dial id="timer" minutes="25"><span class="still">25:00</span></timo-dial>
-            <!-- For anyone who cannot scroll or drag the digits. -->
-            <p class="steppers live-only"><button type="button" data-timo-add="-5">5 min less</button> <button type="button" data-timo-add="5">5 min more</button></p>
-          </div>
-        </Window>
-      ) : (
-        <div class:list={['media', 'poster', project.slug]}>
-          {project.pictures.map((p, i) => <div class:list={['phone', 'ab'[i]]}><Shot first {...p} sizes={isNew ? '(min-width: 690px) 290px, (min-width: 600px) 42vw, 64vw' : '(min-width: 786px) 330px, 42vw'} /></div>)}
-        </div>
-      )}
+      <div class:list={['media', 'poster', project.slug]}>
+        {project.pictures.map((p, i) => <div class:list={['phone', 'ab'[i]]}><Shot first {...p} sizes={isNew ? '(min-width: 690px) 290px, (min-width: 600px) 42vw, 64vw' : '(min-width: 786px) 330px, 42vw'} /></div>)}
+      </div>
       <dl class="facts">
         {project.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>
@@ -78,19 +64,6 @@ const isNew = apps.includes(project); // not out yet
       </section>
     )}
 
-    {isTimo && (
-      <section class="wrap">
-        <div class="card cell wide">
-          <div>
-            <h2>Also outside the app</h2>
-            <p>The home-screen widget has a play and pause button. On iPhone the countdown also runs as a Live Activity.</p>
-            <p class="live-only">Press the button. It starts and pauses the timer at the top of this page.</p>
-          </div>
-          <TimoSurfaces />
-        </div>
-      </section>
-    )}
-
     {project.later && (
       <section class="wrap split later">
         <div>
@@ -108,13 +81,8 @@ const isNew = apps.includes(project); // not out yet
       </section>
     )}
 
-    <nav class="wrap" aria-label="Next project">
-      <a class="card next" href={`/work/${next.slug}/`}><span>Next project</span> <strong>{next.name}</strong></a>
+    <nav class="wrap" aria-label="Next app">
+      <a class="card next" href={`/work/${next.slug}/`}><span>Next app</span> <strong>{next.name}</strong></a>
     </nav>
   </article>
 </Base>
-{isTimo && (
-  <script>
-    import '../../scripts/timo-surfaces.ts';
-  </script>
-)}

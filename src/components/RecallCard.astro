@@ -1,0 +1,31 @@
+---
+// A working copy of a study card in Recall. Pick the missing word. The words, colours and
+// points are the app's own, see FillBlankItem.tsx in the Recall repository.
+// The three cards are examples. recall-card.ts turns them.
+const cards = [
+  { tag: 'Biology', before: 'The', answer: 'mitochondrion', after: 'is the powerhouse of the cell.', words: ['ribosome', 'mitochondrion', 'nucleus', 'cell wall'] },
+  { tag: 'Physics', before: 'Force equals mass times', answer: 'acceleration', after: '.', words: ['velocity', 'energy', 'time', 'acceleration'] },
+  { tag: 'Space', before: 'The planet closest to the Sun is', answer: 'Mercury', after: '.', words: ['Venus', 'Mars', 'Mercury', 'Earth'] },
+];
+const [first] = cards;
+---
+
+<div class="recall-card" data-cards={JSON.stringify(cards)}>
+  <p class="tag">{first.tag}</p>
+  <p class="line"><span data-before>{first.before}</span> <span class="blank"><span class="vh" data-blank-name>blank</span><span data-blank aria-hidden="true">Answer</span></span><span data-after>&#32;{first.after}</span></p>
+  <div class="words" role="group" aria-label="Pick the missing word">
+    {first.words.map((word) => <button type="button">{word}</button>)}
+  </div>
+  <div class="result">
+    <p class="hint">Tap a word to fill the next blank</p>
+    <div class="reward" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path data-icon d="M4 12.5l5 5L20 6.5" /></svg>
+      <p><b></b> <span></span></p>
+      <button type="button" aria-label="Next card">Next</button>
+    </div>
+  </div>
+  <p class="vh" role="status"></p>
+</div>
+<script>
+  import '../scripts/recall-card.ts';
+</script>

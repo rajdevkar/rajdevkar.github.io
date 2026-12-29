@@ -1,8 +1,8 @@
 # rajdevkar.dev
 
-My portfolio: four projects and two apps I am building, with a page each, and a timer that runs on the first page.
+My portfolio: Recall and Spareling, the two apps I am building, with a small working copy of each on the first page. The apps I built before are a list below them. Every app has its own page.
 
-Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The scripts run the timer, the clock, the counters, the phone menu and the copy button.
+Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The scripts run the two working copies, the clock and the phone menu.
 
 ## Run it
 
@@ -21,13 +21,14 @@ npm run check:links  # find dead links and out-of-date Google Play dates
 | To change | Edit |
 | --- | --- |
 | A date, link, job or contact detail | `src/data/site.ts` |
-| Words and pictures for a project or an app | `src/data/projects.ts`, used by the cards and by `/work/<project>` |
+| Words and pictures for an app | `src/data/projects.ts`, used by the first page and by `/work/<app>` |
 | Words on the first page | the section's file in `src/components/` |
 | Colours, sizes, layout | `src/styles/global.css` |
-| The timer | `src/scripts/timo-dial.ts`, and `timo-surfaces.ts` for the widget and the Live Activity further down the page |
+| The Recall card at the top | `src/components/RecallCard.astro` for its three questions, `src/scripts/recall-card.ts` for how it works |
+| The Spareling checklist at the top | `src/components/SparelingSet.astro` for its toys, `src/scripts/spareling-set.ts` for how it works |
 | The picture shown when the site is shared | `scripts/share-card.html`, then save it as `public/og.png` |
 
-The chart, the lengths of time and the number of days are worked out from the dates in `src/data/site.ts`, once at build time and again in the visitor's browser. They stay right without a new build.
+The two working copies follow the apps: Recall's words, points and colours, and Spareling's drawings and colours. When the apps change, change them here too.
 
 When an app on Google Play gets an update, `npm run check:links` prints the new date. Put it in `src/data/site.ts`.
 
@@ -57,12 +58,11 @@ After that, every push to `master` goes live and every pull request gets its own
 
 When Recall or Spareling reaches a store:
 
-1. In `src/data/site.ts`, give it `since`, `updated` and `store`.
-2. In `src/data/projects.ts`, change its status, its "coming to" line, `role` and `link`. Then move it from `apps` into the `projects` list itself. If you only take it out of `apps`, its page disappears.
-3. Give it a card in `src/components/Work.astro`. The grid in `global.css` is made for four cards.
-4. Add it to `src/components/Running.astro`, and to the list and the sentence "Three of the apps" in `src/components/What.astro`.
-5. Correct the words in `src/components/Apps.astro`, the description in `src/pages/index.astro` and the first line of this file.
+1. In `src/data/site.ts`, give it `store`, `since` and `updated`.
+2. In `src/data/projects.ts`, change its status, its "coming to" line, `when`, `role`, `link` and `more`. Leave it in `apps`, so it keeps its section on the first page.
+3. In `src/pages/work/[slug].astro`, `isNew` stands for "not out yet". Change it to look at `store`.
+4. Correct the headline in `src/components/Hero.astro`, the description in `src/pages/index.astro` and the first line of this file, if they no longer fit.
 
 ## Fonts
 
-[Mona Sans](https://github.com/github/mona-sans) and [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk), both under the SIL Open Font License, served from this site.
+[Mona Sans](https://github.com/github/mona-sans), [Inter](https://github.com/rsms/inter) and [Geist](https://github.com/vercel/geist-font), all under the SIL Open Font License, served from this site. Inter and Geist are the typefaces of Recall and Spareling and are used only for the two working copies.

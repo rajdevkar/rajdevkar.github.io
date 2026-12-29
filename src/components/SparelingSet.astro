@@ -1,0 +1,55 @@
+---
+// A working copy of a checklist in Spareling, in its Quick Tick mode: tap a toy you have, tap it
+// again to take it back. The toys are the app's own drawings, see Spareling.tsx in the Spareling
+// repository. The set is an example. spareling-set.ts counts.
+const toys = [
+  { name: 'Winder', code: 'SP01', look: 'winder', color: 'mint', have: true },
+  { name: 'Wobble', code: 'SP02', look: 'wobble', color: 'lilac', have: true },
+  { name: 'Grumble', code: 'SP03', look: 'grumble', color: 'pale', have: false },
+  { name: 'Gold Winder', code: 'SP04', look: 'winder', color: 'gold', have: true },
+  { name: 'Blue Wobble', code: 'SP05', look: 'wobble', color: 'blue', have: false },
+  { name: 'Mint Grumble', code: 'SP06', look: 'grumble', color: 'mint', have: false },
+];
+const have = toys.filter((t) => t.have).length;
+// What each toy wears on its head, its feet and body, and how high its eyes sit.
+const shapes = [
+  { id: 'winder', top: '<path d="M0-300C-30-372-150-388-150-300S-30-228 0-300C30-372 150-388 150-300S30-228 0-300Z"/><rect x="-30" y="-316" width="60" height="136" rx="10"/>', foot: 95, wide: 74, body: 'M0-205C150-205 222-95 226 60 230 205 160 250 0 250S-230 205-226 60C-222-95-150-205 0-205Z', x: 92, y: 10 },
+  { id: 'wobble', top: '<path d="M-40-120-152-292-118-314 0-130 118-314 152-292 40-120Z"/><circle cx="-138" cy="-306" r="46"/><circle cx="138" cy="-306" r="46"/>', foot: 110, wide: 78, body: 'M0-160C160-160 238-70 244 70 250 210 170 250 0 250S-250 210-244 70C-238-70-160-160 0-160Z', x: 98, y: 40 },
+  { id: 'grumble', top: '<path d="M-230-40C-330-60-352-150-300-210-280-150-230-130-170-130Z"/><path d="M230-40C330-60 352-150 300-210 280-150 230-130 170-130Z"/>', foot: 100, wide: 76, body: 'M0-180C150-180 226-80 230 64 234 206 162 250 0 250S-234 206-230 64C-226-80-150-180 0-180Z', x: 92, y: 24 },
+];
+---
+
+<div class="spareling-set">
+  <svg class="vh" aria-hidden="true">
+    {shapes.map(({ id, top, foot, wide, body, x, y }) => (
+      <symbol id={`toy-${id}`} viewBox="-380 -425 760 742">
+        <g class="toy-edge" set:html={top} />
+        <g class="toy-top" set:html={top} />
+        {id === 'winder' && <g class="toy-hole"><ellipse cx="-86" cy="-300" rx="40" ry="36" /><ellipse cx="86" cy="-300" rx="40" ry="36" /></g>}
+        {['edge', 'body'].map((part) => (
+          <g class={`toy-${part}`}><ellipse cx={-foot} cy="248" rx={wide} ry="42" /><ellipse cx={foot} cy="248" rx={wide} ry="42" /><path d={body} /></g>
+        ))}
+        <g class="toy-eye"><ellipse cx={-x} cy={y} rx="33" ry="42" /><ellipse cx={x} cy={y} rx="33" ry="42" /></g>
+        <g class="toy-shine"><circle cx={11 - x} cy={y - 16} r="12" /><circle cx={11 + x} cy={y - 16} r="12" /></g>
+        <path class="toy-smile" d={`M-36 ${y + 52}Q0 ${y + 90} 36 ${y + 52}`} />
+      </symbol>
+    ))}
+  </svg>
+  <p class="set">Sparelings</p>
+  <div class="progress">
+    <p><span class="vh" role="status">{have} of {toys.length} collected</span><span data-count aria-hidden="true">{have}/{toys.length}</span></p>
+    <div class="meter" aria-hidden="true"><i style={`--part:${have / toys.length}`}></i></div>
+  </div>
+  <p class="hint">Tap each toy you have. Tap it again to take it back.</p>
+  <div class="toys" role="group" aria-label="Toys in this set">
+    {toys.map((toy) => (
+      <button type="button" class={toy.color} aria-pressed={toy.have ? 'true' : 'false'}>
+        <span class="art"><svg viewBox="0 0 760 742" aria-hidden="true"><use href={`#toy-${toy.look}`} /></svg></span>
+        <span class="label"><small aria-hidden="true">{toy.code}</small> {toy.name}</span>
+      </button>
+    ))}
+  </div>
+</div>
+<script>
+  import '../scripts/spareling-set.ts';
+</script>

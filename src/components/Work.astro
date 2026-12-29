@@ -1,75 +1,35 @@
 ---
-import Shot from './Shot.astro';
+// The apps I built before, as a plain list. Each has its own page.
 import Out from './Out.astro';
 import { work } from '../data/site.ts';
-import { years } from '../lib/dates.ts';
-import { agencyCloudProject as cloud, floretProject as floret, timoProject as timo, transitProject as transit } from '../data/projects.ts';
-const wide = '(min-width: 960px) 262px, (min-width: 600px) 230px, 43vw';
-const half = '(min-width: 600px) 230px, 43vw';
-const page = (slug: string) => `/work/${slug}/`;
+import { agencyCloudProject as cloud, floretProject as floret, transitProject as transit } from '../data/projects.ts';
+import { monthYear } from '../lib/dates.ts';
+const rows = [
+  { ...cloud, href: work.agencyCloud.store, at: 'App Store', since: work.agencyCloud.since },
+  { ...floret, href: work.floret.store, at: 'Google Play', since: work.floret.since },
+  { ...transit, href: work.transit.store, at: 'Google Play', since: work.transit.since },
+];
 ---
 
 <section id="work" class="band">
   <div class="wrap">
     <div class="head">
-      <h2>Work you can open today</h2>
-      <p>A product for small agencies, two apps for students and teachers, and a timer of my own.</p>
+      <h2>Other apps I have built</h2>
+      <p>From my earlier jobs. Three of them are still in the stores.</p>
     </div>
-
-    <div class="works">
-      <article class="card big">
-        <div class="media cloud">
-          <div class="phone a"><Shot {...cloud.pictures[0]} sizes={wide} /></div>
-          <div class="phone b"><Shot {...cloud.pictures[1]} sizes={wide} /></div>
-        </div>
-        <div class="body">
-          <p class="kind">{cloud.kind}</p>
-          <h3><a href={page(cloud.slug)}>{cloud.name}</a></h3>
-          <p class="text">{cloud.line}</p>
-          <dl class="numbers">
-            <div><dt>people in my team</dt><dd>3</dd></div>
-            <div><dt>on the App Store</dt><dd data-years={work.agencyCloud.since}>{years(work.agencyCloud.since)}</dd></div>
-          </dl>
-          <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={cloud.link.href}>{cloud.link.label}</Out></p>
-        </div>
-      </article>
-
-      <article class="card tall">
-        <div class="media floret">
-          <div class="phone a"><Shot {...floret.pictures[0]} sizes={half} /></div>
-          <div class="phone b"><Shot {...floret.pictures[1]} sizes={half} /></div>
-        </div>
-        <div class="body">
-          <p class="kind">{floret.kind}</p>
-          <h3><a href={page(floret.slug)}>{floret.name}</a></h3>
-          <p class="text">{floret.line}</p>
-          <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={floret.link.href}>{floret.link.label}</Out></p>
-        </div>
-      </article>
-
-      <article class="card row">
-        <div class="media transit">
-          <div class="phone a"><Shot {...transit.pictures[0]} sizes="(min-width: 600px) 212px, 142px" /></div>
-        </div>
-        <div class="body">
-          <p class="kind">{transit.kind}</p>
-          <h3><a href={page(transit.slug)}>{transit.name}</a></h3>
-          <p class="text">{transit.line}</p>
-          <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={transit.link.href}>{transit.link.label}</Out></p>
-        </div>
-      </article>
-
-      <article class="card row">
-        <div class="media timo" role="img" aria-label="Timo, set to 25:00">
-          <p class="still" aria-hidden="true">25:00</p>
-        </div>
-        <div class="body">
-          <p class="kind">{timo.kind}</p>
-          <h3><a href={page(timo.slug)}>{timo.name}</a></h3>
-          <p class="text">{timo.line} You can use it on the web.</p>
-          <p class="foot"><span class="go" aria-hidden="true">About the project</span> <Out href={timo.link.href}>{timo.link.label}</Out></p>
-        </div>
-      </article>
-    </div>
+    <ul class="list" role="list">
+      {rows.map((app) => (
+        <li>
+          <h3><a href={`/work/${app.slug}/`}>{app.name}</a></h3>
+          <p>{app.kind}</p>
+          <p><Out href={app.href}>{app.at}</Out> since {monthYear(app.since)}</p>
+        </li>
+      ))}
+      <li>
+        <h3>{work.ppOil.name}</h3>
+        <p>Android app for a sales team, used by more than 100 people at the same time</p>
+        <p>2018</p>
+      </li>
+    </ul>
   </div>
 </section>
