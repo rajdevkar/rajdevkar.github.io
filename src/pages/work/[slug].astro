@@ -12,15 +12,18 @@ export const getStaticPaths = (() =>
 
 const { project, next } = Astro.props;
 const isNew = apps.includes(project); // not out yet
+const links = [project.link, ...(project.more ? [project.more] : [])];
+if (isNew) links.reverse(); // the waitlist first, as on the first page
 ---
 
-<Base page={project.slug === 'recall' || project.slug === 'spareling' ? project.slug : 'work'} title={`${project.title}, ${person.name}`} description={project.line}>
+<Base page={project.slug === 'recall' || project.slug === 'spareling' ? project.slug : 'work'} title={`${project.title}, ${person.name}`} description={[project.line, project.when].filter(Boolean).join(' ')}>
   <article class="case">
     <header class="wrap">
       <p>{isNew ? <a class="back" href="/">Apps I’m building</a> : <a class="back" href="/#work">Other apps I have built</a>}</p>
       <h1>{project.name}</h1>
       <p class="lede">{project.line}</p>
-      <p class="buttons"><Out class="button main" href={project.link.href}>{project.link.label}</Out> {project.more && <Out class="button" href={project.more.href}>{project.more.label}</Out>}</p>
+      {project.when && <p class="text">{project.when}</p>}
+      <p class="buttons">{links.map((link, i) => <Out class={i ? 'button' : 'button main'} href={link.href}>{link.label}</Out>)}</p>
     </header>
 
     <div class="wrap">

@@ -154,7 +154,7 @@ const all = {
     when: 'It is not out yet. Android comes first, and the waitlist is open.',
     points: [
       { src: recallCreate, cut: bar, name: 'Cards from your notes', text: 'Take a photo of a page or paste your notes. AI drafts the cards, and you check them before you keep them.', alt: 'Three draft study items in Recall, a card, a quiz and a fact, ticked and ready above a blue button that says Create 3 items.' },
-      { src: recallToday, cut: bar, name: 'A few cards a day', text: 'A card you miss comes back after 10 minutes. Each time you get it right it stays away longer, up to 21 days.', alt: 'Recall’s sheet for today shows 3 of 5 cards done, a 4-day streak and a blue button to review 6 cards.' },
+      { src: recallToday, cut: bar, name: 'A few cards a day', text: 'The goal is five cards a day. A card you miss comes back after 10 minutes, then later each time you get it right.', alt: 'Recall’s sheet for today shows 3 of 5 cards done, a 4-day streak and a blue button to review 6 cards.' },
       { src: recallPuzzle, cut: bar, name: 'Puzzles', text: 'They have a feed of their own, with seven kinds, from small crosswords to word ladders.', alt: 'A biology crossword in Recall with PLANT solved in green, two letters of WATER filled in, and the list of clues below.' },
     ],
     facts: [
@@ -190,7 +190,7 @@ const all = {
     link: { label: 'spareling.vercel.app', href: spareling.web },
     when: 'It is not out yet. It is coming to Google Play, free and without ads.',
     points: [
-      { src: sparelingFriend, cut: bar, name: 'Find who has a spare', text: 'Add your friends and see which toy they could part with, and which one they are missing.', alt: 'A friend’s collection in Spareling. A green note says which toy they could part with and which one they are missing, above a grid of their toys.' },
+      { src: sparelingFriend, cut: bar, name: 'Find who has a spare', text: 'Add your friends and see who has a toy you are missing, and which of your spares they need.', alt: 'A friend’s collection in Spareling. A green note names a toy they could part with that you are missing, and one of yours that they are missing, above a grid of their toys.' },
       { src: sparelingSwap, cut: bar, name: 'Propose a swap', text: 'The app suggests which toys to trade. Both collections change only when you have both confirmed the hand-over.', alt: 'The Propose a swap screen in Spareling. A Grumble is ticked under You get and a spare Winder under You give, above a Send Proposal button.' },
       { src: sparelingChat, cut: bar, name: 'Talk it over', text: 'Chat and propose the swap in the same place. The messages are end-to-end encrypted.', alt: 'A chat in Spareling. A friend offers a spare Grumble, you offer your Winder, and a swap card shows both toys with Decline, Counter and Accept buttons.' },
     ],
@@ -210,7 +210,7 @@ const all = {
     ],
     screens: [
       { src: sparelingChat, cut: bar, caption: 'Agreeing on a swap', alt: 'A chat in Spareling. A friend offers a spare Grumble, you offer your Winder, and a swap card shows both toys with Decline, Counter and Accept buttons.' },
-      { src: sparelingFriend, cut: bar, caption: 'A friend’s collection', alt: 'A friend’s collection in Spareling. A green note says which toy they could part with and which one they are missing, above a grid of their toys.' },
+      { src: sparelingFriend, cut: bar, caption: 'A friend’s collection', alt: 'A friend’s collection in Spareling. A green note names a toy they could part with that you are missing, and one of yours that they are missing, above a grid of their toys.' },
       { src: sparelingCollections, cut: bar, caption: 'All your sets', alt: 'The Collections screen in Spareling, with a search field and a card for one set: three toys side by side, a progress bar and 3 of 6 collected.' },
       { src: sparelingMissing, cut: bar, caption: 'A toy you are missing', alt: 'The sheet for a missing toy in Spareling, a grey shadow called Grumble, with a note that a friend has a spare and a button that says I have this.' },
     ],

@@ -1,6 +1,6 @@
 # rajdevkar.dev
 
-My portfolio: Recall and Spareling, the two apps I am building, with a small working copy of each on the first page. The apps I built before are a list below them. Every app has its own page.
+My portfolio: Recall and Spareling, the two apps I am building, with a small working copy of each on the first page. The apps I built before are a list below them. Every app except P.P. Oil has its own page.
 
 Built with [Astro](https://astro.build). Plain CSS, no framework, no tracking. The scripts run the two working copies, the clock and the phone menu.
 
