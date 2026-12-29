@@ -6,8 +6,9 @@ import SparelingSet from './SparelingSet.astro';
 import { person } from '../data/site.ts';
 import { recallProject as recall, sparelingProject as spareling } from '../data/projects.ts';
 // Two more screens, dimmed, behind the working copies. They have no words, so they need no caption.
-const [{ caption: _, ...left }, { caption: __, ...right }] = [recall.screens![3], spareling.screens![2]];
+const [{ caption: _, ...left }, { caption: __, ...right }] = [recall.screens![3], spareling.screens![1]];
 const sizes = '330px';
+const lower = '48%'; // start below the title, which the window in front would cut in half
 ---
 
 <section class="hero" id="top">
@@ -21,7 +22,7 @@ const sizes = '330px';
        on wide screens, and are shown with words on the pages of the apps. -->
   <div class="stage">
     <div class="side left" aria-hidden="true"><Window name="Recall"><div class="screen"><Shot {...left} alt="" sizes={sizes} /></div></Window></div>
-    <div class="side right" aria-hidden="true"><Window name="Spareling"><div class="screen"><Shot {...right} alt="" sizes={sizes} /></div></Window></div>
+    <div class="side right" aria-hidden="true"><Window name="Spareling"><div class="screen"><Shot {...right} cut={lower} alt="" sizes={sizes} /></div></Window></div>
     <div class="front" role="group" aria-label="Try the two apps" tabindex="-1">
       <Window name="Recall" class="try"><span slot="state" class="live-only">Try it</span><RecallCard /></Window>
       <Window name="Spareling" class="try"><span slot="state" class="live-only">Try it</span><SparelingSet /></Window>

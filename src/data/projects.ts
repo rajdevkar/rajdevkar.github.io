@@ -22,7 +22,7 @@ import sparelingSet from '../assets/work/spareling-set.png';
 import sparelingSwap from '../assets/work/spareling-swap.png';
 import sparelingChat from '../assets/work/spareling-chat.png';
 import sparelingFriend from '../assets/work/spareling-friend.png';
-import sparelingCollections from '../assets/work/spareling-collections.png';
+import sparelingToy from '../assets/work/spareling-toy.png';
 import sparelingMissing from '../assets/work/spareling-missing.png';
 
 export interface Picture {
@@ -184,15 +184,15 @@ const all = {
     line: 'Tick off the toys you have, see which ones are missing, and swap your spares with friends.',
     title: 'Spareling, an app for toy collectors',
     pictures: [
-      { src: sparelingSet, cut: bar, alt: 'The checklist for a set of six toys in Spareling. Three are collected and in colour, three are missing and shown as grey shadows, and a note says one friend has a spare Grumble.' },
-      { src: sparelingSwap, cut: bar, alt: 'The Propose a swap screen in Spareling. A Grumble is ticked under You get and a spare Winder under You give, above a Send Proposal button.' },
+      { src: sparelingSet, alt: 'The Wind-Ups checklist in Spareling, with 7 of 12 toys collected. The ones you have are in colour. The missing ones are grey shadows, marked when a friend has a spare.' },
+      { src: sparelingSwap, alt: 'The Propose a swap screen in Spareling. A Grumble is ticked under You get and a spare Wobble under You give, above a Send Proposal button.' },
     ],
     link: { label: 'spareling.vercel.app', href: spareling.web },
     when: 'It is not out yet. It is coming to Google Play, free and without ads.',
     points: [
-      { src: sparelingFriend, cut: bar, name: 'Find who has a spare', text: 'Add your friends and see who has a toy you are missing, and which of your spares they need.', alt: 'A friend’s collection in Spareling. A green note names a toy they could part with that you are missing, and one of yours that they are missing, above a grid of their toys.' },
-      { src: sparelingSwap, cut: bar, name: 'Propose a swap', text: 'The app suggests which toys to trade. Both collections change only when you have both confirmed the hand-over.', alt: 'The Propose a swap screen in Spareling. A Grumble is ticked under You get and a spare Winder under You give, above a Send Proposal button.' },
-      { src: sparelingChat, cut: bar, name: 'Talk it over', text: 'Chat and propose the swap in the same place. The messages are end-to-end encrypted.', alt: 'A chat in Spareling. A friend offers a spare Grumble, you offer your Winder, and a swap card shows both toys with Decline, Counter and Accept buttons.' },
+      { src: sparelingFriend, name: 'Find who has a spare', text: 'Add your friends and see who has a toy you are missing, and which of your spares they need.', alt: 'A friend’s collection in Spareling. A green note names three toys they could part with that you are missing, and three of yours that they are missing, above a grid of their toys.' },
+      { src: sparelingSwap, name: 'Propose a swap', text: 'The app suggests which toys to trade. Both collections change only when you have both confirmed the hand-over.', alt: 'The Propose a swap screen in Spareling. A Grumble is ticked under You get and a spare Wobble under You give, above a Send Proposal button.' },
+      { src: sparelingChat, name: 'Talk it over', text: 'Chat and propose the swap in the same place. The messages are end-to-end encrypted.', alt: 'A chat in Spareling. A swap card offers your Wobble for a friend’s Grumble. The messages below it offer to bring the toy on Saturday, with two more toys attached.' },
     ],
     facts: [
       ['Status', 'Not out yet'],
@@ -209,10 +209,10 @@ const all = {
       { name: 'Proof that it is yours', text: 'Write the code from the app on paper and take a photo of it with the toy. Once it is checked, friends see a verified mark.' },
     ],
     screens: [
-      { src: sparelingChat, cut: bar, caption: 'Agreeing on a swap', alt: 'A chat in Spareling. A friend offers a spare Grumble, you offer your Winder, and a swap card shows both toys with Decline, Counter and Accept buttons.' },
-      { src: sparelingFriend, cut: bar, caption: 'A friend’s collection', alt: 'A friend’s collection in Spareling. A green note names a toy they could part with that you are missing, and one of yours that they are missing, above a grid of their toys.' },
-      { src: sparelingCollections, cut: bar, caption: 'All your sets', alt: 'The Collections screen in Spareling, with a search field and a card for one set: three toys side by side, a progress bar and 3 of 6 collected.' },
-      { src: sparelingMissing, cut: bar, caption: 'A toy you are missing', alt: 'The sheet for a missing toy in Spareling, a grey shadow called Grumble, with a note that a friend has a spare and a button that says I have this.' },
+      { src: sparelingChat, caption: 'Offering a swap in the chat', alt: 'A chat in Spareling. A swap card offers your Wobble for a friend’s Grumble. The messages below it offer to bring the toy on Saturday, with two more toys attached.' },
+      { src: sparelingFriend, caption: 'A friend’s collection', alt: 'A friend’s collection in Spareling. A green note names three toys they could part with that you are missing, and three of yours that they are missing, above a grid of their toys.' },
+      { src: sparelingToy, caption: 'A toy you have', alt: 'The sheet for a toy you have in Spareling, a lilac Wobble. There are two copies, marked for trade and near mint, with a button to verify that they are yours.' },
+      { src: sparelingMissing, caption: 'A toy you are missing', alt: 'The sheet for a missing toy in Spareling, a grey shadow called Grumble, with a note that a friend has a spare and a button that says I have this.' },
     ],
   },
 } satisfies Record<string, Project>;

@@ -228,6 +228,7 @@ h3 { font-size: 1.3125rem; line-height: 1.22; letter-spacing: -.02em; }
 .media { position: relative; overflow: hidden; }
 .phone { position: absolute; overflow: hidden; border-radius: 22px; background: #fff; color: #111; box-shadow: 0 18px 50px rgb(0 0 0 / .28); }
 .phone img { margin-top: calc(var(--cut, 0%) * -1); }
+.points, .screens, .media:is(.recall, .spareling) { --corner: 13.6% / 6.25%; } /* whole iPhone screens, with the corners of the phone */
 .media.agency-cloud { background: #0b3f9c; }
 .media.floret { background: #d5e3ff; }
 .media.trans-it { background: #ffdcd8; }
@@ -246,7 +247,7 @@ h3 { font-size: 1.3125rem; line-height: 1.22; letter-spacing: -.02em; }
 .points { display: flex; margin-top: 36px; }
 .points li { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
 .points .tile { display: grid; justify-items: center; padding: 28px 10px; background: var(--on); }
-.points .phone { position: relative; width: 100%; max-width: 262px; border-radius: 22px; }
+.points .phone { position: relative; width: 100%; max-width: 262px; border-radius: var(--corner); }
 .points .say { padding: 20px 20px 0 0; }
 .points p { margin-top: 6px; color: var(--soft); text-wrap: pretty; }
 .points li:not(:last-child) .tile { margin-right: -1px; } /* no hairline between the tiles */
@@ -265,7 +266,6 @@ h3 { font-size: 1.3125rem; line-height: 1.22; letter-spacing: -.02em; }
 @media (min-width: 960px) {
   .points { margin-top: 52px; }
   .points .tile { padding: 56px 24px; }
-  .points .phone { border-radius: 30px; }
   .points p { max-width: 21em; }
 }
 
@@ -339,15 +339,15 @@ footer p { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid var(--h
 .poster .a { right: 51.5%; top: 9%; }
 .poster .b { left: 51.5%; top: 19%; }
 .poster.agency-cloud .a { top: 12%; }
-/* These screens are short enough to show whole. */
-.poster:is(.recall, .spareling) { height: min(84vw, 620px); }
-.poster:is(.recall, .spareling) .phone { max-width: 290px; border-radius: clamp(14px, 3vw, 32px); }
-.poster:is(.recall, .spareling) .a { top: 8%; z-index: 1; }
-.poster:is(.recall, .spareling) .b { top: 14%; }
+/* These screens are shown whole. */
+.poster:is(.recall, .spareling) { height: min(102vw, 730px); }
+.poster:is(.recall, .spareling) .phone { max-width: 290px; border-radius: var(--corner); }
+.poster:is(.recall, .spareling) .a { top: 4.5%; z-index: 1; }
+.poster:is(.recall, .spareling) .b { top: 9%; }
 @media (max-width: 599px) {
   /* On a phone two whole screens side by side are too small to read, so they scroll sideways. */
   .poster:is(.recall, .spareling) { display: flex; gap: 16px; height: auto; padding: 24px 20px 32px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; }
-  .poster:is(.recall, .spareling) .phone { position: relative; inset: auto; flex: 0 0 min(64vw, 280px); width: auto; max-width: none; border-radius: 22px; scroll-snap-align: start; }
+  .poster:is(.recall, .spareling) .phone { position: relative; inset: auto; flex: 0 0 min(64vw, 280px); width: auto; max-width: none; scroll-snap-align: start; }
 }
 .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; margin-top: 26px; }
 .facts dt { font-size: 0.875rem; color: var(--quiet); }
@@ -367,10 +367,10 @@ footer p { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid var(--h
 .boards figcaption { margin-top: 10px; font-size: 0.9375rem; color: var(--soft); }
 .screens { display: flex; gap: 16px; margin: 28px calc(var(--edge) * -1) 0; padding: 0 var(--edge); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--edge); }
 .screens li { flex: 0 0 min(64vw, 280px); scroll-snap-align: start; }
-.screens .phone { position: static; border: 1px solid var(--hair); background: var(--card); color: inherit; box-shadow: none; }
+.screens .phone { position: static; border-radius: var(--corner); border: 1px solid var(--hair); background: var(--card); color: inherit; box-shadow: none; }
 .screens figcaption { margin-top: 12px; font-size: 0.9375rem; color: var(--soft); }
 .case h2 + .text { margin-top: 12px; }
-@media (min-width: 600px) { .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; margin-inline: 0; padding: 0; overflow: visible; } .screens .phone { border-radius: 26px; } }
+@media (min-width: 600px) { .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; margin-inline: 0; padding: 0; overflow: visible; } }
 @media (min-width: 960px) { .screens { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .next { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 28px; text-decoration: none; transition: border-color .2s; }
 .next span { color: var(--soft); }
