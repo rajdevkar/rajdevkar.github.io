@@ -1,6 +1,5 @@
-// Every date, link and job on the site lives here. The chart, the lengths of time
-// and the sharing data are worked out from it. The words about each project are in projects.ts.
-// About.astro and What.astro also name a few years and employers in their sentences.
+// Every date, link and job on the site lives here. The words about each app are in projects.ts.
+// About.astro also names a few years in its sentences.
 // Dates are YYYY-MM-DD, in Indian time.
 
 export const person = {
@@ -13,23 +12,7 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/rajdevkar/',
 };
 
-// The left edge of the chart.
-export const chartStart = '2018-01-01';
-
 export const work = {
-  timo: {
-    name: 'Timo',
-    since: '2026-01-13', // first commit
-    web: 'https://pomodoro-red-nine.vercel.app',
-    code: 'https://github.com/rajdevkar/pomodoro',
-  },
-  counter: {
-    name: 'react-native-duration-counter',
-    since: '2024-11-05', // first version on npm
-    code: 'https://github.com/rajdevkar/react-native-duration-counter',
-    npm: 'https://www.npmjs.com/package/react-native-duration-counter',
-    install: 'npm install react-native-duration-counter',
-  },
   agencyCloud: {
     name: 'Agency Cloud',
     since: '2024-11-04', // App Store release
@@ -49,7 +32,7 @@ export const work = {
     store: 'https://play.google.com/store/apps/details?id=com.swapnealtechnologies.trans_it',
   },
   recall: {
-    name: 'Recall', // not in a store yet, so it has no `since` and no bar in the chart
+    name: 'Recall', // not in a store yet, so it has no `since`
     web: 'https://recall.rajdevkar.dev',
   },
   spareling: {
@@ -57,10 +40,7 @@ export const work = {
     web: 'https://spareling.vercel.app',
   },
   ppOil: {
-    name: 'P.P. Oil',
-    // The months I worked on it. Whether the app is still used is not known, so the site does not say.
-    since: '2018-03-01',
-    until: '2018-12-01',
+    name: 'P.P. Oil', // made in 2018. Whether it is still used is not known, so the site does not say.
   },
 } as const;
 

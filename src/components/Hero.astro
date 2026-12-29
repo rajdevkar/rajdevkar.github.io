@@ -1,32 +1,28 @@
 ---
 import Window from './Window.astro';
 import Shot from './Shot.astro';
-import { person, work } from '../data/site.ts';
-import { monthYear } from '../lib/dates.ts';
-import { agencyCloudProject as cloud, floretProject as floret, transitProject as transit } from '../data/projects.ts';
-const sizes = '(min-width: 960px) 330px, (min-width: 600px) 250px, 200px';
+import RecallCard from './RecallCard.astro';
+import SparelingSet from './SparelingSet.astro';
+import { person } from '../data/site.ts';
+import { recallProject as recall, sparelingProject as spareling } from '../data/projects.ts';
+const sizes = '330px';
 ---
 
 <section class="hero" id="top">
   <div class="say wrap">
-    <h1>I build web and mobile apps that keep running</h1>
-    <p class="lede">I’m {person.name}, a senior frontend developer at {person.employer}. I&nbsp;work in React and React Native.</p>
-    <p class="buttons"><a class="button main" href={`mailto:${person.email}`}>Email me</a> <a class="button" href="#work">See the work</a></p>
-    <p class="alive"><i class="dot"></i><span>Trans-IT app, live <span data-days={work.transit.since}>since {monthYear(work.transit.since)}</span></span></p>
+    <h1>I’m building Recall and Spareling</h1>
+    <p class="lede">One turns your notes into study cards. The other helps toy collectors swap their spares. I’m {person.name}, a senior frontend developer at {person.employer}, and I work in React and React&nbsp;Native.</p>
+    <p class="buttons"><a class="button main" href={`mailto:${person.email}`}>Email me</a> <a class="button" href="#recall">See the apps</a></p>
   </div>
 
-  <!-- The timer in the middle is Timo itself, running. The phones beside it are shown
-       again, with words, in the project cards below. The two outer ones are only on wide screens. -->
+  <!-- The two windows in front are working copies of the apps. The pictures behind them are
+       shown again, with words, further down. They are only on wide screens. -->
   <div class="stage">
-    <div class="side far left" aria-hidden="true"><Window name="Trans-IT" state="Google Play"><div class="screen"><Shot {...transit.pictures[0]} alt="" sizes={sizes} /></div></Window></div>
-    <div class="side far right" aria-hidden="true"><Window name="Floret" state="Google Play"><div class="screen"><Shot {...floret.pictures[1]} alt="" sizes={sizes} /></div></Window></div>
-    <div class="side near left" aria-hidden="true"><Window name="Floret" state="Google Play"><div class="screen"><Shot first {...floret.pictures[0]} alt="" sizes={sizes} /></div></Window></div>
-    <div class="side near right" aria-hidden="true"><Window name="Agency Cloud" state="App Store"><div class="screen"><Shot first {...cloud.pictures[0]} alt="" sizes={sizes} /></div></Window></div>
-    <Window name="Timo" class="center">
-      <span slot="state" class="state"><i class="dot"></i><span data-timo="state">ready</span></span>
-      <div class="timo-page">
-        <timo-dial id="timer" minutes="25" polite autostart><span class="still">25:00</span></timo-dial>
-      </div>
-    </Window>
+    <div class="side left" aria-hidden="true"><Window name="Recall"><div class="screen"><Shot {...recall.pictures[1]} alt="" sizes={sizes} /></div></Window></div>
+    <div class="side right" aria-hidden="true"><Window name="Spareling"><div class="screen"><Shot {...spareling.pictures[1]} alt="" sizes={sizes} /></div></Window></div>
+    <div class="front" role="group" aria-label="Try the two apps" tabindex="-1">
+      <Window name="Recall" class="try"><span slot="state" class="live-only">Try it</span><RecallCard /></Window>
+      <Window name="Spareling" class="try"><span slot="state" class="live-only">Try it</span><SparelingSet /></Window>
+    </div>
   </div>
 </section>

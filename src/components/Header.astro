@@ -1,8 +1,8 @@
 ---
 import { person } from '../data/site.ts';
-const { page = 'home' } = Astro.props as { page?: 'home' | 'work' | 'apps' | 'other' };
+const { page = 'home' } = Astro.props as { page?: 'home' | 'work' | 'recall' | 'spareling' | 'other' };
 const at = page === 'home' ? '' : '/';
-const links = [['Work', 'work'], ['Apps', 'apps'], ['What I do', 'what'], ['Jobs', 'jobs'], ['About', 'about']];
+const links = [['Recall', 'recall'], ['Spareling', 'spareling'], ['Other apps', 'work'], ['Jobs', 'jobs'], ['About', 'about']];
 ---
 
 <header class="top">

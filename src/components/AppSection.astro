@@ -1,0 +1,36 @@
+---
+// One of the two apps on the first page: its name, what it is for, and three real screens
+// with what each one shows. The words and pictures are in projects.ts.
+import Shot from './Shot.astro';
+import Out from './Out.astro';
+import type { Project } from '../data/projects.ts';
+interface Props { app: Project }
+const { app } = Astro.props;
+---
+
+<section id={app.slug} class="band">
+  <div class="wrap">
+    <div class="app-head">
+      <h2>{app.name}</h2>
+      <div>
+        <p class="large">{app.line}</p>
+        <p class="text">{app.when}</p>
+        <p class="buttons">
+          {app.more && <Out class="button main" href={app.more.href}>{app.more.label}</Out>}
+          <a class:list={['button', !app.more && 'main']} href={`/work/${app.slug}/`}>More about {app.name}</a>
+          {!app.more && <Out class="button" href={app.link.href}>{app.link.label}</Out>}
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap points-wrap">
+    <ul class:list={['points', app.slug]} role="list" aria-label={`Three screens of ${app.name}`}>
+      {app.points!.map(({ name, text, ...picture }) => (
+        <li>
+          <div class="tile"><div class="phone"><Shot {...picture} sizes="(min-width: 960px) 262px, (min-width: 720px) 26vw, 62vw" /></div></div>
+          <div class="say"><h3>{name}</h3><p>{text}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

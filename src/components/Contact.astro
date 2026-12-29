@@ -1,6 +1,6 @@
 ---
 import Out from './Out.astro';
-import { person, work } from '../data/site.ts';
+import { person } from '../data/site.ts';
 import { projects } from '../data/projects.ts';
 ---
 
@@ -20,15 +20,14 @@ import { projects } from '../data/projects.ts';
 </section>
 <footer>
   <div class="wrap">
-    <nav aria-label="Projects">
-      <h2>Work</h2>
+    <nav aria-label="Apps">
+      <h2>Apps</h2>
       {projects.map((p) => <a href={`/work/${p.slug}/`}>{p.name}</a>)}
     </nav>
     <nav aria-label="Elsewhere">
       <h2>Elsewhere</h2>
       <Out href={person.github}>GitHub</Out>
       <Out href={person.linkedin}>LinkedIn</Out>
-      <Out href={work.counter.npm}>npm</Out>
     </nav>
     <p>{person.name}, {person.place}</p>
   </div>
