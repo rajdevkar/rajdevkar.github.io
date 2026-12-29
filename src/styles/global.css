@@ -250,7 +250,7 @@ h3 { font-size: 1.3125rem; line-height: 1.22; letter-spacing: -.02em; }
 .points .phone { position: relative; width: 100%; max-width: 262px; border-radius: var(--corner); }
 .points .say { padding: 20px 20px 0 0; }
 .points p { margin-top: 6px; color: var(--soft); text-wrap: pretty; }
-.points li:not(:last-child) .tile { margin-right: -1px; } /* no hairline between the tiles */
+.points li:not(:last-child) .tile { box-shadow: 1px 0 var(--on); } /* no hairline between the tiles */
 .points li:first-child .tile { border-radius: var(--r) 0 0 var(--r); }
 .points li:last-child .tile { border-radius: 0 var(--r) var(--r) 0; }
 @media (max-width: 719px) {
