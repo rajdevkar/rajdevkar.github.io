@@ -148,13 +148,13 @@ const all = {
     title: 'Recall, a study app you swipe through',
     pictures: [
       { src: recallFeed, alt: 'A geography card in Recall reads “The Pacific Ocean is the largest and deepest ocean on Earth”. The two filled-in words are green, and a note says Correct, 10 XP.' },
-      { src: recallCreate, alt: 'Four draft cards on photosynthesis in Recall, each ticked and with buttons to edit, copy or delete it, above a blue button that says Create 4 items.' },
+      { src: recallCreate, alt: 'Four draft cards on photosynthesis in Recall, all ticked, above a blue button that says Create 4 items. The first three show buttons to edit, copy or delete them.' },
     ],
     link: { label: 'recall.rajdevkar.dev', href: recall.web },
     more: { label: 'Join the waitlist', href: `${recall.web}/#waitlist` },
     when: 'It is not out yet. Android comes first, and the waitlist is open.',
     points: [
-      { src: recallNotes, name: 'Cards from your notes', text: 'Take a photo of a page or paste your notes. AI drafts the cards, and you check them before you keep them.', alt: 'The AI Create page in Recall, with two sentences of notes on photosynthesis typed in. Flashcards, facts and quizzes are picked below, with an academic tone.' },
+      { src: recallNotes, name: 'Cards from your notes', text: 'Take a photo of a page or paste your notes. AI drafts the cards, and you check them before you keep them.', alt: 'The page in Recall that makes cards from notes, with two sentences on photosynthesis typed in. Flashcards, facts and quizzes are picked below, with an academic tone, above a blue Generate button.' },
       { src: recallToday, name: 'A few cards a day', text: 'The goal is five cards a day. A card you miss comes back after 10 minutes, then later each time you get it right.', alt: 'The goal for today in Recall. It says 4 of 5 cards today, a 1-day streak, and that the next review is back in 7 minutes.' },
       { src: recallPuzzle, name: 'Puzzles', text: 'They have a feed of their own, with seven kinds, from small crosswords to word ladders.', alt: 'A crossword in Recall with PLANE solved in green across the top. The next word runs down from its E, with A and G filled in and the clue below.' },
     ],
@@ -173,7 +173,7 @@ const all = {
     ],
     screens: [
       { src: recallPuzzle, caption: 'A small crossword', alt: 'A crossword in Recall with PLANE solved in green across the top. The next word runs down from its E, with A and G filled in and the clue below.' },
-      { src: recallMissed, caption: 'A card you missed', alt: 'The answer side of a biology card in Recall, on what the mitochondria do. A note below says Missed it, back in 10 minutes.' },
+      { src: recallMissed, caption: 'A card you missed', alt: 'The answer side of a card about Git in Recall, on what a rebase does. A note below says Missed it, back in 10 minutes.' },
       { src: recallLibrary, caption: 'The cards of one account', alt: 'The profile of a demo account in Recall, with a grid of nine cards. They are quizzes, facts, cards and fill-in-the-blanks in English, Hindi and Marathi.' },
       { src: recallQuiz, caption: 'A quiz, in the dark theme', alt: 'A science quiz in Recall asks which of six gases is a noble gas. Argon is picked and marked right in green, with the reason below it.' },
     ],

@@ -193,7 +193,7 @@ h3 { font-size: 1.3125rem; line-height: 1.22; letter-spacing: -.02em; }
 .progress { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .progress p { font: 600 1.0625rem/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
 .meter { flex: 1; height: 16px; border: 2px solid var(--ink); border-radius: 99px; background: #c9ddff; overflow: hidden; }
-.meter i { display: block; width: calc(var(--part) * (100% + 2px) + 2px); /* the end line slides out of sight when the set is complete */ height: 100%; margin-left: -2px; border-right: 2px solid var(--ink); background: #7ee2a8; transition: width .35s var(--ease); }
+.meter i { display: block; width: calc(var(--part) * (100% + 2px) + 2px); /* the end line slides out of sight when the set is complete */ height: 100%; margin-left: -2px; border-right: 2px solid var(--ink); background: #ffd766; transition: width .35s var(--ease); }
 .spareling-set .hint { margin-top: 10px; color: #33415c; font-size: 0.875rem; }
 .toys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
 .toys button {
