@@ -54,7 +54,7 @@ After that, every push to `master` goes live and every pull request gets its own
 
 `ac-leads.png`, `ac-tasks.png` and `ac-attendance.png` show the product in late 2026 with demo data. They are normal density and look a little soft on sharp screens. To replace them, take the same views 1560 pixels wide or more, with square corners, and keep the file names. Then change "late 2026" in `src/data/projects.ts`.
 
-`recall-*.png` and `spareling-*.png` are the real screens of the two apps, December 2026, photographed in the iPhone simulator (750 × 1334) with made-up example content. Keep real people, test accounts and other companies' toys out of them.
+`recall-*.png` and `spareling-*.png` are screenshots of the two apps running on their test servers, December 2026. They come from the iPhone 17 Pro simulator (1206 × 2622), with example cards and toys in them. To replace one, take the same view on the same phone and keep the file name. Keep real people, email addresses and other companies’ toys out of them, and the parts that only testers see: Recall’s blue feedback button and Spareling’s yellow DEV tab.
 
 When Recall or Spareling reaches a store:
 

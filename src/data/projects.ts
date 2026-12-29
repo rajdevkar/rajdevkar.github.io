@@ -13,9 +13,11 @@ import progress from '../assets/work/floret-progress.png';
 import batches from '../assets/work/transit-batches.png';
 import welcome from '../assets/work/transit-welcome.png';
 import recallFeed from '../assets/work/recall-feed.png';
+import recallNotes from '../assets/work/recall-notes.png';
 import recallCreate from '../assets/work/recall-create.png';
 import recallPuzzle from '../assets/work/recall-puzzle.png';
 import recallToday from '../assets/work/recall-today.png';
+import recallMissed from '../assets/work/recall-missed.png';
 import recallLibrary from '../assets/work/recall-library.png';
 import recallQuiz from '../assets/work/recall-quiz.png';
 import sparelingSet from '../assets/work/spareling-set.png';
@@ -51,7 +53,6 @@ export interface Project {
 }
 
 const { agencyCloud, floret, transit, recall, spareling } = work;
-const bar = '4.3%'; // the status bar of the simulator the app pictures come from
 
 const all = {
   agencyCloud: {
@@ -146,16 +147,16 @@ const all = {
     line: 'Turn your notes or a photo of a page into study cards, then answer them one swipe at a time.',
     title: 'Recall, a study app you swipe through',
     pictures: [
-      { src: recallFeed, cut: bar, alt: 'A biology card in Recall reads “The mitochondrion is the powerhouse of the cell”. The filled-in word is green, and a note says Correct, 10 XP.' },
-      { src: recallCreate, cut: bar, alt: 'Three draft study items in Recall, a card, a quiz and a fact on cells and photosynthesis, ticked and ready above a blue button that says Create 3 items.' },
+      { src: recallFeed, alt: 'A geography card in Recall reads “The Pacific Ocean is the largest and deepest ocean on Earth”. The two filled-in words are green, and a note says Correct, 10 XP.' },
+      { src: recallCreate, alt: 'Four draft cards on photosynthesis in Recall, each ticked and with buttons to edit, copy or delete it, above a blue button that says Create 4 items.' },
     ],
     link: { label: 'recall.rajdevkar.dev', href: recall.web },
     more: { label: 'Join the waitlist', href: `${recall.web}/#waitlist` },
     when: 'It is not out yet. Android comes first, and the waitlist is open.',
     points: [
-      { src: recallCreate, cut: bar, name: 'Cards from your notes', text: 'Take a photo of a page or paste your notes. AI drafts the cards, and you check them before you keep them.', alt: 'Three draft study items in Recall, a card, a quiz and a fact, ticked and ready above a blue button that says Create 3 items.' },
-      { src: recallToday, cut: bar, name: 'A few cards a day', text: 'The goal is five cards a day. A card you miss comes back after 10 minutes, then later each time you get it right.', alt: 'Recall’s sheet for today shows 3 of 5 cards done, a 4-day streak and a blue button to review 6 cards.' },
-      { src: recallPuzzle, cut: bar, name: 'Puzzles', text: 'They have a feed of their own, with seven kinds, from small crosswords to word ladders.', alt: 'A biology crossword in Recall with PLANT solved in green, two letters of WATER filled in, and the list of clues below.' },
+      { src: recallNotes, name: 'Cards from your notes', text: 'Take a photo of a page or paste your notes. AI drafts the cards, and you check them before you keep them.', alt: 'The AI Create page in Recall, with two sentences of notes on photosynthesis typed in. Flashcards, facts and quizzes are picked below, with an academic tone.' },
+      { src: recallToday, name: 'A few cards a day', text: 'The goal is five cards a day. A card you miss comes back after 10 minutes, then later each time you get it right.', alt: 'The goal for today in Recall. It says 4 of 5 cards today, a 1-day streak, and that the next review is back in 7 minutes.' },
+      { src: recallPuzzle, name: 'Puzzles', text: 'They have a feed of their own, with seven kinds, from small crosswords to word ladders.', alt: 'A crossword in Recall with PLANE solved in green across the top. The next word runs down from its E, with A and G filled in and the clue below.' },
     ],
     facts: [
       ['Status', 'Not out yet'],
@@ -171,10 +172,10 @@ const all = {
       { name: 'Without internet', text: 'The last cards you loaded still open. Your answers are sent when you are back online.' },
     ],
     screens: [
-      { src: recallPuzzle, cut: bar, caption: 'A small crossword', alt: 'A biology crossword in Recall with PLANT solved in green, two letters of WATER filled in, and the list of clues below.' },
-      { src: recallToday, cut: bar, caption: 'The goal for today', alt: 'Recall’s sheet for today shows 3 of 5 cards done, a 4-day streak, 8 saved cards and a blue button to review 6 cards.' },
-      { src: recallLibrary, cut: bar, caption: 'Your own cards', alt: 'A grid of study cards in a Recall profile, with facts, quizzes and questions on biology, physics, space and geography.' },
-      { src: recallQuiz, cut: bar, caption: 'A quiz, in the dark theme', alt: 'A chemistry quiz in Recall’s dark theme asks which gas zinc makes with dilute sulphuric acid. Hydrogen is marked correct in green.' },
+      { src: recallPuzzle, caption: 'A small crossword', alt: 'A crossword in Recall with PLANE solved in green across the top. The next word runs down from its E, with A and G filled in and the clue below.' },
+      { src: recallMissed, caption: 'A card you missed', alt: 'The answer side of a biology card in Recall, on what the mitochondria do. A note below says Missed it, back in 10 minutes.' },
+      { src: recallLibrary, caption: 'The cards of one account', alt: 'The profile of a demo account in Recall, with a grid of nine cards. They are quizzes, facts, cards and fill-in-the-blanks in English, Hindi and Marathi.' },
+      { src: recallQuiz, caption: 'A quiz, in the dark theme', alt: 'A science quiz in Recall asks which of six gases is a noble gas. Argon is picked and marked right in green, with the reason below it.' },
     ],
   },
   spareling: {
